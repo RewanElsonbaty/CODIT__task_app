@@ -15,44 +15,47 @@ class ApprovalsCubit extends Cubit<ApprovalsState> {
   Future<void> loadApprovals() async {
     try {
       emit(ApprovalsLoading());
-      
+
       // محاولة جلب من الكاش أولاً
       final cachedApprovals = await _cache.getCachedApprovals();
       if (cachedApprovals != null && cachedApprovals.isNotEmpty) {
-        emit(ApprovalsLoaded(
-          approvals: cachedApprovals,
-          selectedFilter: 'الكل',
-          isFromCache: true,
-        ));
+        emit(
+          ApprovalsLoaded(
+            approvals: cachedApprovals,
+            selectedFilter: 'الكل',
+            isFromCache: true,
+          ),
+        );
       }
-      
+
       // محاكاة تأخير الشبكة
       await Future.delayed(const Duration(milliseconds: 500));
-      
+
       final approvals = await _api.getApprovals();
-      
+
       // حفظ في الكاش
       await _cache.cacheApprovals(approvals);
-      
-      emit(ApprovalsLoaded(
-        approvals: approvals,
-        selectedFilter: 'الكل',
-        isFromCache: false,
-      ));
+
+      emit(
+        ApprovalsLoaded(
+          approvals: approvals,
+          selectedFilter: 'الكل',
+          isFromCache: false,
+        ),
+      );
     } catch (e) {
       // في حالة الخطأ، نحاول جلب من الكاش
       final cachedApprovals = await _cache.getCachedApprovals();
       if (cachedApprovals != null && cachedApprovals.isNotEmpty) {
-        emit(ApprovalsLoaded(
-          approvals: cachedApprovals,
-          selectedFilter: 'الكل',
-          isFromCache: true,
-        ));
+        emit(
+          ApprovalsLoaded(
+            approvals: cachedApprovals,
+            selectedFilter: 'الكل',
+            isFromCache: true,
+          ),
+        );
       } else {
-        emit(ApprovalsError(
-          message: e.toString(),
-          onRetry: loadApprovals,
-        ));
+        emit(ApprovalsError(message: e.toString(), onRetry: loadApprovals));
       }
     }
   }
@@ -61,11 +64,13 @@ class ApprovalsCubit extends Cubit<ApprovalsState> {
     final currentState = state;
     if (currentState is! ApprovalsLoaded) return;
 
-    emit(ApprovalsLoaded(
-      approvals: currentState.approvals,
-      selectedFilter: filter,
-      isFromCache: currentState.isFromCache,
-    ));
+    emit(
+      ApprovalsLoaded(
+        approvals: currentState.approvals,
+        selectedFilter: filter,
+        isFromCache: currentState.isFromCache,
+      ),
+    );
   }
 
   List<Map<String, dynamic>> getFilteredApprovals() {
@@ -97,13 +102,10 @@ class ApprovalsCubit extends Cubit<ApprovalsState> {
 
   Future<void> approveRequest(String requestId) async {
     try {
-      await _api.approveRequest(requestId);
+      await _api.approveRequest(requestId, null);
       await loadApprovals();
     } catch (e) {
-      emit(ApprovalsError(
-        message: e.toString(),
-        onRetry: loadApprovals,
-      ));
+      emit(ApprovalsError(message: e.toString(), onRetry: loadApprovals));
     }
   }
 
@@ -112,10 +114,7 @@ class ApprovalsCubit extends Cubit<ApprovalsState> {
       await _api.rejectRequest(requestId, reason);
       await loadApprovals();
     } catch (e) {
-      emit(ApprovalsError(
-        message: e.toString(),
-        onRetry: loadApprovals,
-      ));
+      emit(ApprovalsError(message: e.toString(), onRetry: loadApprovals));
     }
   }
 }
@@ -141,8 +140,5 @@ class ApprovalsError extends ApprovalsState {
   final String message;
   final VoidCallback? onRetry;
 
-  ApprovalsError({
-    required this.message,
-    this.onRetry,
-  });
+  ApprovalsError({required this.message, this.onRetry});
 }

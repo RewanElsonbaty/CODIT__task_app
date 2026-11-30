@@ -30,13 +30,15 @@ class MockAuthRepository implements AuthRepository {
       );
 
       if (response['success'] != true) {
-        return Left(ServerFailure(
-          message: response['message'] as String? ?? 'فشل تسجيل الدخول',
-        ));
+        return Left(
+          ServerFailure(
+            message: response['message'] as String? ?? 'فشل تسجيل الدخول',
+          ),
+        );
       }
 
       final data = response['data'] as Map<String, dynamic>;
-      
+
       // Convert to new models
       final tokens = AuthTokens(
         accessToken: data['access_token'] as String,
@@ -63,20 +65,24 @@ class MockAuthRepository implements AuthRepository {
       await saveTokens(tokens);
       await saveUser(user);
 
-      return Right(LoginResponse(
-        requiresOtp: false,
-        requiresDeviceVerification: false,
-        tokens: tokens,
-        user: user,
-      ));
+      return Right(
+        LoginResponse(
+          requiresOtp: false,
+          requiresDeviceVerification: false,
+          tokens: tokens,
+          user: user,
+        ),
+      );
     } catch (e, stackTrace) {
       debugPrint('[MockAuthRepository] Login error: $e');
       debugPrint('[MockAuthRepository] Stack trace: $stackTrace');
-      return Left(ServerFailure(
-        message: e.toString().contains('اسم المستخدم أو كلمة المرور')
-            ? 'اسم المستخدم أو كلمة المرور غير صحيحة'
-            : 'حدث خطأ أثناء تسجيل الدخول',
-      ));
+      return Left(
+        ServerFailure(
+          message: e.toString().contains('اسم المستخدم أو كلمة المرور')
+              ? 'اسم المستخدم أو كلمة المرور غير صحيحة'
+              : 'حدث خطأ أثناء تسجيل الدخول',
+        ),
+      );
     }
   }
 
@@ -87,12 +93,14 @@ class MockAuthRepository implements AuthRepository {
     // For Mock, OTP is always successful
     // In real implementation, this would call the backend
     debugPrint('[MockAuthRepository] OTP verification (mock)');
-    
-    return Right(OtpVerificationResponse(
-      requiresDeviceVerification: false,
-      tokens: await getStoredTokens(),
-      user: await getStoredUser(),
-    ));
+
+    return Right(
+      OtpVerificationResponse(
+        requiresDeviceVerification: false,
+        tokens: await getStoredTokens(),
+        user: await getStoredUser(),
+      ),
+    );
   }
 
   @override
@@ -106,26 +114,28 @@ class MockAuthRepository implements AuthRepository {
     DeviceVerificationRequest request,
   ) async {
     debugPrint('[MockAuthRepository] Device verification (mock)');
-    
-    return Right(DeviceVerificationResponse(
-      verified: true,
-      tokens: await getStoredTokens(),
-      user: await getStoredUser(),
-    ));
+
+    return Right(
+      DeviceVerificationResponse(
+        verified: true,
+        tokens: await getStoredTokens(),
+        user: await getStoredUser(),
+      ),
+    );
   }
 
   @override
   Future<Either<Failure, AuthTokens>> refreshToken(String refreshToken) async {
     try {
       debugPrint('[MockAuthRepository] Refresh token');
-      
+
       // MockAuthApi.refreshToken requires named parameters
       // For mock, we'll use a dummy sessionId since we don't track it
       final response = await _mockApi.refreshToken(
         refreshToken: refreshToken,
-        sessionId: 'mock_session',  // Mock session ID
+        sessionId: 'mock_session', // Mock session ID
       );
-      
+
       if (response['success'] != true) {
         return Left(ServerFailure(message: 'فشل تجديد الجلسة'));
       }

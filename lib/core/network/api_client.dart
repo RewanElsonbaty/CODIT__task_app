@@ -13,12 +13,14 @@ class ApiClient {
     required SessionController session,
     required void Function() onRefreshFailed,
   }) {
-    _dio = Dio(BaseOptions(
-      baseUrl: config.mockBaseUrl,
-      connectTimeout: const Duration(seconds: 15),
-      receiveTimeout: const Duration(seconds: 30),
-      headers: {'Content-Type': 'application/json'},
-    ));
+    _dio = Dio(
+      BaseOptions(
+        baseUrl: config.mockBaseUrl,
+        connectTimeout: const Duration(seconds: 15),
+        receiveTimeout: const Duration(seconds: 30),
+        headers: {'Content-Type': 'application/json'},
+      ),
+    );
     _dio.interceptors.addAll([
       MockRoutingInterceptor(mockServer),
       AuthInterceptor(storage),

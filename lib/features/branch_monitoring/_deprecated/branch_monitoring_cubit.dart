@@ -34,21 +34,21 @@ class BranchMonitoringState {
     List<Map<String, dynamic>>? branches,
     bool? streaming,
     DateTime? lastUpdate,
-  }) =>
-      BranchMonitoringState(
-        loading: loading ?? this.loading,
-        dashboard: dashboard ?? this.dashboard,
-        branchId: branchId ?? this.branchId,
-        offline: offline ?? this.offline,
-        error: error,
-        branches: branches ?? this.branches,
-        streaming: streaming ?? this.streaming,
-        lastUpdate: lastUpdate ?? this.lastUpdate,
-      );
+  }) => BranchMonitoringState(
+    loading: loading ?? this.loading,
+    dashboard: dashboard ?? this.dashboard,
+    branchId: branchId ?? this.branchId,
+    offline: offline ?? this.offline,
+    error: error,
+    branches: branches ?? this.branches,
+    streaming: streaming ?? this.streaming,
+    lastUpdate: lastUpdate ?? this.lastUpdate,
+  );
 }
 
 class BranchMonitoringCubit extends Cubit<BranchMonitoringState> {
-  BranchMonitoringCubit(this._repo, this._network) : super(BranchMonitoringState());
+  BranchMonitoringCubit(this._repo, this._network)
+    : super(BranchMonitoringState());
 
   final BranchRepository _repo;
   final NetworkInfo _network;
@@ -69,65 +69,66 @@ class BranchMonitoringCubit extends Cubit<BranchMonitoringState> {
 
   Future<void> selectBranch(String branchId) async {
     stopStreaming();
-    
+
     final token = _repo.beginBranchRequest();
-    emit(state.copyWith(
-      loading: true,
-      branchId: branchId,
-      error: null,
-    ));
-    
+    emit(state.copyWith(loading: true, branchId: branchId, error: null));
+
     final connected = await _network.isConnected;
     if (!connected) {
-      emit(state.copyWith(
-        loading: false,
-        offline: true,
-        error: 'لا يوجد اتصال بالإنترنت',
-      ));
+      emit(
+        state.copyWith(
+          loading: false,
+          offline: true,
+          error: 'لا يوجد اتصال بالإنترنت',
+        ),
+      );
       return;
     }
-    
+
     try {
       final dash = await _repo.loadDashboard(
         branchId: branchId,
         requestToken: token,
       );
-      
+
       if (dash == null) {
         debugPrint('[BranchMonitoring] Request cancelled (token mismatch)');
         return;
       }
-      
+
       // ✅ Race condition fix: تأكد أن الـ branchId لم يتغير أثناء الانتظار
       if (state.branchId != branchId) {
-        debugPrint('[BranchMonitoring] Branch changed during load, ignoring old result');
+        debugPrint(
+          '[BranchMonitoring] Branch changed during load, ignoring old result',
+        );
         return;
       }
-      
-      emit(state.copyWith(
-        loading: false,
-        dashboard: dash,
-        offline: false,
-        lastUpdate: DateTime.now(),
-        error: null,
-      ));
-      
+
+      emit(
+        state.copyWith(
+          loading: false,
+          dashboard: dash,
+          offline: false,
+          lastUpdate: DateTime.now(),
+          error: null,
+        ),
+      );
+
       startStreaming();
     } catch (e) {
       debugPrint('[BranchMonitoring] Load error: $e');
-      emit(state.copyWith(
-        loading: false,
-        error: 'فشل تحميل بيانات الفرع',
-      ));
+      emit(state.copyWith(loading: false, error: 'فشل تحميل بيانات الفرع'));
     }
   }
 
   void startStreaming({int intervalSeconds = 5}) {
     if (_pollingTimer != null && _pollingTimer!.isActive) return;
-    
-    debugPrint('[BranchMonitoring] Starting streaming with ${intervalSeconds}s interval');
+
+    debugPrint(
+      '[BranchMonitoring] Starting streaming with ${intervalSeconds}s interval',
+    );
     emit(state.copyWith(streaming: true));
-    
+
     _pollingTimer = Timer.periodic(
       Duration(seconds: intervalSeconds),
       (_) => _pollUpdate(),
@@ -136,11 +137,11 @@ class BranchMonitoringCubit extends Cubit<BranchMonitoringState> {
 
   void stopStreaming() {
     if (_pollingTimer == null) return;
-    
+
     debugPrint('[BranchMonitoring] Stopping streaming');
     _pollingTimer?.cancel();
     _pollingTimer = null;
-    
+
     if (!isClosed) {
       emit(state.copyWith(streaming: false));
     }
@@ -155,28 +156,31 @@ class BranchMonitoringCubit extends Cubit<BranchMonitoringState> {
 
     final requestId = ++_currentRequestId;
     final token = _repo.beginBranchRequest();
-    
+
     try {
       final dash = await _repo.loadDashboard(
         branchId: state.branchId,
         requestToken: token,
       );
-      
+
       if (requestId != _currentRequestId) {
         debugPrint('[BranchMonitoring] Request $requestId cancelled');
         return;
       }
-      
+
       if (dash == null) return;
-      
-      if (state.dashboard == null || dash.sequence > state.dashboard!.sequence) {
+
+      if (state.dashboard == null ||
+          dash.sequence > state.dashboard!.sequence) {
         debugPrint('[BranchMonitoring] New data: seq=${dash.sequence}');
-        emit(state.copyWith(
-          dashboard: dash,
-          offline: false,
-          lastUpdate: DateTime.now(),
-          error: null,
-        ));
+        emit(
+          state.copyWith(
+            dashboard: dash,
+            offline: false,
+            lastUpdate: DateTime.now(),
+            error: null,
+          ),
+        );
       }
     } catch (e) {
       debugPrint('[BranchMonitoring] Poll error: $e');

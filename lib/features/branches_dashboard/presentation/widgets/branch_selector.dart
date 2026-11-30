@@ -20,10 +20,7 @@ class BranchSelector extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            Color(0xFFD4AF37),
-            Color(0xFFB8941E),
-          ],
+          colors: [Color(0xFFD4AF37), Color(0xFFB8941E)],
         ),
         borderRadius: BorderRadius.circular(12),
         boxShadow: [

@@ -723,7 +723,7 @@ class _ApprovalDetailsScreenState extends State<ApprovalDetailsScreen> {
     // Get actual user ID from auth state
     final authState = context.read<AuthCubit>().state;
     String userId = 'unknown';
-    
+
     if (authState is AuthAuthenticated) {
       userId = authState.user.id;
     }

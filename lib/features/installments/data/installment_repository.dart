@@ -35,7 +35,9 @@ class InstallmentRepository {
 
   /// جلب تفاصيل مديونية عميل محدد
   Future<Map<String, dynamic>> fetchCustomerDebts(String customerId) async {
-    final res = await _dio.get<Map<String, dynamic>>('/customers/$customerId/debts');
+    final res = await _dio.get<Map<String, dynamic>>(
+      '/customers/$customerId/debts',
+    );
     final data = res.data!;
     await _seedDebtsIfEmpty(customerId, data);
     return await _withLocalAdjustments(customerId, data);
@@ -45,9 +47,9 @@ class InstallmentRepository {
     String customerId,
     Map<String, dynamic> server,
   ) async {
-    final existing = await (_db.select(_db.localDebts)
-          ..where((t) => t.customerId.equals(customerId)))
-        .get();
+    final existing = await (_db.select(
+      _db.localDebts,
+    )..where((t) => t.customerId.equals(customerId))).get();
     if (existing.isNotEmpty) return;
     final debts = server['debts'] as List<dynamic>;
     await _db.batch((b) {
@@ -73,13 +75,14 @@ class InstallmentRepository {
     String customerId,
     Map<String, dynamic> server,
   ) async {
-    final pending = await (_db.select(_db.localCollections)
-          ..where((t) =>
-              t.customerId.equals(customerId) &
-              t.syncStatus.isNotIn(['confirmed'])))
-        .get();
-    final pendingSum =
-        pending.fold<int>(0, (s, c) => s + c.amountPiastres);
+    final pending =
+        await (_db.select(_db.localCollections)..where(
+              (t) =>
+                  t.customerId.equals(customerId) &
+                  t.syncStatus.isNotIn(['confirmed']),
+            ))
+            .get();
+    final pendingSum = pending.fold<int>(0, (s, c) => s + c.amountPiastres);
     final serverOutstanding = server['server_outstanding_piastres'] as int;
     return {
       ...server,
@@ -90,8 +93,9 @@ class InstallmentRepository {
 
   Future<int> _nextDeviceSequence() async {
     const key = 'device_sequence';
-    final row = await (_db.select(_db.deviceMeta)..where((t) => t.key.equals(key)))
-        .getSingleOrNull();
+    final row = await (_db.select(
+      _db.deviceMeta,
+    )..where((t) => t.key.equals(key))).getSingleOrNull();
     final current = int.tryParse(row?.value ?? '0') ?? 0;
     return current + 1;
   }
@@ -106,9 +110,9 @@ class InstallmentRepository {
     if (amountPiastres <= 0) {
       throw ArgumentError('مبلغ غير صالح');
     }
-    final debts = await (_db.select(_db.localDebts)
-          ..where((t) => t.customerId.equals(customerId)))
-        .get();
+    final debts = await (_db.select(
+      _db.localDebts,
+    )..where((t) => t.customerId.equals(customerId))).get();
     final available = await fetchCustomerDebts(customerId);
     final max = available['max_collectible_piastres'] as int;
     if (amountPiastres > max) {
@@ -131,10 +135,15 @@ class InstallmentRepository {
           ),
         )
         .toList();
-    FifoDebtAllocator().allocate(debts: slices, paymentPiastres: amountPiastres);
+    FifoDebtAllocator().allocate(
+      debts: slices,
+      paymentPiastres: amountPiastres,
+    );
 
     await _db.transaction(() async {
-      await _db.into(_db.localCollections).insert(
+      await _db
+          .into(_db.localCollections)
+          .insert(
             LocalCollectionsCompanion.insert(
               id: collectionId,
               customerId: customerId,
@@ -150,14 +159,18 @@ class InstallmentRepository {
             ),
           );
       for (final s in slices) {
-        await (_db.update(_db.localDebts)..where((t) => t.id.equals(s.debtId))).write(
+        await (_db.update(
+          _db.localDebts,
+        )..where((t) => t.id.equals(s.debtId))).write(
           LocalDebtsCompanion(
             remainingPiastres: drift.Value(s.remainingPiastres),
             status: drift.Value(s.status),
           ),
         );
       }
-      await _db.into(_db.syncQueue).insert(
+      await _db
+          .into(_db.syncQueue)
+          .insert(
             SyncQueueCompanion.insert(
               operationType: 'collection',
               payloadJson: jsonEncode({
@@ -171,8 +184,13 @@ class InstallmentRepository {
               accountId: accountId,
             ),
           );
-      await _db.into(_db.deviceMeta).insertOnConflictUpdate(
-            DeviceMetaCompanion.insert(key: 'device_sequence', value: seq.toString()),
+      await _db
+          .into(_db.deviceMeta)
+          .insertOnConflictUpdate(
+            DeviceMetaCompanion.insert(
+              key: 'device_sequence',
+              value: seq.toString(),
+            ),
           );
     });
 
@@ -184,23 +202,28 @@ class InstallmentRepository {
 
   /// قائمة العمليات المعلقة
   Future<List<Collection>> pendingCollections() async {
-    final rows = await (_db.select(_db.localCollections)
-          ..where((t) => t.syncStatus.isNotIn(['confirmed']))
-          ..orderBy([(t) => drift.OrderingTerm.asc(t.deviceSequence)]))
-        .get();
-    
-    return rows.map((r) => Collection(
-      id: r.id,
-      customerId: r.customerId,
-      customerName: r.customerName,
-      amountPiastres: r.amountPiastres,
-      paymentMethod: r.paymentMethod,
-      notes: r.notes,
-      collectedAt: r.collectedAt,
-      deviceSequence: r.deviceSequence,
-      idempotencyKey: r.idempotencyKey,
-      syncStatus: r.syncStatus,
-    )).toList();
+    final rows =
+        await (_db.select(_db.localCollections)
+              ..where((t) => t.syncStatus.isNotIn(['confirmed']))
+              ..orderBy([(t) => drift.OrderingTerm.asc(t.deviceSequence)]))
+            .get();
+
+    return rows
+        .map(
+          (r) => Collection(
+            id: r.id,
+            customerId: r.customerId,
+            customerName: r.customerName,
+            amountPiastres: r.amountPiastres,
+            paymentMethod: r.paymentMethod,
+            notes: r.notes,
+            collectedAt: r.collectedAt,
+            deviceSequence: r.deviceSequence,
+            idempotencyKey: r.idempotencyKey,
+            syncStatus: r.syncStatus,
+          ),
+        )
+        .toList();
   }
 
   Future<void> syncPending() async {
@@ -208,7 +231,9 @@ class InstallmentRepository {
     final pending = await pendingCollections();
     for (final c in pending) {
       try {
-        await (_db.update(_db.localCollections)..where((t) => t.id.equals(c.id))).write(
+        await (_db.update(
+          _db.localCollections,
+        )..where((t) => t.id.equals(c.id))).write(
           const LocalCollectionsCompanion(syncStatus: drift.Value('sending')),
         );
         final res = await _dio.post<Map<String, dynamic>>(
@@ -222,22 +247,38 @@ class InstallmentRepository {
           },
         );
         if (res.data?['status'] == 'confirmed') {
-          await (_db.update(_db.localCollections)..where((t) => t.id.equals(c.id))).write(
-            const LocalCollectionsCompanion(syncStatus: drift.Value('confirmed')),
+          await (_db.update(
+            _db.localCollections,
+          )..where((t) => t.id.equals(c.id))).write(
+            const LocalCollectionsCompanion(
+              syncStatus: drift.Value('confirmed'),
+            ),
           );
         }
       } on DioException catch (e) {
         if (e.response?.statusCode == 409) {
-          await (_db.update(_db.localCollections)..where((t) => t.id.equals(c.id))).write(
-            const LocalCollectionsCompanion(syncStatus: drift.Value('conflict_review')),
+          await (_db.update(
+            _db.localCollections,
+          )..where((t) => t.id.equals(c.id))).write(
+            const LocalCollectionsCompanion(
+              syncStatus: drift.Value('conflict_review'),
+            ),
           );
         } else if (e.type == DioExceptionType.connectionError) {
-          await (_db.update(_db.localCollections)..where((t) => t.id.equals(c.id))).write(
-            const LocalCollectionsCompanion(syncStatus: drift.Value('awaiting_sync')),
+          await (_db.update(
+            _db.localCollections,
+          )..where((t) => t.id.equals(c.id))).write(
+            const LocalCollectionsCompanion(
+              syncStatus: drift.Value('awaiting_sync'),
+            ),
           );
         } else {
-          await (_db.update(_db.localCollections)..where((t) => t.id.equals(c.id))).write(
-            const LocalCollectionsCompanion(syncStatus: drift.Value('send_failed')),
+          await (_db.update(
+            _db.localCollections,
+          )..where((t) => t.id.equals(c.id))).write(
+            const LocalCollectionsCompanion(
+              syncStatus: drift.Value('send_failed'),
+            ),
           );
         }
       }
@@ -245,24 +286,31 @@ class InstallmentRepository {
   }
 
   /// حل تعارض مزامنة لعملية محددة
-  Future<void> resolveConflict(String collectionId, ConflictResolutionAction action) async {
+  Future<void> resolveConflict(
+    String collectionId,
+    ConflictResolutionAction action,
+  ) async {
     switch (action) {
       case ConflictResolutionAction.retry:
         // إعادة المحاولة - نعيد الحالة لـ awaiting_sync
-        await (_db.update(_db.localCollections)..where((t) => t.id.equals(collectionId)))
-            .write(
-          const LocalCollectionsCompanion(syncStatus: drift.Value('awaiting_sync')),
+        await (_db.update(
+          _db.localCollections,
+        )..where((t) => t.id.equals(collectionId))).write(
+          const LocalCollectionsCompanion(
+            syncStatus: drift.Value('awaiting_sync'),
+          ),
         );
         // محاولة المزامنة فوراً
         await syncPending();
         break;
-        
+
       case ConflictResolutionAction.discardLocal:
         // حذف السجل المحلي
-        await (_db.delete(_db.localCollections)..where((t) => t.id.equals(collectionId)))
-            .go();
+        await (_db.delete(
+          _db.localCollections,
+        )..where((t) => t.id.equals(collectionId))).go();
         break;
-        
+
       case ConflictResolutionAction.reviewLater:
         // تجاهل - يبقى في conflict_review
         break;
@@ -272,7 +320,7 @@ class InstallmentRepository {
 
 /// إجراءات حل التعارض
 enum ConflictResolutionAction {
-  retry,        // إعادة محاولة المزامنة
+  retry, // إعادة محاولة المزامنة
   discardLocal, // حذف السجل المحلي
-  reviewLater,  // تجاهل مؤقتاً
+  reviewLater, // تجاهل مؤقتاً
 }

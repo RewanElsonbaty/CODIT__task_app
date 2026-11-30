@@ -26,10 +26,7 @@ class PendingCollectionTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            AppColors.card,
-            AppColors.background,
-          ],
+          colors: [AppColors.card, AppColors.background],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -41,7 +38,9 @@ class PendingCollectionTile extends StatelessWidget {
         boxShadow: isConflict
             ? [
                 BoxShadow(
-                  color: _getStatusColor(collection.syncStatus).withOpacity(0.3),
+                  color: _getStatusColor(
+                    collection.syncStatus,
+                  ).withOpacity(0.3),
                   blurRadius: 8,
                   offset: const Offset(0, 4),
                 ),
@@ -80,11 +79,7 @@ class PendingCollectionTile extends StatelessWidget {
             const SizedBox(height: 8),
             Row(
               children: [
-                const Icon(
-                  Icons.tag,
-                  size: 14,
-                  color: AppColors.textSecondary,
-                ),
+                const Icon(Icons.tag, size: 14, color: AppColors.textSecondary),
                 const SizedBox(width: 4),
                 Text(
                   'معرف: ${collection.id.substring(0, 8)}...',
@@ -134,7 +129,7 @@ class PendingCollectionTile extends StatelessWidget {
         children: [
           const Divider(color: AppColors.textSecondary, height: 1),
           const SizedBox(height: 16),
-          
+
           // التفاصيل الإضافية
           _buildInfoRow(
             icon: Icons.payment,
@@ -164,7 +159,9 @@ class PendingCollectionTile extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AppColors.warningDark.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.warningDark.withOpacity(0.5)),
+                border: Border.all(
+                  color: AppColors.warningDark.withOpacity(0.5),
+                ),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -219,7 +216,8 @@ class PendingCollectionTile extends StatelessWidget {
                       ),
                     ),
                   ),
-                if (onRetry != null && onDiscard != null) const SizedBox(width: 8),
+                if (onRetry != null && onDiscard != null)
+                  const SizedBox(width: 8),
                 if (onDiscard != null)
                   Expanded(
                     child: OutlinedButton.icon(

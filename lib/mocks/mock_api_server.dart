@@ -5,9 +5,9 @@ import 'package:dio/dio.dart';
 
 class MockApiServer {
   MockApiServer(this._scenarios, this._config)
-      : _factory = MockDataFactory(),
-        _decisions = {},
-        _collections = {} {
+    : _factory = MockDataFactory(),
+      _decisions = {},
+      _collections = {} {
     _accessToken = 'mock-access-1';
     _refreshToken = 'mock-refresh-1';
     _sessionGeneration = 1;
@@ -38,7 +38,10 @@ class MockApiServer {
     }
     if (_scenarios.active == MockScenario.timeoutNext) {
       _scenarios.setScenario(MockScenario.none);
-      throw DioException(requestOptions: options, type: DioExceptionType.connectionTimeout);
+      throw DioException(
+        requestOptions: options,
+        type: DioExceptionType.connectionTimeout,
+      );
     }
     if (_scenarios.active == MockScenario.failNext) {
       _scenarios.setScenario(MockScenario.none);
@@ -103,34 +106,40 @@ class MockApiServer {
       }
     }
 
-    if (path.contains('/approvals') && method == 'GET' && !path.contains('/approvals/')) {
+    if (path.contains('/approvals') &&
+        method == 'GET' &&
+        !path.contains('/approvals/')) {
       // جلب قائمة الموافقات مع فلترة اختيارية
       final statusFilter = options.queryParameters['status'];
       var approvals = _factory.approvalList();
-      
+
       if (statusFilter != null) {
         approvals = approvals
             .where((a) => a['status'] == statusFilter)
             .toList();
       }
-      
+
       return _json(options, 200, {'approvals': approvals});
     }
-    
+
     if (path == '/approvals/stats' && method == 'GET') {
       return _json(options, 200, _factory.approvalStats());
     }
-    
-    if (path.contains('/approvals/') && path.endsWith('/approve') && method == 'POST') {
+
+    if (path.contains('/approvals/') &&
+        path.endsWith('/approve') &&
+        method == 'POST') {
       final id = path.split('/approvals/')[1].split('/approve')[0];
       return _handleApprovalDecision(options, id, true);
     }
-    
-   if (path.contains('/approvals/') && path.endsWith('/reject') && method == 'POST') {
+
+    if (path.contains('/approvals/') &&
+        path.endsWith('/reject') &&
+        method == 'POST') {
       final id = path.split('/approvals/')[1].split('/reject')[0];
       return _handleApprovalDecision(options, id, false);
     }
-    
+
     if (path.contains('/approvals/') && method == 'GET') {
       final id = path.split('/approvals/').last;
       return _json(options, 200, _factory.approvalDetail(id, _scenarios));
@@ -170,7 +179,9 @@ class MockApiServer {
       return _json(options, 200, _factory.priceSnapshot());
     }
 
-    if (path.contains('/branches') && method == 'GET' && !path.contains('dashboard')) {
+    if (path.contains('/branches') &&
+        method == 'GET' &&
+        !path.contains('dashboard')) {
       return _json(options, 200, {'items': _factory.branches()});
     }
     if (path.contains('/dashboard/snapshot')) {
@@ -179,7 +190,7 @@ class MockApiServer {
     }
     if (path.contains('/dashboard')) {
       final branch = options.queryParameters['branch_id'] ?? 'all';
-      
+
       // تأخير مختلف حسب الفرع لاختبار race conditions
       if (_scenarios.active == MockScenario.branchDelayResponse) {
         if (branch == 'BR-A') {
@@ -188,7 +199,7 @@ class MockApiServer {
           await Future<void>.delayed(const Duration(milliseconds: 500));
         }
       }
-      
+
       return _json(options, 200, _factory.dashboard(branch));
     }
 
@@ -203,12 +214,12 @@ class MockApiServer {
     return _json(options, 404, {'message': 'not found'});
   }
 
-  Response<dynamic> _json(RequestOptions options, int status, Map<String, dynamic> data) {
-    return Response(
-      requestOptions: options,
-      statusCode: status,
-      data: data,
-    );
+  Response<dynamic> _json(
+    RequestOptions options,
+    int status,
+    Map<String, dynamic> data,
+  ) {
+    return Response(requestOptions: options, statusCode: status, data: data);
   }
 
   Future<Response<dynamic>> _completeAuth(RequestOptions options) async {
@@ -279,7 +290,9 @@ class MockApiServer {
     return _json(options, 200, updatedDetail);
   }
 
-  Future<Response<dynamic>> _submitApprovalDecision(RequestOptions options) async {
+  Future<Response<dynamic>> _submitApprovalDecision(
+    RequestOptions options,
+  ) async {
     final body = options.data as Map<String, dynamic>;
     final decisionId = body['decision_id'] as String;
     final version = body['request_version'] as int;
@@ -298,7 +311,10 @@ class MockApiServer {
     }
     if (_scenarios.active == MockScenario.approvalOtherDevice &&
         detail['status'] == 'approved') {
-      return _json(options, 409, {'message': 'already decided', 'status': 'approved'});
+      return _json(options, 409, {
+        'message': 'already decided',
+        'status': 'approved',
+      });
     }
 
     final decision = {
@@ -395,13 +411,17 @@ class MockApiServer {
 
     if (code != null) {
       final product = products.where((p) => p['code'] == code).firstOrNull;
-      if (product == null) return _json(options, 404, {'message': 'المنتج غير موجود'});
+      if (product == null)
+        return _json(options, 404, {'message': 'المنتج غير موجود'});
       return _json(options, 200, product);
     }
 
     if (barcode != null) {
-      final product = products.where((p) => p['barcode'] == barcode).firstOrNull;
-      if (product == null) return _json(options, 404, {'message': 'المنتج غير موجود'});
+      final product = products
+          .where((p) => p['barcode'] == barcode)
+          .firstOrNull;
+      if (product == null)
+        return _json(options, 404, {'message': 'المنتج غير موجود'});
       return _json(options, 200, product);
     }
 

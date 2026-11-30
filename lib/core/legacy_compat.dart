@@ -1,6 +1,6 @@
 /// Legacy Compatibility Layer
 /// طبقة توافق للكود القديم - لا تستخدم في الكود الجديد
-/// 
+///
 /// هذا الملف يوفر compatibility للكود القديم الموجود في المشروع
 /// بدون كسر الوظائف الجديدة المكتملة
 
@@ -90,7 +90,7 @@ class Payment {
   Payment({required this.id, required this.amount, required this.method});
 }
 
-// Legacy PaymentLine (deprecated)  
+// Legacy PaymentLine (deprecated)
 class PaymentLine {
   final String method;
   final int amount;

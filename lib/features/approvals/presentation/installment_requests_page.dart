@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:codit/core/theme/app_colors.dart';
 import 'package:codit/core/utils/responsive_utils.dart';
 import 'package:codit/core/utils/exception_handler.dart';
@@ -7,7 +7,7 @@ import '../data/mock_installment_requests_api.dart';
 import 'installment_request_details_page.dart';
 
 /// ØµÙØ­Ø© Ø¹Ø±Ø¶ Ø·Ù„Ø¨Ø§Øª Ø§Ù„ØªÙ‚Ø³ÙŠØ·
-/// 
+///
 /// Ù„Ù„Ù…Ø§Ù„Ùƒ: Ø¹Ø±Ø¶ Ø§Ù„Ø·Ù„Ø¨Ø§Øª Ø§Ù„Ù…Ø¹Ù„Ù‚Ø© + Ø§Ù„Ù…ÙˆØ§ÙÙ‚Ø©/Ø§Ù„Ø±ÙØ¶
 /// Ù„Ù„Ù…Ø¯ÙŠØ±: Ø¹Ø±Ø¶ Ø·Ù„Ø¨Ø§ØªÙ‡ ÙÙ‚Ø·
 class InstallmentRequestsPage extends StatefulWidget {
@@ -156,22 +156,22 @@ class _InstallmentRequestsPageState extends State<InstallmentRequestsPage>
               child: CircularProgressIndicator(color: AppColors.goldenNeon),
             )
           : _errorMessage != null
-              ? _buildErrorView()
-              : TabBarView(
-                  controller: _tabController,
-                  children: [
-                    _buildRequestsList(_allRequests),
-                    _buildRequestsList(_pendingRequests),
-                    _buildRequestsList(_approvedRequests),
-                    _buildRequestsList(_rejectedRequests),
-                  ],
-                ),
+          ? _buildErrorView()
+          : TabBarView(
+              controller: _tabController,
+              children: [
+                _buildRequestsList(_allRequests),
+                _buildRequestsList(_pendingRequests),
+                _buildRequestsList(_approvedRequests),
+                _buildRequestsList(_rejectedRequests),
+              ],
+            ),
       floatingActionButton: widget.userRole == 'manager'
           ? FloatingActionButton.extended(
               onPressed: () async {
-                final result = await Navigator.of(context).pushNamed(
-                  '/create-installment-request',
-                );
+                final result = await Navigator.of(
+                  context,
+                ).pushNamed('/create-installment-request');
                 if (result != null) {
                   _loadRequests();
                 }
@@ -192,11 +192,7 @@ class _InstallmentRequestsPageState extends State<InstallmentRequestsPage>
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.error_outline,
-              size: 64,
-              color: AppColors.errorDark,
-            ),
+            Icon(Icons.error_outline, size: 64, color: AppColors.errorDark),
             const SizedBox(height: 16),
             Text(
               'Ø­Ø¯Ø« Ø®Ø·Ø£ ÙÙŠ ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø·Ù„Ø¨Ø§Øª',
@@ -209,10 +205,7 @@ class _InstallmentRequestsPageState extends State<InstallmentRequestsPage>
             const SizedBox(height: 8),
             Text(
               _errorMessage ?? '',
-              style: TextStyle(
-                color: AppColors.textSecondary,
-                fontSize: 14,
-              ),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
@@ -244,10 +237,7 @@ class _InstallmentRequestsPageState extends State<InstallmentRequestsPage>
             const SizedBox(height: 16),
             Text(
               'Ù„Ø§ ØªÙˆØ¬Ø¯ Ø·Ù„Ø¨Ø§Øª',
-              style: TextStyle(
-                color: AppColors.textSecondary,
-                fontSize: 16,
-              ),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
             ),
           ],
         ),
@@ -340,11 +330,7 @@ class _InstallmentRequestsPageState extends State<InstallmentRequestsPage>
             // Customer Info
             Row(
               children: [
-                const Icon(
-                  Icons.person,
-                  color: AppColors.goldenNeon,
-                  size: 20,
-                ),
+                const Icon(Icons.person, color: AppColors.goldenNeon, size: 20),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Column(
@@ -389,7 +375,8 @@ class _InstallmentRequestsPageState extends State<InstallmentRequestsPage>
                   child: _buildInfoItem(
                     icon: Icons.payments,
                     label: 'Ø§Ù„Ù‚Ø³Ø· Ø§Ù„Ø´Ù‡Ø±ÙŠ',
-                    value: '${request.installmentAmount.toStringAsFixed(0)} Ø¬Ù†ÙŠÙ‡',
+                    value:
+                        '${request.installmentAmount.toStringAsFixed(0)} Ø¬Ù†ÙŠÙ‡',
                   ),
                 ),
               ],

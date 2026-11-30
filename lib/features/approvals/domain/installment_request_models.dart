@@ -1,15 +1,15 @@
 /// نماذج طلبات التقسيط
-/// 
+///
 /// يستخدم لطلب موافقة على تقسيط لعميل
 /// المدير يرسل الطلب → المالك يوافق/يرفض
 
 /// حالة طلب التقسيط
 enum InstallmentRequestStatus {
-  pending,    // معلق - ينتظر موافقة المالك
-  approved,   // تمت الموافقة - يتم إضافته للأقساط
-  rejected,   // مرفوض
-  cancelled;  // ملغي
-  
+  pending, // معلق - ينتظر موافقة المالك
+  approved, // تمت الموافقة - يتم إضافته للأقساط
+  rejected, // مرفوض
+  cancelled; // ملغي
+
   String get displayName {
     switch (this) {
       case InstallmentRequestStatus.pending:
@@ -22,7 +22,7 @@ enum InstallmentRequestStatus {
         return 'ملغي';
     }
   }
-  
+
   static InstallmentRequestStatus fromString(String status) {
     switch (status.toLowerCase()) {
       case 'pending':
@@ -81,7 +81,8 @@ class CreateInstallmentRequest {
   double get totalAmount => totalAmountPiastres / 100;
   double get downPayment => downPaymentPiastres / 100;
   double get installmentAmount => installmentAmountPiastres / 100;
-  double get remainingAmount => (totalAmountPiastres - downPaymentPiastres) / 100;
+  double get remainingAmount =>
+      (totalAmountPiastres - downPaymentPiastres) / 100;
 
   Map<String, dynamic> toJson() {
     return {
@@ -165,12 +166,13 @@ class InstallmentRequest {
   double get totalAmount => totalAmountPiastres / 100;
   double get downPayment => downPaymentPiastres / 100;
   double get installmentAmount => installmentAmountPiastres / 100;
-  double get remainingAmount => (totalAmountPiastres - downPaymentPiastres) / 100;
-  
+  double get remainingAmount =>
+      (totalAmountPiastres - downPaymentPiastres) / 100;
+
   bool get isPending => status == InstallmentRequestStatus.pending;
   bool get isApproved => status == InstallmentRequestStatus.approved;
   bool get isRejected => status == InstallmentRequestStatus.rejected;
-  
+
   String get paymentIntervalArabic {
     switch (paymentInterval) {
       case 'monthly':
@@ -207,7 +209,7 @@ class InstallmentRequest {
       status: InstallmentRequestStatus.fromString(json['status'] as String),
       reviewedBy: json['reviewed_by'] as String?,
       reviewedByName: json['reviewed_by_name'] as String?,
-      reviewedAt: json['reviewed_at'] != null 
+      reviewedAt: json['reviewed_at'] != null
           ? DateTime.parse(json['reviewed_at'] as String)
           : null,
       rejectionReason: json['rejection_reason'] as String?,
@@ -283,7 +285,8 @@ class InstallmentRequest {
       invoiceId: invoiceId ?? this.invoiceId,
       totalAmountPiastres: totalAmountPiastres ?? this.totalAmountPiastres,
       downPaymentPiastres: downPaymentPiastres ?? this.downPaymentPiastres,
-      installmentAmountPiastres: installmentAmountPiastres ?? this.installmentAmountPiastres,
+      installmentAmountPiastres:
+          installmentAmountPiastres ?? this.installmentAmountPiastres,
       numberOfInstallments: numberOfInstallments ?? this.numberOfInstallments,
       firstPaymentDate: firstPaymentDate ?? this.firstPaymentDate,
       paymentInterval: paymentInterval ?? this.paymentInterval,

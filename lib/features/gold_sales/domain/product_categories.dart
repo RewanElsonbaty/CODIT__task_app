@@ -3,8 +3,8 @@ class ProductCategory {
   final String id;
   final String nameAr;
   final String nameEn;
-  final List<String> searchTermsAr;  // مصطلحات البحث بالعربي
-  final List<String> searchTermsEn;  // مصطلحات البحث بالإنجليزي
+  final List<String> searchTermsAr; // مصطلحات البحث بالعربي
+  final List<String> searchTermsEn; // مصطلحات البحث بالإنجليزي
   final String icon;
   final List<ProductType> types;
 
@@ -21,25 +21,25 @@ class ProductCategory {
   /// تحقق من تطابق البحث (عربي أو إنجليزي)
   bool matchesSearch(String query) {
     if (query.isEmpty) return true;
-    
+
     final lowerQuery = query.toLowerCase();
-    
+
     // بحث في الأسماء
     if (nameAr.toLowerCase().contains(lowerQuery) ||
         nameEn.toLowerCase().contains(lowerQuery)) {
       return true;
     }
-    
+
     // بحث في المصطلحات العربية
     if (searchTermsAr.any((term) => term.toLowerCase().contains(lowerQuery))) {
       return true;
     }
-    
+
     // بحث في المصطلحات الإنجليزية
     if (searchTermsEn.any((term) => term.toLowerCase().contains(lowerQuery))) {
       return true;
     }
-    
+
     return false;
   }
 }
@@ -50,7 +50,7 @@ class ProductType {
   final String nameAr;
   final String nameEn;
   final String icon;
-  final bool hasKarat;  // هل يحتاج عيار (ذهب نعم، فضة لا)
+  final bool hasKarat; // هل يحتاج عيار (ذهب نعم، فضة لا)
 
   const ProductType({
     required this.id,
@@ -73,9 +73,27 @@ class ProductCategories {
       searchTermsEn: ['ring', 'rings', 'r', 'wedding', 'band'],
       icon: '💍',
       types: [
-        ProductType(id: 'gold', nameAr: 'ذهب', nameEn: 'Gold', icon: '🟡', hasKarat: true),
-        ProductType(id: 'silver', nameAr: 'فضة', nameEn: 'Silver', icon: '⚪', hasKarat: false),
-        ProductType(id: 'lazurde', nameAr: 'لازوردي', nameEn: 'Lazurde', icon: '💎', hasKarat: true),
+        ProductType(
+          id: 'gold',
+          nameAr: 'ذهب',
+          nameEn: 'Gold',
+          icon: '🟡',
+          hasKarat: true,
+        ),
+        ProductType(
+          id: 'silver',
+          nameAr: 'فضة',
+          nameEn: 'Silver',
+          icon: '⚪',
+          hasKarat: false,
+        ),
+        ProductType(
+          id: 'lazurde',
+          nameAr: 'لازوردي',
+          nameEn: 'Lazurde',
+          icon: '💎',
+          hasKarat: true,
+        ),
       ],
     ),
 
@@ -88,9 +106,27 @@ class ProductCategories {
       searchTermsEn: ['chain', 'chains', 'necklace', 'necklaces', 'c', 'n'],
       icon: '📿',
       types: [
-        ProductType(id: 'gold', nameAr: 'ذهب', nameEn: 'Gold', icon: '🟡', hasKarat: true),
-        ProductType(id: 'silver', nameAr: 'فضة', nameEn: 'Silver', icon: '⚪', hasKarat: false),
-        ProductType(id: 'lazurde', nameAr: 'لازوردي', nameEn: 'Lazurde', icon: '💎', hasKarat: true),
+        ProductType(
+          id: 'gold',
+          nameAr: 'ذهب',
+          nameEn: 'Gold',
+          icon: '🟡',
+          hasKarat: true,
+        ),
+        ProductType(
+          id: 'silver',
+          nameAr: 'فضة',
+          nameEn: 'Silver',
+          icon: '⚪',
+          hasKarat: false,
+        ),
+        ProductType(
+          id: 'lazurde',
+          nameAr: 'لازوردي',
+          nameEn: 'Lazurde',
+          icon: '💎',
+          hasKarat: true,
+        ),
       ],
     ),
 
@@ -103,9 +139,27 @@ class ProductCategories {
       searchTermsEn: ['bracelet', 'bracelets', 'bangle', 'bangles', 'b'],
       icon: '🔗',
       types: [
-        ProductType(id: 'gold', nameAr: 'ذهب', nameEn: 'Gold', icon: '🟡', hasKarat: true),
-        ProductType(id: 'silver', nameAr: 'فضة', nameEn: 'Silver', icon: '⚪', hasKarat: false),
-        ProductType(id: 'lazurde', nameAr: 'لازوردي', nameEn: 'Lazurde', icon: '💎', hasKarat: true),
+        ProductType(
+          id: 'gold',
+          nameAr: 'ذهب',
+          nameEn: 'Gold',
+          icon: '🟡',
+          hasKarat: true,
+        ),
+        ProductType(
+          id: 'silver',
+          nameAr: 'فضة',
+          nameEn: 'Silver',
+          icon: '⚪',
+          hasKarat: false,
+        ),
+        ProductType(
+          id: 'lazurde',
+          nameAr: 'لازوردي',
+          nameEn: 'Lazurde',
+          icon: '💎',
+          hasKarat: true,
+        ),
       ],
     ),
 
@@ -118,9 +172,27 @@ class ProductCategories {
       searchTermsEn: ['earring', 'earrings', 'e'],
       icon: '👂',
       types: [
-        ProductType(id: 'gold', nameAr: 'ذهب', nameEn: 'Gold', icon: '🟡', hasKarat: true),
-        ProductType(id: 'silver', nameAr: 'فضة', nameEn: 'Silver', icon: '⚪', hasKarat: false),
-        ProductType(id: 'lazurde', nameAr: 'لازوردي', nameEn: 'Lazurde', icon: '💎', hasKarat: true),
+        ProductType(
+          id: 'gold',
+          nameAr: 'ذهب',
+          nameEn: 'Gold',
+          icon: '🟡',
+          hasKarat: true,
+        ),
+        ProductType(
+          id: 'silver',
+          nameAr: 'فضة',
+          nameEn: 'Silver',
+          icon: '⚪',
+          hasKarat: false,
+        ),
+        ProductType(
+          id: 'lazurde',
+          nameAr: 'لازوردي',
+          nameEn: 'Lazurde',
+          icon: '💎',
+          hasKarat: true,
+        ),
       ],
     ),
 
@@ -133,8 +205,20 @@ class ProductCategories {
       searchTermsEn: ['wedding', 'band', 'bands', 'w'],
       icon: '💑',
       types: [
-        ProductType(id: 'gold', nameAr: 'ذهب', nameEn: 'Gold', icon: '🟡', hasKarat: true),
-        ProductType(id: 'silver', nameAr: 'فضة', nameEn: 'Silver', icon: '⚪', hasKarat: false),
+        ProductType(
+          id: 'gold',
+          nameAr: 'ذهب',
+          nameEn: 'Gold',
+          icon: '🟡',
+          hasKarat: true,
+        ),
+        ProductType(
+          id: 'silver',
+          nameAr: 'فضة',
+          nameEn: 'Silver',
+          icon: '⚪',
+          hasKarat: false,
+        ),
       ],
     ),
 
@@ -147,9 +231,27 @@ class ProductCategories {
       searchTermsEn: ['set', 'sets', 's'],
       icon: '📦',
       types: [
-        ProductType(id: 'gold', nameAr: 'ذهب', nameEn: 'Gold', icon: '🟡', hasKarat: true),
-        ProductType(id: 'silver', nameAr: 'فضة', nameEn: 'Silver', icon: '⚪', hasKarat: false),
-        ProductType(id: 'lazurde', nameAr: 'لازوردي', nameEn: 'Lazurde', icon: '💎', hasKarat: true),
+        ProductType(
+          id: 'gold',
+          nameAr: 'ذهب',
+          nameEn: 'Gold',
+          icon: '🟡',
+          hasKarat: true,
+        ),
+        ProductType(
+          id: 'silver',
+          nameAr: 'فضة',
+          nameEn: 'Silver',
+          icon: '⚪',
+          hasKarat: false,
+        ),
+        ProductType(
+          id: 'lazurde',
+          nameAr: 'لازوردي',
+          nameEn: 'Lazurde',
+          icon: '💎',
+          hasKarat: true,
+        ),
       ],
     ),
 
@@ -162,8 +264,20 @@ class ProductCategories {
       searchTermsEn: ['brooch', 'brooches', 'pin', 'pins'],
       icon: '📌',
       types: [
-        ProductType(id: 'gold', nameAr: 'ذهب', nameEn: 'Gold', icon: '🟡', hasKarat: true),
-        ProductType(id: 'silver', nameAr: 'فضة', nameEn: 'Silver', icon: '⚪', hasKarat: false),
+        ProductType(
+          id: 'gold',
+          nameAr: 'ذهب',
+          nameEn: 'Gold',
+          icon: '🟡',
+          hasKarat: true,
+        ),
+        ProductType(
+          id: 'silver',
+          nameAr: 'فضة',
+          nameEn: 'Silver',
+          icon: '⚪',
+          hasKarat: false,
+        ),
       ],
     ),
 
@@ -176,8 +290,20 @@ class ProductCategories {
       searchTermsEn: ['anklet', 'anklets', 'a'],
       icon: '🦶',
       types: [
-        ProductType(id: 'gold', nameAr: 'ذهب', nameEn: 'Gold', icon: '🟡', hasKarat: true),
-        ProductType(id: 'silver', nameAr: 'فضة', nameEn: 'Silver', icon: '⚪', hasKarat: false),
+        ProductType(
+          id: 'gold',
+          nameAr: 'ذهب',
+          nameEn: 'Gold',
+          icon: '🟡',
+          hasKarat: true,
+        ),
+        ProductType(
+          id: 'silver',
+          nameAr: 'فضة',
+          nameEn: 'Silver',
+          icon: '⚪',
+          hasKarat: false,
+        ),
       ],
     ),
   ];
@@ -185,21 +311,25 @@ class ProductCategories {
   /// البحث في الفئات
   static List<ProductCategory> search(String query) {
     if (query.isEmpty) return all;
-    
+
     // إزالة المسافات الزائدة
     final cleanQuery = query.trim();
-    
+
     // البحث بأول حرف أو بالنص الكامل
     return all.where((cat) {
       // إذا كان البحث حرف واحد فقط، ابحث في أول حرف فقط
       if (cleanQuery.length == 1) {
         final firstChar = cleanQuery.toLowerCase();
-        return cat.searchTermsAr.any((term) => term.toLowerCase().startsWith(firstChar)) ||
-               cat.searchTermsEn.any((term) => term.toLowerCase().startsWith(firstChar)) ||
-               cat.nameAr.toLowerCase().startsWith(firstChar) ||
-               cat.nameEn.toLowerCase().startsWith(firstChar);
+        return cat.searchTermsAr.any(
+              (term) => term.toLowerCase().startsWith(firstChar),
+            ) ||
+            cat.searchTermsEn.any(
+              (term) => term.toLowerCase().startsWith(firstChar),
+            ) ||
+            cat.nameAr.toLowerCase().startsWith(firstChar) ||
+            cat.nameEn.toLowerCase().startsWith(firstChar);
       }
-      
+
       // إذا كان أكثر من حرف، ابحث في النص الكامل
       return cat.matchesSearch(cleanQuery);
     }).toList();

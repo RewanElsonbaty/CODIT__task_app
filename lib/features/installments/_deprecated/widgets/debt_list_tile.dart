@@ -15,7 +15,7 @@ class DebtListTile extends StatelessWidget {
     final dueDate = DateTime.parse(debt['due_date'] as String);
     final status = debt['status'] as String;
     final dateFormatter = intl.DateFormat('d MMM yyyy', 'ar');
-    
+
     final isPaid = remainingPiastres == 0;
     final isOverdue = !isPaid && dueDate.isBefore(DateTime.now());
     final paidAmount = originalPiastres - remainingPiastres;
@@ -90,8 +90,8 @@ class DebtListTile extends StatelessWidget {
                         color: isPaid
                             ? Colors.green.shade700
                             : isOverdue
-                                ? Colors.red.shade700
-                                : theme.primaryColor,
+                            ? Colors.red.shade700
+                            : theme.primaryColor,
                       ),
                     ),
                   ],
@@ -164,7 +164,9 @@ class DebtListTile extends StatelessWidget {
                 Text(
                   'تاريخ الاستحقاق: ${dateFormatter.format(dueDate)}',
                   style: theme.textTheme.bodySmall?.copyWith(
-                    color: isOverdue ? Colors.red.shade700 : Colors.grey.shade600,
+                    color: isOverdue
+                        ? Colors.red.shade700
+                        : Colors.grey.shade600,
                     fontWeight: isOverdue ? FontWeight.w600 : FontWeight.normal,
                   ),
                 ),

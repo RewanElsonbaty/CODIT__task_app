@@ -149,7 +149,7 @@ abstract class AppLocalizations {
   /// No description provided for @loggingIn.
   ///
   /// In ar, this message translates to:
-  /// **'جاري تسجيل الدخول...'**
+  /// **'جارٍ تسجيل الدخول...'**
   String get loggingIn;
 
   /// No description provided for @loginError.
@@ -281,13 +281,13 @@ abstract class AppLocalizations {
   /// No description provided for @employees.
   ///
   /// In ar, this message translates to:
-  /// **'الموظفين'**
+  /// **'الموظفون'**
   String get employees;
 
   /// No description provided for @activeEmployees.
   ///
   /// In ar, this message translates to:
-  /// **'الموظفين الحاليين'**
+  /// **'الموظفون الحاليون'**
   String get activeEmployees;
 
   /// No description provided for @totalEmployees.
@@ -383,7 +383,7 @@ abstract class AppLocalizations {
   /// No description provided for @firstPaymentDate.
   ///
   /// In ar, this message translates to:
-  /// **'موعد أول دفعة'**
+  /// **'موعد الدفعة الأولى'**
   String get firstPaymentDate;
 
   /// No description provided for @paymentInterval.
@@ -809,7 +809,7 @@ abstract class AppLocalizations {
   /// No description provided for @loading.
   ///
   /// In ar, this message translates to:
-  /// **'جاري التحميل...'**
+  /// **'جارٍ التحميل...'**
   String get loading;
 
   /// No description provided for @error.

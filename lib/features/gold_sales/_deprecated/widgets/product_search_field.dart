@@ -25,14 +25,16 @@ class _ProductSearchFieldState extends State<ProductSearchField> {
 
   Future<void> _search() async {
     if (_controller.text.trim().isEmpty) return;
-    
+
     setState(() => _isSearching = true);
     try {
       final cubit = context.read<GoldSaleCubit>();
-      final product = await cubit.searchProductAndReturnResult(_controller.text.trim());
-      
+      final product = await cubit.searchProductAndReturnResult(
+        _controller.text.trim(),
+      );
+
       if (!mounted) return;
-      
+
       if (product != null) {
         // Show dialog to add product
         await showDialog(
@@ -44,7 +46,7 @@ class _ProductSearchFieldState extends State<ProductSearchField> {
           ),
         );
       }
-      
+
       _controller.clear();
     } finally {
       if (mounted) {
@@ -56,7 +58,7 @@ class _ProductSearchFieldState extends State<ProductSearchField> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -81,10 +83,7 @@ class _ProductSearchFieldState extends State<ProductSearchField> {
               enabled: !_isSearching,
               decoration: InputDecoration(
                 hintText: localizations.goldSalesSearchProductHint,
-                hintStyle: TextStyle(
-                  color: Colors.grey[400],
-                  fontSize: 16,
-                ),
+                hintStyle: TextStyle(color: Colors.grey[400], fontSize: 16),
                 prefixIcon: _isSearching
                     ? const Padding(
                         padding: EdgeInsets.all(12),
@@ -122,20 +121,14 @@ class _ProductSearchFieldState extends State<ProductSearchField> {
           ElevatedButton(
             onPressed: _isSearching ? null : _search,
             style: ElevatedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 24,
-                vertical: 12,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
               ),
             ),
             child: Text(
               localizations.goldSalesSearch,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
             ),
           ),
         ],

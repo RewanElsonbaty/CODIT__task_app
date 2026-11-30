@@ -8,8 +8,7 @@ class AuthCubit extends Cubit<AuthState> {
   final AuthRepository _repository;
   final TokenManager _tokenManager;
 
-  AuthCubit(this._repository, this._tokenManager)
-      : super(AuthInitial());
+  AuthCubit(this._repository, this._tokenManager) : super(AuthInitial());
 
   /// Check if user is already authenticated
   Future<void> checkAuthStatus() async {
@@ -45,26 +44,24 @@ class AuthCubit extends Cubit<AuthState> {
 
     final result = await _repository.login(request);
 
-    result.fold(
-      (failure) => emit(AuthError(message: failure.message)),
-      (response) {
-        if (response.requiresOtp) {
-          // OTP required
-          emit(AuthOtpRequired(
-            sessionId: response.sessionId!,
-            phone: phone,
-          ));
-        } else if (response.requiresDeviceVerification) {
-          // Device verification required
-          emit(AuthDeviceVerificationRequired(
+    result.fold((failure) => emit(AuthError(message: failure.message)), (
+      response,
+    ) {
+      if (response.requiresOtp) {
+        // OTP required
+        emit(AuthOtpRequired(sessionId: response.sessionId!, phone: phone));
+      } else if (response.requiresDeviceVerification) {
+        // Device verification required
+        emit(
+          AuthDeviceVerificationRequired(
             deviceVerificationId: response.deviceVerificationId ?? 'unknown',
-          ));
-        } else {
-          // Direct login successful
-          _handleSuccessfulAuth(response.tokens!, response.user!);
-        }
-      },
-    );
+          ),
+        );
+      } else {
+        // Direct login successful
+        _handleSuccessfulAuth(response.tokens!, response.user!);
+      }
+    });
   }
 
   /// Verify OTP code
@@ -83,43 +80,43 @@ class AuthCubit extends Cubit<AuthState> {
 
     final result = await _repository.verifyOtp(request);
 
-    result.fold(
-      (failure) => emit(AuthError(message: failure.message)),
-      (response) {
-        if (response.requiresDeviceVerification) {
-          // Device verification required
-          emit(AuthDeviceVerificationRequired(
+    result.fold((failure) => emit(AuthError(message: failure.message)), (
+      response,
+    ) {
+      if (response.requiresDeviceVerification) {
+        // Device verification required
+        emit(
+          AuthDeviceVerificationRequired(
             deviceVerificationId: response.deviceVerificationId!,
-          ));
-        } else {
-          // OTP verification successful
-          _handleSuccessfulAuth(response.tokens!, response.user!);
-        }
-      },
-    );
+          ),
+        );
+      } else {
+        // OTP verification successful
+        _handleSuccessfulAuth(response.tokens!, response.user!);
+      }
+    });
   }
 
   /// Resend OTP code
   Future<void> resendOtp(String sessionId) async {
     final request = ResendOtpRequest(sessionId: sessionId);
-    
+
     final result = await _repository.resendOtp(request);
 
-    result.fold(
-      (failure) => emit(AuthError(message: failure.message)),
-      (_) {
-        // OTP resent successfully
-        // Keep current state (otpRequired) but show success message
-        final currentState = state;
-        if (currentState is AuthOtpRequired) {
-          emit(AuthOtpRequired(
+    result.fold((failure) => emit(AuthError(message: failure.message)), (_) {
+      // OTP resent successfully
+      // Keep current state (otpRequired) but show success message
+      final currentState = state;
+      if (currentState is AuthOtpRequired) {
+        emit(
+          AuthOtpRequired(
             sessionId: currentState.sessionId,
             phone: currentState.phone,
             otpResentAt: DateTime.now(),
-          ));
-        }
-      },
-    );
+          ),
+        );
+      }
+    });
   }
 
   /// Verify device
@@ -138,18 +135,15 @@ class AuthCubit extends Cubit<AuthState> {
 
     final result = await _repository.verifyDevice(request);
 
-    result.fold(
-      (failure) => emit(AuthError(message: failure.message)),
-      (response) {
-        if (response.verified) {
-          _handleSuccessfulAuth(response.tokens!, response.user!);
-        } else {
-          emit(AuthError(
-            message: 'فشل التحقق من الجهاز',
-          ));
-        }
-      },
-    );
+    result.fold((failure) => emit(AuthError(message: failure.message)), (
+      response,
+    ) {
+      if (response.verified) {
+        _handleSuccessfulAuth(response.tokens!, response.user!);
+      } else {
+        emit(AuthError(message: 'فشل التحقق من الجهاز'));
+      }
+    });
   }
 
   /// Logout
@@ -180,7 +174,7 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   /// Handle notification deep link
-  /// 
+  ///
   /// If user is authenticated, navigate to the target.
   /// If not authenticated, store the pending navigation and show login.
   Future<void> handleNotificationDeepLink(NotificationPayload payload) async {
@@ -188,11 +182,13 @@ class AuthCubit extends Cubit<AuthState> {
 
     if (currentState is AuthAuthenticated) {
       // User is authenticated, navigate immediately
-      emit(AuthAuthenticated(
-        user: currentState.user,
-        tokens: currentState.tokens,
-        pendingNavigation: payload,
-      ));
+      emit(
+        AuthAuthenticated(
+          user: currentState.user,
+          tokens: currentState.tokens,
+          pendingNavigation: payload,
+        ),
+      );
     } else {
       // User not authenticated, show login with pending navigation
       emit(AuthUnauthenticated(pendingNavigation: payload));
@@ -203,10 +199,9 @@ class AuthCubit extends Cubit<AuthState> {
   void clearPendingNavigation() {
     final currentState = state;
     if (currentState is AuthAuthenticated) {
-      emit(AuthAuthenticated(
-        user: currentState.user,
-        tokens: currentState.tokens,
-      ));
+      emit(
+        AuthAuthenticated(user: currentState.user, tokens: currentState.tokens),
+      );
     }
   }
 }

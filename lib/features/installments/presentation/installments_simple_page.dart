@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/shimmer_loading.dart';
 import 'installments_list_cubit.dart';
+import 'installment_payment_page.dart';
 
 class InstallmentsSimplePage extends StatelessWidget {
   const InstallmentsSimplePage({super.key});
@@ -39,11 +40,7 @@ class _InstallmentsPageContent extends StatelessWidget {
                 ),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(
-                Icons.payment,
-                size: 24,
-                color: Colors.green,
-              ),
+              child: const Icon(Icons.payment, size: 24, color: Colors.green),
             ),
             const SizedBox(width: 12),
             const Text(
@@ -99,9 +96,17 @@ class _InstallmentsPageContent extends StatelessWidget {
                         const SizedBox(width: 8),
                         _buildFilterChip(context, 'نشط', state.selectedFilter),
                         const SizedBox(width: 8),
-                        _buildFilterChip(context, 'متأخر', state.selectedFilter),
+                        _buildFilterChip(
+                          context,
+                          'متأخر',
+                          state.selectedFilter,
+                        ),
                         const SizedBox(width: 8),
-                        _buildFilterChip(context, 'مكتمل', state.selectedFilter),
+                        _buildFilterChip(
+                          context,
+                          'مكتمل',
+                          state.selectedFilter,
+                        ),
                       ],
                     ),
                   ),
@@ -141,7 +146,7 @@ class _InstallmentsPageContent extends StatelessWidget {
                             itemCount: filteredInstallments.length,
                             itemBuilder: (context, index) {
                               final customer = filteredInstallments[index];
-                              return _buildCustomerCard(customer);
+                              return _buildCustomerCard(context, customer);
                             },
                           ),
                         ),
@@ -153,7 +158,11 @@ class _InstallmentsPageContent extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.error, size: 64, color: AppColors.errorLight),
+                  const Icon(
+                    Icons.error,
+                    size: 64,
+                    color: AppColors.errorLight,
+                  ),
                   const SizedBox(height: 16),
                   Text(
                     'حدث خطأ: ${state.message}',
@@ -162,13 +171,20 @@ class _InstallmentsPageContent extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   ElevatedButton.icon(
-                    onPressed: state.onRetry ?? () => context.read<InstallmentsListCubit>().loadInstallments(),
+                    onPressed:
+                        state.onRetry ??
+                        () => context
+                            .read<InstallmentsListCubit>()
+                            .loadInstallments(),
                     icon: const Icon(Icons.refresh),
                     label: const Text('إعادة المحاولة'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green,
                       foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 12,
+                      ),
                     ),
                   ),
                 ],
@@ -190,7 +206,11 @@ class _InstallmentsPageContent extends StatelessWidget {
     );
   }
 
-  Widget _buildFilterChip(BuildContext context, String label, String selectedFilter) {
+  Widget _buildFilterChip(
+    BuildContext context,
+    String label,
+    String selectedFilter,
+  ) {
     final isSelected = selectedFilter == label;
     return FilterChip(
       label: Text(label),
@@ -284,20 +304,27 @@ class _InstallmentsPageContent extends StatelessWidget {
     );
   }
 
-  Widget _buildCustomerCard(Map<String, dynamic> customer) {
-    final totalDebt = customer['total_debt'] ?? 0.0;
-    final overdueDebt = customer['overdue_debt'] ?? 0.0;
-    final contractsCount = customer['contracts_count'] ?? 0;
+  Widget _buildCustomerCard(
+    BuildContext context,
+    Map<String, dynamic> customer,
+  ) {
+    final remainingAmount = customer['remaining_amount'] ?? 0.0;
+    final paidAmount = customer['paid_amount'] ?? 0.0;
+    final totalAmount = customer['total_amount'] ?? 0.0;
+    final paidInstallments = customer['paid_installments'] ?? 0;
+    final installmentCount = customer['installment_count'] ?? 0;
 
     Color statusColor;
     IconData statusIcon;
     String statusText;
 
-    if (totalDebt == 0) {
+    final status = customer['status'] as String? ?? 'active';
+
+    if (status == 'completed') {
       statusColor = Colors.blue;
       statusIcon = Icons.done_all;
       statusText = 'مكتمل';
-    } else if (overdueDebt > 0) {
+    } else if (customer['overdue'] == true) {
       statusColor = Colors.red;
       statusIcon = Icons.warning;
       statusText = 'متأخر';
@@ -314,128 +341,155 @@ class _InstallmentsPageContent extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(color: Colors.grey[800]!, width: 1),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // الهيدر
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
+      child: InkWell(
+        onTap: () async {
+          final result = await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) =>
+                  InstallmentPaymentPage(contractId: customer['id']),
+            ),
+          );
+
+          if (result == true && context.mounted) {
+            if (context.mounted) {
+              context.read<InstallmentsListCubit>().loadInstallments();
+            }
+          }
+        },
+        borderRadius: BorderRadius.circular(12),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // الهيدر
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.goldenNeon.withOpacity(0.2),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          customer['id'],
+                          style: const TextStyle(
+                            color: AppColors.goldenNeon,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 12,
+                          ),
+                        ),
                       ),
-                      decoration: BoxDecoration(
-                        color: AppColors.goldenNeon.withOpacity(0.2),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Text(
-                        customer['id'],
-                        style: const TextStyle(
-                          color: AppColors.goldenNeon,
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Icon(statusIcon, color: statusColor, size: 18),
+                      const SizedBox(width: 4),
+                      Text(
+                        statusText,
+                        style: TextStyle(
+                          color: statusColor,
                           fontWeight: FontWeight.bold,
                           fontSize: 12,
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    Icon(statusIcon, color: statusColor, size: 18),
-                    const SizedBox(width: 4),
-                    Text(
-                      statusText,
-                      style: TextStyle(
-                        color: statusColor,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
+                    ],
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 12),
+
+              // العميل
+              Row(
+                children: [
+                  const Icon(
+                    Icons.person,
+                    color: AppColors.textSecondary,
+                    size: 18,
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      customer['customer_name'] ?? customer['name'] ?? '',
+                      style: const TextStyle(
+                        color: AppColors.textPrimary,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                  ],
-                ),
-              ],
-            ),
-
-            const SizedBox(height: 12),
-
-            // العميل
-            Row(
-              children: [
-                const Icon(
-                  Icons.person,
-                  color: AppColors.textSecondary,
-                  size: 18,
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  customer['name'],
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
                   ),
-                ),
-                const Spacer(),
-                Text(
-                  customer['phone'],
-                  style: const TextStyle(
+                  Text(
+                    customer['customer_phone'] ?? customer['phone'] ?? '',
+                    style: const TextStyle(
+                      color: AppColors.textSecondary,
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 12),
+
+              // الأقساط
+              Row(
+                children: [
+                  const Icon(
+                    Icons.credit_card,
                     color: AppColors.textSecondary,
-                    fontSize: 13,
+                    size: 16,
                   ),
-                ),
-              ],
-            ),
-
-            const SizedBox(height: 12),
-
-            // العقود
-            Row(
-              children: [
-                const Icon(
-                  Icons.description,
-                  color: AppColors.textSecondary,
-                  size: 16,
-                ),
-                const SizedBox(width: 4),
-                Text(
-                  'عدد العقود: $contractsCount',
-                  style: const TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 13,
+                  const SizedBox(width: 4),
+                  Text(
+                    'الأقساط: $paidInstallments / $installmentCount',
+                    style: const TextStyle(
+                      color: AppColors.textSecondary,
+                      fontSize: 13,
+                    ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              ),
 
-            const SizedBox(height: 12),
+              const SizedBox(height: 12),
 
-            // المبالغ
-            Row(
-              children: [
-                Expanded(
-                  child: _buildAmountInfo(
-                    'الإجمالي',
-                    totalDebt,
-                    Colors.blue,
+              // المبالغ
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildAmountInfo(
+                      'الإجمالي',
+                      totalAmount,
+                      Colors.blue,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: _buildAmountInfo(
-                    'المتأخر',
-                    overdueDebt,
-                    Colors.red,
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _buildAmountInfo(
+                      'المدفوع',
+                      paidAmount,
+                      Colors.green,
+                    ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _buildAmountInfo(
+                      'المتبقي',
+                      remainingAmount,
+                      Colors.red,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -451,13 +505,7 @@ class _InstallmentsPageContent extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Text(
-            label,
-            style: TextStyle(
-              color: color,
-              fontSize: 10,
-            ),
-          ),
+          Text(label, style: TextStyle(color: color, fontSize: 10)),
           const SizedBox(height: 2),
           Text(
             '${amount.toInt()} ج',
@@ -472,7 +520,10 @@ class _InstallmentsPageContent extends StatelessWidget {
     );
   }
 
-  void _showStatistics(BuildContext context, List<Map<String, dynamic>> installments) {
+  void _showStatistics(
+    BuildContext context,
+    List<Map<String, dynamic>> installments,
+  ) {
     final activeCount = installments.where((inst) {
       final overdueDebt = inst['overdue_debt'] ?? 0.0;
       final totalDebt = inst['total_debt'] ?? 0.0;
@@ -500,7 +551,11 @@ class _InstallmentsPageContent extends StatelessWidget {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _buildStatRow('إجمالي العملاء', '${installments.length}', Colors.blue),
+            _buildStatRow(
+              'إجمالي العملاء',
+              '${installments.length}',
+              Colors.blue,
+            ),
             _buildStatRow('الأقساط النشطة', '$activeCount', Colors.green),
             _buildStatRow('الأقساط المتأخرة', '$overdueCount', Colors.red),
             _buildStatRow('الأقساط المكتملة', '$completedCount', Colors.purple),

@@ -23,10 +23,7 @@ class ManagerDashboardPage extends StatelessWidget {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [
-                    Colors.blue,
-                    Colors.blue.withOpacity(0.7),
-                  ],
+                  colors: [Colors.blue, Colors.blue.withOpacity(0.7)],
                 ),
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -49,10 +46,7 @@ class ManagerDashboardPage extends StatelessWidget {
                         SizedBox(height: 4),
                         Text(
                           'إدارة الموافقات والفريق',
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.white70,
-                          ),
+                          style: TextStyle(fontSize: 14, color: Colors.white70),
                         ),
                       ],
                     ),
@@ -194,10 +188,7 @@ class ManagerDashboardPage extends StatelessWidget {
                   Expanded(
                     child: Text(
                       'أنت تدير فريقك فقط. لرؤية كل شيء، تواصل مع المالك.',
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: Colors.blue[800],
-                      ),
+                      style: TextStyle(fontSize: 13, color: Colors.blue[800]),
                     ),
                   ),
                 ],
@@ -243,10 +234,7 @@ class ManagerDashboardPage extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             gradient: LinearGradient(
-              colors: [
-                color.withOpacity(0.1),
-                color.withOpacity(0.05),
-              ],
+              colors: [color.withOpacity(0.1), color.withOpacity(0.05)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -270,10 +258,7 @@ class ManagerDashboardPage extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     subtitle,
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: Colors.grey[600],
-                    ),
+                    style: TextStyle(fontSize: 11, color: Colors.grey[600]),
                     textAlign: TextAlign.center,
                   ),
                 ],

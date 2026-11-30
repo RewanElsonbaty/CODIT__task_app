@@ -6,10 +6,7 @@ import '../../domain/models/branch_summary.dart';
 class RecentOperationsCard extends StatelessWidget {
   final List<RecentOperation> operations;
 
-  const RecentOperationsCard({
-    super.key,
-    required this.operations,
-  });
+  const RecentOperationsCard({super.key, required this.operations});
 
   @override
   Widget build(BuildContext context) {
@@ -17,10 +14,7 @@ class RecentOperationsCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            Color(0xFF1A1A1A),
-            Color(0xFF2A2A2A),
-          ],
+          colors: [Color(0xFF1A1A1A), Color(0xFF2A2A2A)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -54,11 +48,7 @@ class RecentOperationsCard extends StatelessWidget {
                   color: Color(0xFF2196F3).withOpacity(0.2),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(
-                  Icons.history,
-                  color: Color(0xFF2196F3),
-                  size: 24,
-                ),
+                child: Icon(Icons.history, color: Color(0xFF2196F3), size: 24),
               ),
               SizedBox(width: 12),
               Text(
@@ -89,18 +79,11 @@ class RecentOperationsCard extends StatelessWidget {
       child: Center(
         child: Column(
           children: [
-            Icon(
-              Icons.inbox_outlined,
-              size: 48,
-              color: Colors.white30,
-            ),
+            Icon(Icons.inbox_outlined, size: 48, color: Colors.white30),
             SizedBox(height: 8),
             Text(
               'لا توجد عمليات حديثة',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.white60,
-              ),
+              style: TextStyle(fontSize: 14, color: Colors.white60),
             ),
           ],
         ),
@@ -152,20 +135,14 @@ class RecentOperationsCard extends StatelessWidget {
                 SizedBox(height: 2),
                 Text(
                   operation.description,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.white70,
-                  ),
+                  style: TextStyle(fontSize: 12, color: Colors.white70),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
                 SizedBox(height: 4),
                 Text(
                   _formatTimestamp(operation.timestamp),
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: Colors.white60,
-                  ),
+                  style: TextStyle(fontSize: 11, color: Colors.white60),
                 ),
               ],
             ),

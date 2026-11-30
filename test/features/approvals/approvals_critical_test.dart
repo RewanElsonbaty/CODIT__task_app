@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:codit/features/approvals/data/mock_approvals_api.dart';
-import 'package:codit/core/data/mock_api_client.dart';
 import 'package:codit/core/errors/exceptions.dart';
 
 /// Critical Tests للـ Approvals
@@ -18,10 +17,7 @@ void main() {
         type: 'discount',
         title: 'خصم 5% على فاتورة',
         description: 'طلب خصم للعميل الدائم',
-        metadata: {
-          'invoice_id': 'inv_789',
-          'discount_percentage': 5.0,
-        },
+        metadata: {'invoice_id': 'inv_789', 'discount_percentage': 5.0},
         requesterId: 'user_003',
         requesterName: 'فاطمة حسن',
         priority: 'medium',
@@ -84,10 +80,7 @@ void main() {
       final requestId = createResult['data']['id'] as String;
 
       // 2. الموافقة الأولى (تزيد النسخة من 1 إلى 2)
-      await api.approveRequestFull(
-        requestId: requestId,
-        userId: 'user_002',
-      );
+      await api.approveRequestFull(requestId: requestId, userId: 'user_002');
 
       // 3. محاولة تعديل بناءً على النسخة القديمة (1)
       final hasConflict = api.checkVersionConflict(requestId, 1);
@@ -100,7 +93,7 @@ void main() {
 
     test('Optimistic Locking: تحديثات متزامنة', () async {
       // Scenario: مستخدمان يحاولان تعديل نفس الطلب في نفس الوقت
-      
+
       // 1. إنشاء طلب يحتاج موافقة اثنين
       final createResult = await api.createApprovalRequest(
         type: 'discount',
@@ -129,10 +122,7 @@ void main() {
       expect(version2, 1);
 
       // 4. المستخدم الأول يوافق (version يصبح 2)
-      await api.approveRequestFull(
-        requestId: requestId,
-        userId: 'user_002',
-      );
+      await api.approveRequestFull(requestId: requestId, userId: 'user_002');
 
       // 5. المستخدم الثاني يحاول الموافقة بناءً على version = 1
       // يجب اكتشاف التعارض
@@ -216,10 +206,7 @@ void main() {
 
       // 4. المستخدم الثاني لا يستطيع الموافقة بعد الرفض
       expect(
-        () => api.approveRequestFull(
-          requestId: requestId,
-          userId: 'user_001',
-        ),
+        () => api.approveRequestFull(requestId: requestId, userId: 'user_001'),
         throwsA(isA<MockNetworkException>()),
       );
     });
@@ -271,7 +258,9 @@ void main() {
         requesterId: 'user_003',
         requesterName: 'فاطمة حسن',
         priority: 'low',
-        approvers: [{'user_id': 'user_002', 'role': 'branch_manager'}],
+        approvers: [
+          {'user_id': 'user_002', 'role': 'branch_manager'},
+        ],
       );
 
       await api.createApprovalRequest(
@@ -282,7 +271,9 @@ void main() {
         requesterId: 'user_003',
         requesterName: 'فاطمة حسن',
         priority: 'high',
-        approvers: [{'user_id': 'user_002', 'role': 'branch_manager'}],
+        approvers: [
+          {'user_id': 'user_002', 'role': 'branch_manager'},
+        ],
       );
 
       await api.createApprovalRequest(
@@ -293,7 +284,9 @@ void main() {
         requesterId: 'user_003',
         requesterName: 'فاطمة حسن',
         priority: 'medium',
-        approvers: [{'user_id': 'user_002', 'role': 'branch_manager'}],
+        approvers: [
+          {'user_id': 'user_002', 'role': 'branch_manager'},
+        ],
       );
 
       // 2. الحصول على الطلبات المعلقة
@@ -302,12 +295,12 @@ void main() {
 
       // 3. التحقق من الترتيب: high -> medium -> low
       expect(requests.length, greaterThanOrEqualTo(3));
-      
+
       // البحث عن الطلبات التي أنشأناها
       final testRequests = requests
           .where((r) => r['title'].toString().contains('Priority'))
           .toList();
-      
+
       expect(testRequests[0]['priority'], 'high');
       expect(testRequests[1]['priority'], 'medium');
       expect(testRequests[2]['priority'], 'low');
@@ -321,7 +314,10 @@ void main() {
       expect(stats['data']['pending'], greaterThan(0));
       expect(stats['data']['approved'], greaterThan(0));
       expect(stats['data']['rejected'], greaterThan(0));
-      expect(stats['data']['avg_approval_time_minutes'], greaterThanOrEqualTo(0));
+      expect(
+        stats['data']['avg_approval_time_minutes'],
+        greaterThanOrEqualTo(0),
+      );
     });
   });
 }

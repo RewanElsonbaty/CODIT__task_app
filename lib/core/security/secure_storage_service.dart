@@ -2,7 +2,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class SecureStorageService {
   SecureStorageService({FlutterSecureStorage? storage})
-      : _storage = storage ?? const FlutterSecureStorage();
+    : _storage = storage ?? const FlutterSecureStorage();
 
   final FlutterSecureStorage _storage;
 
@@ -17,10 +17,7 @@ class SecureStorageService {
   }) async {
     await _storage.write(key: _accessToken, value: accessToken);
     await _storage.write(key: _refreshToken, value: refreshToken);
-    await _storage.write(
-      key: _sessionGen,
-      value: sessionGeneration.toString(),
-    );
+    await _storage.write(key: _sessionGen, value: sessionGeneration.toString());
   }
 
   Future<String?> get accessToken => _storage.read(key: _accessToken);

@@ -3,16 +3,10 @@ import 'package:codit/core/theme/app_colors.dart';
 import 'package:codit/core/theme/app_text_styles.dart';
 
 /// أنواع الحالات المتاحة
-enum StatusType {
-  success,
-  error,
-  warning,
-  info,
-  pending,
-}
+enum StatusType { success, error, warning, info, pending }
 
 /// Badge لعرض الحالات المختلفة
-/// 
+///
 /// مثال:
 /// ```dart
 /// StatusBadge(
@@ -39,26 +33,21 @@ class StatusBadge extends StatelessWidget {
     final colors = _getColors();
     final padding = _getPadding();
     final fontSize = _getFontSize();
-    
+
     return Container(
       padding: padding,
       decoration: BoxDecoration(
         color: colors.background,
-        borderRadius: BorderRadius.circular(size == StatusBadgeSize.small ? 6 : 8),
-        border: Border.all(
-          color: colors.border,
-          width: 1,
+        borderRadius: BorderRadius.circular(
+          size == StatusBadgeSize.small ? 6 : 8,
         ),
+        border: Border.all(color: colors.border, width: 1),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[
-            Icon(
-              icon,
-              size: fontSize + 2,
-              color: colors.foreground,
-            ),
+            Icon(icon, size: fontSize + 2, color: colors.foreground),
             const SizedBox(width: 6),
           ],
           Text(
@@ -72,45 +61,54 @@ class StatusBadge extends StatelessWidget {
       ),
     );
   }
-  
+
   _StatusColors _getColors() {
     return switch (type) {
       StatusType.success => const _StatusColors(
-          background: AppColors.successSurface,
-          foreground: AppColors.success,
-          border: AppColors.successLight,
-        ),
+        background: AppColors.successSurface,
+        foreground: AppColors.success,
+        border: AppColors.successLight,
+      ),
       StatusType.error => const _StatusColors(
-          background: AppColors.errorSurface,
-          foreground: AppColors.error,
-          border: AppColors.errorLight,
-        ),
+        background: AppColors.errorSurface,
+        foreground: AppColors.error,
+        border: AppColors.errorLight,
+      ),
       StatusType.warning => const _StatusColors(
-          background: AppColors.warningSurface,
-          foreground: AppColors.warning,
-          border: AppColors.warningLight,
-        ),
+        background: AppColors.warningSurface,
+        foreground: AppColors.warning,
+        border: AppColors.warningLight,
+      ),
       StatusType.info => const _StatusColors(
-          background: AppColors.infoSurface,
-          foreground: AppColors.info,
-          border: AppColors.infoLight,
-        ),
+        background: AppColors.infoSurface,
+        foreground: AppColors.info,
+        border: AppColors.infoLight,
+      ),
       StatusType.pending => const _StatusColors(
-          background: AppColors.pendingSurface,
-          foreground: AppColors.pending,
-          border: AppColors.pendingLight,
-        ),
+        background: AppColors.pendingSurface,
+        foreground: AppColors.pending,
+        border: AppColors.pendingLight,
+      ),
     };
   }
-  
+
   EdgeInsets _getPadding() {
     return switch (size) {
-      StatusBadgeSize.small => const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      StatusBadgeSize.medium => const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      StatusBadgeSize.large => const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      StatusBadgeSize.small => const EdgeInsets.symmetric(
+        horizontal: 8,
+        vertical: 4,
+      ),
+      StatusBadgeSize.medium => const EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: 6,
+      ),
+      StatusBadgeSize.large => const EdgeInsets.symmetric(
+        horizontal: 16,
+        vertical: 8,
+      ),
     };
   }
-  
+
   double _getFontSize() {
     return switch (size) {
       StatusBadgeSize.small => 10,
@@ -120,11 +118,7 @@ class StatusBadge extends StatelessWidget {
   }
 }
 
-enum StatusBadgeSize {
-  small,
-  medium,
-  large,
-}
+enum StatusBadgeSize { small, medium, large }
 
 class _StatusColors {
   const _StatusColors({
@@ -132,7 +126,7 @@ class _StatusColors {
     required this.foreground,
     required this.border,
   });
-  
+
   final Color background;
   final Color foreground;
   final Color border;

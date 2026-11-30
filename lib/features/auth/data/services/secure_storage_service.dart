@@ -4,7 +4,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../../domain/models/auth_models.dart';
 
 /// Secure storage service for sensitive data
-/// 
+///
 /// IMPORTANT: Never logs tokens or sensitive data
 class SecureStorageService {
   final FlutterSecureStorage _storage;
@@ -19,19 +19,22 @@ class SecureStorageService {
   SecureStorageService(this._storage);
 
   /// Save authentication tokens
-  /// 
+  ///
   /// NEVER logs the actual token values
   Future<void> saveTokens(AuthTokens tokens) async {
     debugPrint('[SecureStorage] Saving tokens (values not logged)');
-    
+
     await Future.wait([
       _storage.write(key: _keyAccessToken, value: tokens.accessToken),
       _storage.write(key: _keyRefreshToken, value: tokens.refreshToken),
-      _storage.write(key: _keyExpiresAt, value: tokens.expiresAt.toIso8601String()),
+      _storage.write(
+        key: _keyExpiresAt,
+        value: tokens.expiresAt.toIso8601String(),
+      ),
       if (tokens.deviceId != null)
         _storage.write(key: _keyDeviceId, value: tokens.deviceId!),
     ]);
-    
+
     debugPrint('[SecureStorage] Tokens saved successfully');
   }
 
@@ -68,24 +71,24 @@ class SecureStorageService {
   /// Clear all tokens
   Future<void> clearTokens() async {
     debugPrint('[SecureStorage] Clearing tokens');
-    
+
     await Future.wait([
       _storage.delete(key: _keyAccessToken),
       _storage.delete(key: _keyRefreshToken),
       _storage.delete(key: _keyExpiresAt),
       _storage.delete(key: _keyDeviceId),
     ]);
-    
+
     debugPrint('[SecureStorage] Tokens cleared');
   }
 
   /// Save user data
   Future<void> saveUser(AuthUser user) async {
     debugPrint('[SecureStorage] Saving user: ${user.id}');
-    
+
     final userJson = jsonEncode(user.toJson());
     await _storage.write(key: _keyUser, value: userJson);
-    
+
     debugPrint('[SecureStorage] User saved successfully');
   }
 
@@ -93,7 +96,7 @@ class SecureStorageService {
   Future<AuthUser?> getUser() async {
     try {
       final userJson = await _storage.read(key: _keyUser);
-      
+
       if (userJson == null) {
         debugPrint('[SecureStorage] No user found');
         return null;
@@ -101,9 +104,9 @@ class SecureStorageService {
 
       final userMap = jsonDecode(userJson) as Map<String, dynamic>;
       final user = AuthUser.fromJson(userMap);
-      
+
       debugPrint('[SecureStorage] User retrieved: ${user.id}');
-      
+
       return user;
     } catch (e) {
       debugPrint('[SecureStorage] Error reading user: $e');

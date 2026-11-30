@@ -9,10 +9,7 @@ import '../gold_sale_cubit.dart';
 class AddGoldItemDialog extends StatefulWidget {
   final GoldProduct product;
 
-  const AddGoldItemDialog({
-    super.key,
-    required this.product,
-  });
+  const AddGoldItemDialog({super.key, required this.product});
 
   @override
   State<AddGoldItemDialog> createState() => _AddGoldItemDialogState();
@@ -48,7 +45,7 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
   @override
   Widget build(BuildContext context) {
     final product = widget.product;
-    
+
     return Dialog(
       backgroundColor: const Color(0xFF1A1A1A),
       shape: RoundedRectangleBorder(
@@ -66,22 +63,28 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
               children: [
                 _buildHeader(),
                 const SizedBox(height: 24),
-                
+
                 // Product info (read-only)
-                _buildInfoCard(
-                  'معلومات القطعة',
-                  [
-                    _buildInfoRow('الكود:', product.code),
-                    _buildInfoRow('الباركود:', product.barcode ?? 'غير متوفر'),
-                    _buildInfoRow('الوزن القائم:', '${(product.grossMg / 1000).toStringAsFixed(3)} جرام'),
-                    _buildInfoRow('وزن الفصوص:', '${(product.stoneMg / 1000).toStringAsFixed(3)} جرام'),
-                    _buildInfoRow('الوزن الصافي:', '${(product.netMg / 1000).toStringAsFixed(3)} جرام'),
-                    _buildInfoRow('العيار:', '${product.karat} قيراط'),
-                    _buildInfoRow('الفئة:', product.category),
-                  ],
-                ),
+                _buildInfoCard('معلومات القطعة', [
+                  _buildInfoRow('الكود:', product.code),
+                  _buildInfoRow('الباركود:', product.barcode ?? 'غير متوفر'),
+                  _buildInfoRow(
+                    'الوزن القائم:',
+                    '${(product.grossMg / 1000).toStringAsFixed(3)} جرام',
+                  ),
+                  _buildInfoRow(
+                    'وزن الفصوص:',
+                    '${(product.stoneMg / 1000).toStringAsFixed(3)} جرام',
+                  ),
+                  _buildInfoRow(
+                    'الوزن الصافي:',
+                    '${(product.netMg / 1000).toStringAsFixed(3)} جرام',
+                  ),
+                  _buildInfoRow('العيار:', '${product.karat} قيراط'),
+                  _buildInfoRow('الفئة:', product.category),
+                ]),
                 const SizedBox(height: 16),
-                
+
                 _buildTextField(
                   controller: _goldPriceController,
                   label: 'سعر الجرام (جنيه)',
@@ -149,7 +152,7 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
       ],
     );
   }
-  
+
   Widget _buildInfoCard(String title, List<Widget> children) {
     return Container(
       padding: const EdgeInsets.all(16),
@@ -175,7 +178,7 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
       ),
     );
   }
-  
+
   Widget _buildInfoRow(String label, String value) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -184,10 +187,7 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
         children: [
           Text(
             label,
-            style: const TextStyle(
-              color: Colors.white60,
-              fontSize: 14,
-            ),
+            style: const TextStyle(color: Colors.white60, fontSize: 14),
           ),
           Text(
             value,
@@ -255,10 +255,7 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
         children: [
           const Text(
             'نوع المصنعية',
-            style: TextStyle(
-              color: Colors.white60,
-              fontSize: 14,
-            ),
+            style: TextStyle(color: Colors.white60, fontSize: 14),
           ),
           const SizedBox(height: 8),
           Row(
@@ -268,7 +265,8 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
                   label: 'للجرام',
                   value: false,
                   groupValue: _useFixedWorkmanship,
-                  onChanged: (value) => setState(() => _useFixedWorkmanship = value!),
+                  onChanged: (value) =>
+                      setState(() => _useFixedWorkmanship = value!),
                 ),
               ),
               const SizedBox(width: 12),
@@ -277,7 +275,8 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
                   label: 'ثابتة',
                   value: true,
                   groupValue: _useFixedWorkmanship,
-                  onChanged: (value) => setState(() => _useFixedWorkmanship = value!),
+                  onChanged: (value) =>
+                      setState(() => _useFixedWorkmanship = value!),
                 ),
               ),
             ],
@@ -313,7 +312,9 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              isSelected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+              isSelected
+                  ? Icons.radio_button_checked
+                  : Icons.radio_button_unchecked,
               color: isSelected ? const Color(0xFFD4AF37) : Colors.white60,
               size: 20,
             ),
@@ -342,10 +343,7 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
           ),
           child: const Text(
             'إلغاء',
-            style: TextStyle(
-              color: Colors.white60,
-              fontSize: 16,
-            ),
+            style: TextStyle(color: Colors.white60, fontSize: 16),
           ),
         ),
         const SizedBox(width: 12),
@@ -361,10 +359,7 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
           ),
           child: const Text(
             'إضافة',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
         ),
       ],
@@ -412,9 +407,9 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
     final product = widget.product;
     final goldPriceEgp = double.parse(_goldPriceController.text);
     final discountPercent = double.parse(_discountController.text);
-    
+
     final cubit = context.read<GoldSaleCubit>();
-    
+
     cubit.addLineItem(
       productCode: product.code,
       grossMg: product.grossMg,

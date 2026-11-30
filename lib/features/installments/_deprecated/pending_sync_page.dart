@@ -54,7 +54,7 @@ class PendingSyncPage extends StatelessWidget {
             if (state is PendingSyncLoading) {
               return const AppLoading();
             }
-            
+
             if (state is PendingSyncError) {
               return Center(
                 child: Column(
@@ -83,9 +83,9 @@ class PendingSyncPage extends StatelessWidget {
                 ),
               );
             }
-            
+
             if (state is! PendingSyncReady) return const SizedBox.shrink();
-            
+
             return PendingSyncBody(
               items: state.items,
               conflictItems: state.conflictItems,

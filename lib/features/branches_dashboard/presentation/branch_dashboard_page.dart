@@ -23,9 +23,7 @@ class BranchDashboardPage extends StatelessWidget {
         BlocProvider(
           create: (_) => getIt<BranchDashboardCubit>()..initialize(),
         ),
-        BlocProvider(
-          create: (_) => BranchesCubit()..loadBranches(),
-        ),
+        BlocProvider(create: (_) => BranchesCubit()..loadBranches()),
       ],
       child: const _BranchDashboardView(),
     );
@@ -48,10 +46,7 @@ class _BranchDashboardView extends StatelessWidget {
               padding: EdgeInsets.all(8),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [
-                    Color(0xFFD4AF37),
-                    Color(0xFFB8941E),
-                  ],
+                  colors: [Color(0xFFD4AF37), Color(0xFFB8941E)],
                 ),
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -70,8 +65,7 @@ class _BranchDashboardView extends StatelessWidget {
         actions: [
           // Refresh button
           IconButton(
-            onPressed: () =>
-                context.read<BranchDashboardCubit>().refresh(),
+            onPressed: () => context.read<BranchDashboardCubit>().refresh(),
             icon: Icon(Icons.refresh, color: Color(0xFFD4AF37)),
             tooltip: 'تحديث',
           ),
@@ -84,7 +78,12 @@ class _BranchDashboardView extends StatelessWidget {
           } else if (state is BranchDashboardLoaded) {
             return _buildLoadedState(context, state.summary, false);
           } else if (state is BranchDashboardOffline) {
-            return _buildLoadedState(context, state.summary, true, state.lastUpdate);
+            return _buildLoadedState(
+              context,
+              state.summary,
+              true,
+              state.lastUpdate,
+            );
           } else if (state is BranchDashboardError) {
             return _buildErrorState(context, state.message);
           } else if (state is BranchDashboardEmpty) {
@@ -107,10 +106,7 @@ class _BranchDashboardView extends StatelessWidget {
           SizedBox(height: 16),
           Text(
             'جاري تحميل البيانات...',
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.white70,
-            ),
+            style: TextStyle(fontSize: 16, color: Colors.white70),
           ),
         ],
       ),
@@ -125,7 +121,7 @@ class _BranchDashboardView extends StatelessWidget {
   ]) {
     final isMobile = ResponsiveUtils.isMobile(context);
     final spacing = ResponsiveUtils.spacing(context, factor: 2);
-    
+
     return RefreshIndicator(
       onRefresh: () async {
         try {
@@ -161,7 +157,7 @@ class _BranchDashboardView extends StatelessWidget {
               BlocBuilder<BranchesCubit, BranchesState>(
                 builder: (context, branchesState) {
                   List<BranchInfo> availableBranches = [];
-                  
+
                   if (branchesState is BranchesLoaded) {
                     availableBranches = branchesState.branches.map((branch) {
                       return BranchInfo(
@@ -171,12 +167,14 @@ class _BranchDashboardView extends StatelessWidget {
                       );
                     }).toList();
                   }
-                  
+
                   return BranchSelector(
                     currentSelection: BranchSelection.all(),
                     availableBranches: availableBranches,
                     onBranchChanged: (selection) {
-                      context.read<BranchDashboardCubit>().changeBranch(selection);
+                      context.read<BranchDashboardCubit>().changeBranch(
+                        selection,
+                      );
                     },
                   );
                 },
@@ -191,16 +189,12 @@ class _BranchDashboardView extends StatelessWidget {
               ResponsiveLayout(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: CashSummaryCard(cash: summary.cash),
-                  ),
+                  Expanded(child: CashSummaryCard(cash: summary.cash)),
                   SizedBox(
                     width: isMobile ? 0 : spacing,
                     height: isMobile ? spacing : 0,
                   ),
-                  Expanded(
-                    child: GoldPricesCard(prices: summary.goldPrices),
-                  ),
+                  Expanded(child: GoldPricesCard(prices: summary.goldPrices)),
                 ],
               ),
               SizedBox(height: spacing),
@@ -241,10 +235,7 @@ class _BranchDashboardView extends StatelessWidget {
                 SizedBox(height: 2),
                 Text(
                   'عرض آخر بيانات محفوظة - ${_formatDateTime(lastUpdate)}',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.white70,
-                  ),
+                  style: TextStyle(fontSize: 12, color: Colors.white70),
                 ),
               ],
             ),
@@ -261,11 +252,7 @@ class _BranchDashboardView extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.error_outline,
-              size: 64,
-              color: Color(0xFFFF5252),
-            ),
+            Icon(Icons.error_outline, size: 64, color: Color(0xFFFF5252)),
             SizedBox(height: 16),
             Text(
               'تعذر تحميل البيانات',
@@ -279,15 +266,11 @@ class _BranchDashboardView extends StatelessWidget {
             Text(
               message,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.white70,
-              ),
+              style: TextStyle(fontSize: 14, color: Colors.white70),
             ),
             SizedBox(height: 24),
             ElevatedButton.icon(
-              onPressed: () =>
-                  context.read<BranchDashboardCubit>().refresh(),
+              onPressed: () => context.read<BranchDashboardCubit>().refresh(),
               icon: Icon(Icons.refresh),
               label: Text('إعادة المحاولة'),
               style: ElevatedButton.styleFrom(
@@ -310,11 +293,7 @@ class _BranchDashboardView extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.inbox_outlined,
-            size: 64,
-            color: Colors.white30,
-          ),
+          Icon(Icons.inbox_outlined, size: 64, color: Colors.white30),
           SizedBox(height: 16),
           Text(
             'لا توجد بيانات',
@@ -327,10 +306,7 @@ class _BranchDashboardView extends StatelessWidget {
           SizedBox(height: 8),
           Text(
             'لم يتم العثور على بيانات للعرض',
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.white70,
-            ),
+            style: TextStyle(fontSize: 14, color: Colors.white70),
           ),
         ],
       ),

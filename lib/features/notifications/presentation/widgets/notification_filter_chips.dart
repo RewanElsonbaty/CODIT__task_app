@@ -20,7 +20,7 @@ class NotificationFilterChips extends StatelessWidget {
             child: Row(
               children: NotificationFilter.values.map((filter) {
                 final isSelected = state.filter == filter;
-                
+
                 return Padding(
                   padding: const EdgeInsets.only(left: 8),
                   child: FilterChip(
@@ -33,17 +33,26 @@ class NotificationFilterChips extends StatelessWidget {
                     selectedColor: AppColors.goldenNeon.withOpacity(0.3),
                     checkmarkColor: AppColors.goldenNeon,
                     labelStyle: TextStyle(
-                      color: isSelected ? AppColors.goldenNeon : AppColors.textSecondary,
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                      color: isSelected
+                          ? AppColors.goldenNeon
+                          : AppColors.textSecondary,
+                      fontWeight: isSelected
+                          ? FontWeight.bold
+                          : FontWeight.normal,
                     ),
                     side: BorderSide(
-                      color: isSelected ? AppColors.goldenNeon : AppColors.border.withOpacity(0.3),
+                      color: isSelected
+                          ? AppColors.goldenNeon
+                          : AppColors.border.withOpacity(0.3),
                       width: isSelected ? 2 : 1,
                     ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
                   ),
                 );
               }).toList(),

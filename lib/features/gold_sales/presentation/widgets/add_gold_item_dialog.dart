@@ -8,7 +8,7 @@ import 'package:codit/features/gold_sales/domain/gold_models.dart';
 class AddGoldItemDialog extends StatefulWidget {
   /// قائمة القطع المتاحة
   final List<GoldProduct> availableProducts;
-  
+
   /// Callback عند إضافة قطعة
   final Function(GoldProduct product, int quantity) onAddItem;
 
@@ -25,15 +25,15 @@ class AddGoldItemDialog extends StatefulWidget {
 class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
   final _searchController = TextEditingController();
   final _quantityController = TextEditingController(text: '1');
-  
+
   List<GoldProduct> _filteredProducts = [];
   GoldProduct? _selectedProduct;
   int _quantity = 1;
-  
+
   // فلاتر
   Karat? _selectedKarat;
   String? _selectedCategory;
-  
+
   @override
   void initState() {
     super.initState();
@@ -50,23 +50,24 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
 
   void _filterProducts() {
     final query = _searchController.text.toLowerCase();
-    
+
     setState(() {
       _filteredProducts = widget.availableProducts.where((product) {
         // فلتر البحث
-        final matchesSearch = query.isEmpty ||
+        final matchesSearch =
+            query.isEmpty ||
             product.name.toLowerCase().contains(query) ||
             product.code.toLowerCase().contains(query) ||
             product.barcode.toLowerCase().contains(query);
-        
+
         // فلتر العيار
-        final matchesKarat = _selectedKarat == null || 
-            product.karat == _selectedKarat;
-        
+        final matchesKarat =
+            _selectedKarat == null || product.karat == _selectedKarat;
+
         // فلتر الفئة
-        final matchesCategory = _selectedCategory == null ||
-            product.category == _selectedCategory;
-        
+        final matchesCategory =
+            _selectedCategory == null || product.category == _selectedCategory;
+
         return matchesSearch && matchesKarat && matchesCategory;
       }).toList();
     });
@@ -75,14 +76,14 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
   void _addSelectedProduct() {
     if (_selectedProduct != null && _quantity > 0) {
       widget.onAddItem(_selectedProduct!, _quantity);
-      
+
       // إعادة تعيين الاختيار
       setState(() {
         _selectedProduct = null;
         _quantity = 1;
         _quantityController.text = '1';
       });
-      
+
       // عرض رسالة نجاح
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -109,7 +110,7 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
   @override
   Widget build(BuildContext context) {
     final isMobile = ResponsiveUtils.isMobile(context);
-    
+
     return Dialog(
       backgroundColor: AppColors.background,
       shape: RoundedRectangleBorder(
@@ -131,22 +132,20 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
           children: [
             // Header
             _buildHeader(context),
-            
+
             // Filters Section
             _buildFilters(context, isMobile),
-            
+
             // Search Bar
             _buildSearchBar(context),
-            
+
             // Products Grid/List
-            Expanded(
-              child: _buildProductsList(context, isMobile),
-            ),
-            
+            Expanded(child: _buildProductsList(context, isMobile)),
+
             // Selected Product Summary
             if (_selectedProduct != null)
               _buildSelectedSummary(context, isMobile),
-            
+
             // Actions
             _buildActions(context),
           ],
@@ -160,10 +159,7 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
       padding: EdgeInsets.all(ResponsiveUtils.spacing(context, factor: 2)),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            AppColors.goldenNeon.withOpacity(0.2),
-            AppColors.background,
-          ],
+          colors: [AppColors.goldenNeon.withOpacity(0.2), AppColors.background],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -230,17 +226,13 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           // فلتر العيار
-          Expanded(
-            child: _buildKaratFilter(),
-          ),
+          Expanded(child: _buildKaratFilter()),
           SizedBox(
             width: isMobile ? 0 : ResponsiveUtils.spacing(context),
             height: isMobile ? ResponsiveUtils.spacing(context) : 0,
           ),
           // فلتر الفئة
-          Expanded(
-            child: _buildCategoryFilter(),
-          ),
+          Expanded(child: _buildCategoryFilter()),
         ],
       ),
     );
@@ -263,14 +255,11 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
       dropdownColor: AppColors.card,
       style: const TextStyle(color: AppColors.textPrimary),
       items: [
-        const DropdownMenuItem(
-          value: null,
-          child: Text('الكل'),
+        const DropdownMenuItem(value: null, child: Text('الكل')),
+        ...Karat.values.map(
+          (karat) =>
+              DropdownMenuItem(value: karat, child: Text(karat.displayName)),
         ),
-        ...Karat.values.map((karat) => DropdownMenuItem(
-              value: karat,
-              child: Text(karat.displayName),
-            )),
       ],
       onChanged: (value) {
         setState(() {
@@ -286,7 +275,7 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
         .map((p) => p.category)
         .toSet()
         .toList();
-    
+
     return DropdownButtonFormField<String?>(
       value: _selectedCategory,
       decoration: InputDecoration(
@@ -303,14 +292,11 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
       dropdownColor: AppColors.card,
       style: const TextStyle(color: AppColors.textPrimary),
       items: [
-        const DropdownMenuItem(
-          value: null,
-          child: Text('الكل'),
+        const DropdownMenuItem(value: null, child: Text('الكل')),
+        ...categories.map(
+          (category) =>
+              DropdownMenuItem(value: category, child: Text(category)),
         ),
-        ...categories.map((category) => DropdownMenuItem(
-              value: category,
-              child: Text(category),
-            )),
       ],
       onChanged: (value) {
         setState(() {
@@ -398,7 +384,7 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
       itemBuilder: (context, index) {
         final product = _filteredProducts[index];
         final isSelected = _selectedProduct?.code == product.code;
-        
+
         return _buildProductCard(product, isSelected);
       },
     );
@@ -406,7 +392,7 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
 
   Widget _buildProductCard(GoldProduct product, bool isSelected) {
     final netWeightG = (product.grossWeightMg - product.stonesWeightMg) / 1000;
-    
+
     return GestureDetector(
       onTap: () {
         setState(() {
@@ -430,7 +416,9 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
           color: isSelected ? null : AppColors.card,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? AppColors.goldenNeon : AppColors.border.withOpacity(0.3),
+            color: isSelected
+                ? AppColors.goldenNeon
+                : AppColors.border.withOpacity(0.3),
             width: isSelected ? 2 : 1,
           ),
           boxShadow: isSelected
@@ -476,7 +464,7 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
                       ),
                     ],
                   ),
-                  
+
                   // التفاصيل
                   Column(
                     children: [
@@ -492,17 +480,13 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
                         product.karat.displayName,
                       ),
                       const SizedBox(height: 4),
-                      _buildInfoRow(
-                        Icons.category,
-                        'الفئة',
-                        product.category,
-                      ),
+                      _buildInfoRow(Icons.category, 'الفئة', product.category),
                     ],
                   ),
                 ],
               ),
             ),
-            
+
             // علامة الاختيار
             if (isSelected)
               Positioned(
@@ -514,11 +498,7 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
                     color: AppColors.goldenNeon,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
-                    Icons.check,
-                    color: Colors.black,
-                    size: 16,
-                  ),
+                  child: const Icon(Icons.check, color: Colors.black, size: 16),
                 ),
               ),
           ],
@@ -534,10 +514,7 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
         const SizedBox(width: 6),
         Text(
           '$label: ',
-          style: const TextStyle(
-            color: AppColors.textSecondary,
-            fontSize: 11,
-          ),
+          style: const TextStyle(color: AppColors.textSecondary, fontSize: 11),
         ),
         Expanded(
           child: Text(
@@ -556,10 +533,11 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
 
   Widget _buildSelectedSummary(BuildContext context, bool isMobile) {
     if (_selectedProduct == null) return const SizedBox.shrink();
-    
-    final netWeightG = (_selectedProduct!.grossWeightMg - 
-        _selectedProduct!.stonesWeightMg) / 1000;
-    
+
+    final netWeightG =
+        (_selectedProduct!.grossWeightMg - _selectedProduct!.stonesWeightMg) /
+        1000;
+
     return Container(
       margin: EdgeInsets.all(ResponsiveUtils.horizontalPadding(context)),
       padding: EdgeInsets.all(ResponsiveUtils.spacing(context, factor: 1.5)),
@@ -578,7 +556,11 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
         children: [
           Row(
             children: [
-              const Icon(Icons.check_circle, color: AppColors.successLight, size: 20),
+              const Icon(
+                Icons.check_circle,
+                color: AppColors.successLight,
+                size: 20,
+              ),
               const SizedBox(width: 8),
               const Text(
                 'القطعة المختارة',
@@ -590,9 +572,9 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
               ),
             ],
           ),
-          
+
           const SizedBox(height: 12),
-          
+
           ResponsiveLayout(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -622,12 +604,12 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
                   ],
                 ),
               ),
-              
+
               SizedBox(
                 width: isMobile ? 0 : ResponsiveUtils.spacing(context),
                 height: isMobile ? ResponsiveUtils.spacing(context) : 0,
               ),
-              
+
               // اختيار الكمية
               Expanded(
                 child: Column(
@@ -650,7 +632,8 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
                               ? () {
                                   setState(() {
                                     _quantity--;
-                                    _quantityController.text = _quantity.toString();
+                                    _quantityController.text = _quantity
+                                        .toString();
                                   });
                                 }
                               : null,
@@ -658,11 +641,13 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
                           color: AppColors.goldenNeon,
                           style: IconButton.styleFrom(
                             backgroundColor: AppColors.card,
-                            disabledBackgroundColor: AppColors.card.withOpacity(0.5),
+                            disabledBackgroundColor: AppColors.card.withOpacity(
+                              0.5,
+                            ),
                             padding: const EdgeInsets.all(8),
                           ),
                         ),
-                        
+
                         // حقل الكمية
                         Container(
                           width: 60,
@@ -699,7 +684,7 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
                             },
                           ),
                         ),
-                        
+
                         // زر زيادة
                         IconButton(
                           onPressed: () {
@@ -759,9 +744,9 @@ class _AddGoldItemDialogState extends State<AddGoldItemDialog> {
               ),
             ),
           ),
-          
+
           const SizedBox(width: 12),
-          
+
           // زر إضافة وإنهاء
           Expanded(
             child: ElevatedButton.icon(

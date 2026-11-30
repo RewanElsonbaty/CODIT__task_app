@@ -6,13 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:decimal/decimal.dart';
 
-enum ProductStatus {
-  available,
-  sold,
-  reserved,
-  workshop,
-  transit,
-}
+enum ProductStatus { available, sold, reserved, workshop, transit }
 
 extension ProductStatusExtension on ProductStatus {
   String get label {
@@ -86,17 +80,11 @@ class LineItemCard extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           gradient: LinearGradient(
-            colors: [
-              AppColors.card,
-              AppColors.background,
-            ],
+            colors: [AppColors.card, AppColors.background],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
-          border: Border.all(
-            color: AppColors.goldenNeon,
-            width: 2,
-          ),
+          border: Border.all(color: AppColors.goldenNeon, width: 2),
           boxShadow: [
             BoxShadow(
               color: AppColors.goldenGlow.withOpacity(0.3),
@@ -112,12 +100,11 @@ class LineItemCard extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [
-                    AppColors.primary,
-                    AppColors.secondary,
-                  ],
+                  colors: [AppColors.primary, AppColors.secondary],
                 ),
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(15)),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(15),
+                ),
                 boxShadow: [
                   BoxShadow(
                     color: AppColors.primary.withOpacity(0.3),
@@ -163,7 +150,11 @@ class LineItemCard extends StatelessWidget {
                         const SizedBox(height: 2),
                         Row(
                           children: [
-                            const Icon(Icons.grade, size: 14, color: Colors.white),
+                            const Icon(
+                              Icons.grade,
+                              size: 14,
+                              color: Colors.white,
+                            ),
                             const SizedBox(width: 4),
                             Text(
                               'عيار ${item.karat}',
@@ -175,7 +166,10 @@ class LineItemCard extends StatelessWidget {
                             if (status.isBlocked) ...[
                               const SizedBox(width: 8),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 2,
+                                ),
                                 decoration: BoxDecoration(
                                   color: status.color.withOpacity(0.3),
                                   borderRadius: BorderRadius.circular(12),
@@ -184,7 +178,11 @@ class LineItemCard extends StatelessWidget {
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Icon(status.icon, size: 12, color: status.color),
+                                    Icon(
+                                      status.icon,
+                                      size: 12,
+                                      color: status.color,
+                                    ),
                                     const SizedBox(width: 4),
                                     Text(
                                       status.label,
@@ -233,19 +231,28 @@ class LineItemCard extends StatelessWidget {
                         _buildDetailRow(
                           icon: Icons.scale,
                           label: GoldSalesStrings.weight,
-                          value: '${item.weight.toStringAsFixed(3)} ${GoldSalesStrings.gram}',
+                          value:
+                              '${item.weight.toStringAsFixed(3)} ${GoldSalesStrings.gram}',
                         ),
-                        Divider(height: 16, color: AppColors.border.withOpacity(0.3)),
+                        Divider(
+                          height: 16,
+                          color: AppColors.border.withOpacity(0.3),
+                        ),
                         _buildDetailRow(
                           icon: Icons.auto_awesome,
                           label: GoldSalesStrings.stonesWeight,
-                          value: '${item.stonesWeight.toStringAsFixed(3)} ${GoldSalesStrings.gram}',
+                          value:
+                              '${item.stonesWeight.toStringAsFixed(3)} ${GoldSalesStrings.gram}',
                         ),
-                        Divider(height: 16, color: AppColors.border.withOpacity(0.3)),
+                        Divider(
+                          height: 16,
+                          color: AppColors.border.withOpacity(0.3),
+                        ),
                         _buildDetailRow(
                           icon: Icons.balance,
                           label: GoldSalesStrings.netWeight,
-                          value: '${(item.netMg / 1000).toStringAsFixed(3)} ${GoldSalesStrings.gram}',
+                          value:
+                              '${(item.netMg / 1000).toStringAsFixed(3)} ${GoldSalesStrings.gram}',
                           highlight: true,
                         ),
                       ],
@@ -257,7 +264,8 @@ class LineItemCard extends StatelessWidget {
                   _buildDetailRow(
                     icon: Icons.payments,
                     label: GoldSalesStrings.goldPrice,
-                    value: '${item.goldPricePerGram.toStringAsFixed(2)} ${GoldSalesStrings.egp}',
+                    value:
+                        '${item.goldPricePerGram.toStringAsFixed(2)} ${GoldSalesStrings.egp}',
                   ),
                   const SizedBox(height: 8),
                   _buildDetailRow(
@@ -272,7 +280,8 @@ class LineItemCard extends StatelessWidget {
                     _buildDetailRow(
                       icon: Icons.local_offer,
                       label: GoldSalesStrings.discount,
-                      value: '${item.discountPercent}${GoldSalesStrings.percent}',
+                      value:
+                          '${item.discountPercent}${GoldSalesStrings.percent}',
                       valueColor: AppColors.successLight,
                     ),
                   ],
@@ -298,28 +307,41 @@ class LineItemCard extends StatelessWidget {
                         _buildDetailRow(
                           icon: Icons.monetization_on,
                           label: 'قيمة الذهب',
-                          value: '${(item.goldValuePiastres / 100).toStringAsFixed(2)} ${GoldSalesStrings.egp}',
+                          value:
+                              '${(item.goldValuePiastres / 100).toStringAsFixed(2)} ${GoldSalesStrings.egp}',
                         ),
-                        Divider(height: 16, color: AppColors.border.withOpacity(0.3)),
+                        Divider(
+                          height: 16,
+                          color: AppColors.border.withOpacity(0.3),
+                        ),
                         _buildDetailRow(
                           icon: Icons.construction,
                           label: 'قيمة المصنعية',
-                          value: '${(item.workmanshipPiastres / 100).toStringAsFixed(2)} ${GoldSalesStrings.egp}',
+                          value:
+                              '${(item.workmanshipPiastres / 100).toStringAsFixed(2)} ${GoldSalesStrings.egp}',
                         ),
                         if (item.discountPiastres > 0) ...[
-                          Divider(height: 16, color: AppColors.border.withOpacity(0.3)),
+                          Divider(
+                            height: 16,
+                            color: AppColors.border.withOpacity(0.3),
+                          ),
                           _buildDetailRow(
                             icon: Icons.discount,
                             label: 'الخصم',
-                            value: '${(item.discountPiastres / 100).toStringAsFixed(2)} ${GoldSalesStrings.egp}',
+                            value:
+                                '${(item.discountPiastres / 100).toStringAsFixed(2)} ${GoldSalesStrings.egp}',
                             valueColor: AppColors.successLight,
                           ),
                         ],
-                        Divider(height: 16, color: AppColors.border.withOpacity(0.3)),
+                        Divider(
+                          height: 16,
+                          color: AppColors.border.withOpacity(0.3),
+                        ),
                         _buildDetailRow(
                           icon: Icons.account_balance,
                           label: GoldSalesStrings.tax,
-                          value: '${(item.taxPiastres / 100).toStringAsFixed(2)} ${GoldSalesStrings.egp}',
+                          value:
+                              '${(item.taxPiastres / 100).toStringAsFixed(2)} ${GoldSalesStrings.egp}',
                         ),
                       ],
                     ),
@@ -331,10 +353,7 @@ class LineItemCard extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [
-                          AppColors.primary,
-                          AppColors.secondary,
-                        ],
+                        colors: [AppColors.primary, AppColors.secondary],
                       ),
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
@@ -437,7 +456,11 @@ class LineItemCard extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Row(
           children: [
-            Icon(Icons.warning_amber_rounded, color: AppColors.warningLight, size: 28),
+            Icon(
+              Icons.warning_amber_rounded,
+              color: AppColors.warningLight,
+              size: 28,
+            ),
             SizedBox(width: 12),
             Text('تأكيد الحذف', style: TextStyle(color: Colors.white)),
           ],
@@ -449,7 +472,10 @@ class LineItemCard extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text(GoldSalesStrings.cancel, style: TextStyle(color: AppColors.textSecondary)),
+            child: const Text(
+              GoldSalesStrings.cancel,
+              style: TextStyle(color: AppColors.textSecondary),
+            ),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),

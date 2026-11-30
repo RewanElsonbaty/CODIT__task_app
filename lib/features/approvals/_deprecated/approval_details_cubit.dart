@@ -162,7 +162,7 @@ class ApprovalDetailsCubit extends Cubit<ApprovalDetailsState> {
 
     // 1️⃣ منع الضغط المتكرر
     if (_isProcessing) {
-      emit(ApprovalDetailsError('جاري معالجة الطلب، الرجاء الانتظار'));
+      emit(ApprovalDetailsError('جارٍ معالجة الطلب، الرجاء الانتظار'));
       return;
     }
 

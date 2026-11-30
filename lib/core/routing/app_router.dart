@@ -3,12 +3,17 @@ import 'package:codit/features/auth/presentation/screens/login_screen.dart';
 import 'package:codit/features/auth/presentation/screens/otp_screen.dart';
 import 'package:codit/features/auth/presentation/screens/device_verification_screen.dart';
 import 'package:codit/features/gold_sales/presentation/gold_sale_page.dart';
+import 'package:codit/features/gold_sales/presentation/pages/new_gold_invoice_page.dart';
+import 'package:codit/features/gold_sales/presentation/pages/gold_invoice_flow_page.dart';
 import 'package:codit/features/notifications/presentation/pages/notifications_page.dart';
 import 'package:codit/features/approvals/presentation/approvals_page.dart';
 import 'package:codit/features/approvals/presentation/approval_details_screen.dart';
+import 'package:codit/features/approvals/presentation/pages/approvals_list_new_page.dart';
+import 'package:codit/features/approvals/presentation/pages/approval_detail_new_page.dart';
 import 'package:codit/features/approvals/presentation/installment_requests_page.dart';
 import 'package:codit/features/approvals/presentation/create_installment_request_page.dart';
 import 'package:codit/features/installments/presentation/installments_simple_page.dart';
+import 'package:codit/features/installments/presentation/pages/installment_details_page.dart';
 import 'package:codit/features/branches/presentation/branches_simple_page.dart';
 import 'package:codit/features/branches/presentation/branch_details_page.dart';
 import 'package:codit/features/branches/presentation/branch_installments_page.dart';
@@ -124,8 +129,8 @@ GoRouter buildRouter(AuthCubit authCubit) {
           final authState = authCubit.state;
           if (authState is AuthAuthenticated) {
             final permissions = authState.user.permissions;
-            if (permissions.contains('all') || 
-                permissions.contains('gold_sales') || 
+            if (permissions.contains('all') ||
+                permissions.contains('gold_sales') ||
                 permissions.contains('gold_pos')) {
               return null; // Allow access
             }
@@ -135,29 +140,88 @@ GoRouter buildRouter(AuthCubit authCubit) {
         builder: (_, __) => const GoldSalePage(),
       ),
 
-      // Approvals
+      // New Gold Invoice
+      GoRoute(
+        path: '/gold/new',
+        redirect: (context, state) {
+          final authState = authCubit.state;
+          if (authState is AuthAuthenticated) {
+            final permissions = authState.user.permissions;
+            if (permissions.contains('all') ||
+                permissions.contains('gold_sales') ||
+                permissions.contains('gold_pos')) {
+              return null; // Allow access
+            }
+          }
+          return '/home'; // Redirect to home if no permission
+        },
+        builder: (_, __) => const NewGoldInvoicePage(),
+      ),
+
+      // Gold Invoice Flow (Complete 3-step process)
+      GoRoute(
+        path: '/gold/flow',
+        redirect: (context, state) {
+          final authState = authCubit.state;
+          if (authState is AuthAuthenticated) {
+            final permissions = authState.user.permissions;
+            if (permissions.contains('all') ||
+                permissions.contains('gold_sales') ||
+                permissions.contains('gold_pos')) {
+              return null; // Allow access
+            }
+          }
+          return '/home'; // Redirect to home if no permission
+        },
+        builder: (_, __) => const GoldInvoiceFlowPage(),
+      ),
+
+      // Approvals - New Implementation
       GoRoute(
         path: '/approvals',
         redirect: (context, state) {
           final authState = authCubit.state;
           if (authState is AuthAuthenticated) {
             final permissions = authState.user.permissions;
-            if (permissions.contains('all') || 
-                permissions.contains('approvals') || 
+            if (permissions.contains('all') ||
+                permissions.contains('approvals') ||
                 permissions.contains('approval_management')) {
               return null; // Allow access
             }
           }
           return '/home'; // Redirect to home if no permission
         },
+        builder: (_, __) => const ApprovalsListNewPage(),
+      ),
+      GoRoute(
+        path: '/approvals/:requestId',
+        redirect: (context, state) {
+          final authState = authCubit.state;
+          if (authState is AuthAuthenticated) {
+            final permissions = authState.user.permissions;
+            if (permissions.contains('all') ||
+                permissions.contains('approvals') ||
+                permissions.contains('approval_management')) {
+              return null;
+            }
+          }
+          return '/home';
+        },
+        builder: (_, state) {
+          final requestId = state.pathParameters['requestId']!;
+          return ApprovalDetailNewPage(requestId: requestId);
+        },
+      ),
+
+      // Old Approvals Routes (for backward compatibility)
+      GoRoute(
+        path: '/approvals-old',
         builder: (_, __) => const ApprovalsPage(),
       ),
       GoRoute(
-        path: '/approvals/:id',
+        path: '/approvals-old/:id',
         builder: (_, state) {
           final id = state.pathParameters['id'];
-          // في الواقع، يجب جلب التفاصيل من API
-          // لكن للتبسيط، سنمرر placeholder
           return ApprovalDetailsScreen(
             request: {
               'id': id,
@@ -183,8 +247,8 @@ GoRouter buildRouter(AuthCubit authCubit) {
           final authState = authCubit.state;
           if (authState is AuthAuthenticated) {
             final permissions = authState.user.permissions;
-            if (permissions.contains('all') || 
-                permissions.contains('installments') || 
+            if (permissions.contains('all') ||
+                permissions.contains('installments') ||
                 permissions.contains('payments') ||
                 permissions.contains('installments_pos')) {
               return null; // Allow access
@@ -195,6 +259,27 @@ GoRouter buildRouter(AuthCubit authCubit) {
         builder: (_, __) => const InstallmentsSimplePage(),
       ),
 
+      // Installment Details
+      GoRoute(
+        path: '/installments/:contractId',
+        redirect: (context, state) {
+          final authState = authCubit.state;
+          if (authState is AuthAuthenticated) {
+            final permissions = authState.user.permissions;
+            if (permissions.contains('all') ||
+                permissions.contains('installments') ||
+                permissions.contains('payments')) {
+              return null;
+            }
+          }
+          return '/home';
+        },
+        builder: (_, state) {
+          final contractId = state.pathParameters['contractId']!;
+          return InstallmentDetailsPage(contractId: contractId);
+        },
+      ),
+
       // Branch Monitoring
       GoRoute(
         path: '/branches',
@@ -202,8 +287,8 @@ GoRouter buildRouter(AuthCubit authCubit) {
           final authState = authCubit.state;
           if (authState is AuthAuthenticated) {
             final permissions = authState.user.permissions;
-            if (permissions.contains('all') || 
-                permissions.contains('branches') || 
+            if (permissions.contains('all') ||
+                permissions.contains('branches') ||
                 permissions.contains('monitoring')) {
               return null; // Allow access
             }
@@ -219,8 +304,8 @@ GoRouter buildRouter(AuthCubit authCubit) {
           final authState = authCubit.state;
           if (authState is AuthAuthenticated) {
             final permissions = authState.user.permissions;
-            if (permissions.contains('all') || 
-                permissions.contains('branches') || 
+            if (permissions.contains('all') ||
+                permissions.contains('branches') ||
                 permissions.contains('monitoring')) {
               return null;
             }
@@ -239,7 +324,7 @@ GoRouter buildRouter(AuthCubit authCubit) {
           final authState = authCubit.state;
           if (authState is AuthAuthenticated) {
             final permissions = authState.user.permissions;
-            if (permissions.contains('all') || 
+            if (permissions.contains('all') ||
                 permissions.contains('branches') ||
                 permissions.contains('installments') ||
                 permissions.contains('monitoring')) {
@@ -274,7 +359,7 @@ GoRouter buildRouter(AuthCubit authCubit) {
         },
         builder: (_, __) => const AdminDashboardPage(),
       ),
-      
+
       // Staff Reports (للمالك فقط)
       GoRoute(
         path: '/admin/staff-reports',
@@ -298,7 +383,7 @@ GoRouter buildRouter(AuthCubit authCubit) {
           final authState = authCubit.state;
           if (authState is AuthAuthenticated) {
             final permissions = authState.user.permissions;
-            if (permissions.contains('staff_management') || 
+            if (permissions.contains('staff_management') ||
                 permissions.contains('approvals')) {
               return null; // Allow access - manager only
             }
@@ -315,7 +400,7 @@ GoRouter buildRouter(AuthCubit authCubit) {
           final authState = authCubit.state;
           if (authState is AuthAuthenticated) {
             final permissions = authState.user.permissions;
-            if (permissions.contains('all') || 
+            if (permissions.contains('all') ||
                 permissions.contains('installments') ||
                 permissions.contains('approvals')) {
               return null;
@@ -327,7 +412,7 @@ GoRouter buildRouter(AuthCubit authCubit) {
           final authState = authCubit.state;
           String userRole = 'manager';
           String? branchId;
-          
+
           if (authState is AuthAuthenticated) {
             if (authState.user.permissions.contains('all')) {
               userRole = 'owner';
@@ -336,14 +421,14 @@ GoRouter buildRouter(AuthCubit authCubit) {
               branchId = authState.user.branchId;
             }
           }
-          
+
           return InstallmentRequestsPage(
             userRole: userRole,
             branchId: branchId,
           );
         },
       ),
-      
+
       GoRoute(
         path: '/create-installment-request',
         redirect: (context, state) {

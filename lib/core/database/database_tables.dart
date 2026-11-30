@@ -87,7 +87,7 @@ class SentApprovalDecisions extends Table {
   TextColumn get rejectionReason => text().nullable()();
   DateTimeColumn get timestamp => dateTime()();
   TextColumn get accountId => text()();
-  
+
   @override
   Set<Column> get primaryKey => {idempotencyKey};
 }

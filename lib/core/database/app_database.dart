@@ -27,7 +27,7 @@ class AppDatabase extends _$AppDatabase {
 
   @override
   int get schemaVersion => 1;
-  
+
   // TODO: Migration - uncomment after build_runner completes
   // @override
   // MigrationStrategy get migration {

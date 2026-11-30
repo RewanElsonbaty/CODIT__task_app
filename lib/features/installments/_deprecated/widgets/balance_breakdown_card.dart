@@ -50,10 +50,7 @@ class BalanceBreakdownCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 const Text(
                   'تفاصيل الرصيد',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
               ],
             ),
@@ -144,10 +141,7 @@ class BalanceBreakdownCard extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(
-                      Icons.block,
-                      color: Colors.grey.shade600,
-                    ),
+                    Icon(Icons.block, color: Colors.grey.shade600),
                     const SizedBox(width: 12),
                     const Expanded(
                       child: Text(
@@ -169,18 +163,11 @@ class BalanceBreakdownCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    Icons.sync,
-                    size: 14,
-                    color: Colors.grey.shade600,
-                  ),
+                  Icon(Icons.sync, size: 14, color: Colors.grey.shade600),
                   const SizedBox(width: 4),
                   Text(
                     'آخر تحديث: ${_formatTime(lastSyncTime!)}',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
                   ),
                 ],
               ),
@@ -226,19 +213,12 @@ class _BalanceRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(
-          icon,
-          color: iconColor,
-          size: 20,
-        ),
+        Icon(icon, color: iconColor, size: 20),
         const SizedBox(width: 8),
         Expanded(
           child: Text(
             label,
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w500,
-            ),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
           ),
         ),
         Text(

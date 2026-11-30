@@ -981,7 +981,7 @@ class _DecisionButtons extends StatelessWidget {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.refresh),
-              label: Text(isRefreshing ? 'جاري التحديث...' : 'تحديث التفاصيل'),
+              label: Text(isRefreshing ? 'جارٍ التحديث...' : 'تحديث التفاصيل'),
             ),
 
           const SizedBox(height: 8),

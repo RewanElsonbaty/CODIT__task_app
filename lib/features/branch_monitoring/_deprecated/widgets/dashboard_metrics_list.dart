@@ -22,11 +22,10 @@ class DashboardMetricsList extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       children: [
         // وقت آخر تحديث
-        if (lastUpdate != null)
-          _buildLastUpdateCard(theme),
-        
+        if (lastUpdate != null) _buildLastUpdateCard(theme),
+
         const SizedBox(height: 16),
-        
+
         // المبيعات
         _buildMetricCard(
           theme,
@@ -43,15 +42,12 @@ class DashboardMetricsList extends StatelessWidget {
               'مبيعات اليوم',
               Money(payload['sales_today_piastres'] as int).formatEgp(),
             ),
-            _buildMetricRow(
-              'عدد العمليات',
-              '${payload['sales_count']}',
-            ),
+            _buildMetricRow('عدد العمليات', '${payload['sales_count']}'),
           ],
         ),
-        
+
         const SizedBox(height: 12),
-        
+
         // النقدية
         _buildMetricCard(
           theme,
@@ -66,9 +62,9 @@ class DashboardMetricsList extends StatelessWidget {
             ),
           ],
         ),
-        
+
         const SizedBox(height: 12),
-        
+
         // أسعار الذهب
         if (goldPrices.isNotEmpty)
           _buildMetricCard(
@@ -84,9 +80,9 @@ class DashboardMetricsList extends StatelessWidget {
                 ),
             ],
           ),
-        
+
         const SizedBox(height: 12),
-        
+
         // آخر العمليات
         _buildOperationsCard(theme, operations),
       ],
@@ -96,18 +92,14 @@ class DashboardMetricsList extends StatelessWidget {
   Widget _buildLastUpdateCard(ThemeData theme) {
     final cairoTime = _toCairoTime(lastUpdate!);
     final formatter = DateFormat('d/M/yyyy - h:mm:ss a', 'ar');
-    
+
     return Card(
       color: theme.colorScheme.primaryContainer.withOpacity(0.3),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Row(
           children: [
-            Icon(
-              Icons.access_time,
-              size: 20,
-              color: theme.colorScheme.primary,
-            ),
+            Icon(Icons.access_time, size: 20, color: theme.colorScheme.primary),
             const SizedBox(width: 8),
             Expanded(
               child: Column(
@@ -182,13 +174,7 @@ class DashboardMetricsList extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 15,
-              color: Colors.grey[700],
-            ),
-          ),
+          Text(label, style: TextStyle(fontSize: 15, color: Colors.grey[700])),
           Text(
             value,
             style: TextStyle(
@@ -218,7 +204,11 @@ class DashboardMetricsList extends StatelessWidget {
                     color: Colors.purple.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Icon(Icons.history, color: Colors.purple, size: 24),
+                  child: const Icon(
+                    Icons.history,
+                    color: Colors.purple,
+                    size: 24,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Text(
@@ -244,10 +234,7 @@ class DashboardMetricsList extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text(
                         'لا توجد عمليات حديثة',
-                        style: TextStyle(
-                          color: Colors.grey[600],
-                          fontSize: 14,
-                        ),
+                        style: TextStyle(color: Colors.grey[600], fontSize: 14),
                       ),
                     ],
                   ),
@@ -264,7 +251,7 @@ class DashboardMetricsList extends StatelessWidget {
   Widget _buildOperationTile(Map op) {
     final cairoTime = _toCairoTime(DateTime.parse(op['timestamp'] as String));
     final timeFormatter = DateFormat('h:mm a', 'ar');
-    
+
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
@@ -289,17 +276,11 @@ class DashboardMetricsList extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   '${op['branch']} • ${op['employee']}',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Colors.grey[600],
-                  ),
+                  style: TextStyle(fontSize: 13, color: Colors.grey[600]),
                 ),
                 Text(
                   timeFormatter.format(cairoTime),
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey[500],
-                  ),
+                  style: TextStyle(fontSize: 12, color: Colors.grey[500]),
                 ),
               ],
             ),

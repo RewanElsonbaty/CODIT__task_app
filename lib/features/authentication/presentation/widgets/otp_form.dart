@@ -81,9 +81,7 @@ class _OtpFormState extends State<OtpForm> {
         content: const Text('تم إرسال رمز جديد'),
         backgroundColor: AppColors.successDark,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
     );
     _startResendTimer();
@@ -168,11 +166,7 @@ class _OtpFormState extends State<OtpForm> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
-                  Icons.info_outline,
-                  size: 18,
-                  color: AppColors.goldenNeon,
-                ),
+                Icon(Icons.info_outline, size: 18, color: AppColors.goldenNeon),
                 const SizedBox(width: 8),
                 Text(
                   'رمز الاختبار: $testOtp',
@@ -204,7 +198,7 @@ class _OtpFormState extends State<OtpForm> {
                   children: List.generate(6, (index) {
                     // ✅ عكس الترتيب عشان يبدأ من اليمين
                     final rtlIndex = 5 - index;
-                    
+
                     return SizedBox(
                       width: actualWidth,
                       height: isSmallScreen ? 50 : 55,
@@ -324,10 +318,7 @@ class _OtpFormState extends State<OtpForm> {
               ),
               child: Row(
                 children: [
-                  const Icon(
-                    Icons.error_outline,
-                    color: AppColors.errorLight,
-                  ),
+                  const Icon(Icons.error_outline, color: AppColors.errorLight),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(

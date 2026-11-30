@@ -32,7 +32,11 @@ class AdminDashboardPage extends StatelessWidget {
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.admin_panel_settings, size: 48, color: Colors.black),
+                  Icon(
+                    Icons.admin_panel_settings,
+                    size: 48,
+                    color: Colors.black,
+                  ),
                   SizedBox(width: 16),
                   Expanded(
                     child: Column(
@@ -49,10 +53,7 @@ class AdminDashboardPage extends StatelessWidget {
                         SizedBox(height: 4),
                         Text(
                           'الوصول الكامل لكل شيء - أنت المالك',
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.black87,
-                          ),
+                          style: TextStyle(fontSize: 14, color: Colors.black87),
                         ),
                       ],
                     ),
@@ -292,10 +293,7 @@ class AdminDashboardPage extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             gradient: LinearGradient(
-              colors: [
-                color.withOpacity(0.1),
-                color.withOpacity(0.05),
-              ],
+              colors: [color.withOpacity(0.1), color.withOpacity(0.05)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -320,10 +318,7 @@ class AdminDashboardPage extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 subtitle,
-                style: TextStyle(
-                  fontSize: 10,
-                  color: Colors.grey[600],
-                ),
+                style: TextStyle(fontSize: 10, color: Colors.grey[600]),
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

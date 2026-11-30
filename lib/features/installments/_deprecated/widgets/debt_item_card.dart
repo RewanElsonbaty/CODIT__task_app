@@ -15,26 +15,20 @@ class DebtItemCard extends StatelessWidget {
     final statusColor = isPaid
         ? AppColors.successDark
         : isOverdue
-            ? AppColors.errorDark
-            : AppColors.warningDark;
+        ? AppColors.errorDark
+        : AppColors.warningDark;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            AppColors.card,
-            AppColors.background,
-          ],
+          colors: [AppColors.card, AppColors.background],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: AppColors.goldenNeon,
-          width: 2,
-        ),
+        border: Border.all(color: AppColors.goldenNeon, width: 2),
         boxShadow: [
           BoxShadow(
             color: AppColors.goldenGlow.withOpacity(0.3),
@@ -58,11 +52,7 @@ class DebtItemCard extends StatelessWidget {
                       color: statusColor.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: Icon(
-                      _getStatusIcon(),
-                      color: statusColor,
-                      size: 18,
-                    ),
+                    child: Icon(_getStatusIcon(), color: statusColor, size: 18),
                   ),
                   const SizedBox(width: 12),
                   Text(
@@ -76,13 +66,14 @@ class DebtItemCard extends StatelessWidget {
                 ],
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: statusColor.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: statusColor.withOpacity(0.5),
-                  ),
+                  border: Border.all(color: statusColor.withOpacity(0.5)),
                 ),
                 child: Text(
                   _getStatusLabel(),
@@ -130,20 +121,27 @@ class DebtItemCard extends StatelessWidget {
               Icon(
                 isOverdue ? Icons.error : Icons.calendar_today,
                 size: 16,
-                color: isOverdue ? AppColors.errorDark : AppColors.textSecondary,
+                color: isOverdue
+                    ? AppColors.errorDark
+                    : AppColors.textSecondary,
               ),
               const SizedBox(width: 6),
               Text(
                 'تاريخ الاستحقاق: ${DateFormat('yyyy-MM-dd').format(debt.dueDate)}',
                 style: TextStyle(
                   fontSize: 13,
-                  color: isOverdue ? AppColors.errorDark : AppColors.textSecondary,
+                  color: isOverdue
+                      ? AppColors.errorDark
+                      : AppColors.textSecondary,
                 ),
               ),
               if (isOverdue) ...[
                 const SizedBox(width: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 2,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.errorDark.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(8),
@@ -202,10 +200,7 @@ class DebtItemCard extends StatelessWidget {
             const SizedBox(width: 4),
             Text(
               label,
-              style: TextStyle(
-                fontSize: 12,
-                color: color.withOpacity(0.8),
-              ),
+              style: TextStyle(fontSize: 12, color: color.withOpacity(0.8)),
             ),
           ],
         ),

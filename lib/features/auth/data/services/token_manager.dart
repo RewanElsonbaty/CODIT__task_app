@@ -4,7 +4,7 @@ import '../../domain/models/auth_models.dart';
 import '../../domain/repositories/auth_repository.dart';
 
 /// Token manager with single-flight refresh mechanism
-/// 
+///
 /// Ensures that only one token refresh is in progress at a time,
 /// even if multiple requests need a refreshed token simultaneously.
 class TokenManager {
@@ -13,14 +13,14 @@ class TokenManager {
   // Single-flight refresh control
   Future<AuthTokens?>? _refreshFuture;
   bool _isRefreshing = false;
-  
+
   // Logout flag to prevent re-authentication after logout
   bool _isLoggingOut = false;
 
   TokenManager(this._repository);
 
   /// Get current valid tokens
-  /// 
+  ///
   /// If tokens are expired, triggers a refresh.
   /// If refresh is already in progress, waits for it to complete.
   Future<AuthTokens?> getValidTokens() async {
@@ -65,17 +65,17 @@ class TokenManager {
     try {
       // Wait for refresh to complete
       final newTokens = await _refreshFuture;
-      
+
       // Mark refresh as complete
       _isRefreshing = false;
       _refreshFuture = null;
-      
+
       return newTokens;
     } catch (e) {
       // Mark refresh as complete even on error
       _isRefreshing = false;
       _refreshFuture = null;
-      
+
       debugPrint('[TokenManager] Refresh failed: $e');
       return null;
     }
@@ -104,22 +104,24 @@ class TokenManager {
       (newTokens) async {
         // Check again if logout happened
         if (_isLoggingOut) {
-          debugPrint('[TokenManager] Logout detected after refresh, discarding tokens');
+          debugPrint(
+            '[TokenManager] Logout detected after refresh, discarding tokens',
+          );
           return null;
         }
 
         debugPrint('[TokenManager] Refresh successful');
-        
+
         // Save new tokens
         await _repository.saveTokens(newTokens);
-        
+
         return newTokens;
       },
     );
   }
 
   /// Mark logout as in progress
-  /// 
+  ///
   /// This prevents token refresh from re-authenticating the user
   /// after they explicitly logged out.
   void markLoggingOut() {
@@ -128,7 +130,7 @@ class TokenManager {
   }
 
   /// Reset logout flag
-  /// 
+  ///
   /// Should be called after logout is complete.
   void resetLogoutFlag() {
     debugPrint('[TokenManager] Resetting logout flag');

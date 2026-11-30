@@ -139,7 +139,9 @@ class MockInstallmentsApi {
     );
 
     // إنشاء عميل إذا لم يكن موجودًا
-    final existingCustomer = _customers.where((c) => c['id'] == customerId).firstOrNull;
+    final existingCustomer = _customers
+        .where((c) => c['id'] == customerId)
+        .firstOrNull;
     if (existingCustomer == null) {
       _customers.add({
         'id': customerId,
@@ -157,14 +159,15 @@ class MockInstallmentsApi {
       });
     } else {
       // تحديث بيانات العميل
-      existingCustomer['total_debt'] = 
-          (existingCustomer['total_debt'] as double) + (totalAmount - downPayment);
-      existingCustomer['contracts_count'] = 
+      existingCustomer['total_debt'] =
+          (existingCustomer['total_debt'] as double) +
+          (totalAmount - downPayment);
+      existingCustomer['contracts_count'] =
           (existingCustomer['contracts_count'] as int) + 1;
     }
 
     final remainingAmount = totalAmount - downPayment;
-    
+
     final contractId = 'cont_req_${requestNumber.split('-').last}';
 
     final contract = {

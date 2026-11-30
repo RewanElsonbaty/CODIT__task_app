@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:codit/features/installments/data/mock_installments_api.dart';
-import 'package:codit/core/data/mock_api_client.dart';
 import 'package:codit/core/errors/exceptions.dart';
 
 /// Critical Tests للـ Installments
@@ -33,7 +32,7 @@ void main() {
     test('FIFO: ترتيب الدفعات حسب الأقدم أولاً', () async {
       // Scenario: عميل لديه 3 عقود، ندفع دفعة واحدة
       // يجب أن تُسجل للعقد الأقدم أولاً
-      
+
       // 1. إنشاء 3 عقود في أوقات مختلفة
       final contract1 = await api.createContract(
         customerId: 'cust_test_001',
@@ -100,10 +99,10 @@ void main() {
       // العقد cont_002 في البيانات التجريبية متأخر
       // (بدأ قبل 240 يوم ≈ 8 أشهر، ودُفع منه 8 أقساط فقط)
       expect(overdueResult['success'], true);
-      
+
       final overdueContracts = overdueResult['data']['contracts'] as List;
       expect(overdueContracts, isNotEmpty);
-      
+
       // التحقق من وجود العقد المتأخر
       final hasOverdue = overdueContracts.any((c) => c['id'] == 'cont_002');
       expect(hasOverdue, true);
@@ -123,13 +122,14 @@ void main() {
 
       // ignore: unused_local_variable
       final contractId = createResult['data']['id'] as String;
-      final monthlyInstallment = createResult['data']['monthly_installment'] as double;
+      final monthlyInstallment =
+          createResult['data']['monthly_installment'] as double;
 
       // في الواقع، يجب حساب Late Fee بناءً على:
       // - عدد الأيام المتأخرة
       // - نسبة الرسوم (5%)
       // - المبلغ المتأخر
-      
+
       // Expected Late Fee = monthlyInstallment * (5/100)
       final expectedLateFee = monthlyInstallment * 0.05;
 
@@ -150,7 +150,8 @@ void main() {
       );
 
       final contractId = createResult['data']['id'] as String;
-      final monthlyInstallment = createResult['data']['monthly_installment'] as double;
+      final monthlyInstallment =
+          createResult['data']['monthly_installment'] as double;
 
       // 2. دفع مبلغ = 3 أقساط
       final bigPayment = monthlyInstallment * 3;
@@ -165,7 +166,7 @@ void main() {
       // في الواقع، يجب تقسيم الدفعة على أقساط متعددة
       final updated = await api.getContract(contractId);
       expect(updated['data']['paid_installments'], 1);
-      
+
       // المتبقي يجب أن ينقص بالمبلغ المدفوع
       final expectedRemaining = 60000.0 - bigPayment;
       expect(updated['data']['remaining_amount'], expectedRemaining);
@@ -184,7 +185,8 @@ void main() {
       );
 
       final contractId = createResult['data']['id'] as String;
-      final monthlyInstallment = createResult['data']['monthly_installment'] as double;
+      final monthlyInstallment =
+          createResult['data']['monthly_installment'] as double;
 
       // 2. دفع القسط الأول
       await api.recordPayment(
@@ -213,7 +215,7 @@ void main() {
       // 1. البحث عن عميل لديه ديون متأخرة
       final searchResult = await api.searchCustomer(phone: '01098765432');
       final customer = (searchResult['data']['customers'] as List).first;
-      
+
       expect(customer['overdue_debt'], greaterThan(0));
 
       // في الواقع، يجب أن يفشل إنشاء عقد جديد
@@ -259,13 +261,13 @@ void main() {
 
       // 3. الحصول على سجل الدفعات
       final historyResult = await api.getContractPayments(contractId);
-      
+
       final payments = historyResult['data']['payments'] as List;
       expect(payments.length, 3);
-      
+
       final totalPaid = historyResult['data']['total_paid'] as double;
       expect(totalPaid, 30000.0);
-      
+
       // التحقق من الترتيب الصحيح
       expect(payments[0]['notes'], 'الدفعة الأولى');
       expect(payments[1]['notes'], 'الدفعة الثانية');

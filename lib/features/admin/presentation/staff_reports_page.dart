@@ -22,7 +22,11 @@ class StaffReportsPage extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               child: Row(
                 children: [
-                  const Icon(Icons.people, size: 48, color: AppColors.goldenNeon),
+                  const Icon(
+                    Icons.people,
+                    size: 48,
+                    color: AppColors.goldenNeon,
+                  ),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
@@ -106,10 +110,7 @@ class StaffReportsPage extends StatelessWidget {
                 children: [
                   const Text(
                     'الملخص الإجمالي',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 16),
                   _buildSummaryRow('إجمالي المبيعات اليوم', '105,000 ج.م'),
@@ -165,10 +166,7 @@ class StaffReportsPage extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         role,
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.grey[600],
-                        ),
+                        style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                       ),
                     ],
                   ),
@@ -208,11 +206,7 @@ class StaffReportsPage extends StatelessWidget {
                     Colors.green,
                   ),
                 ),
-                Container(
-                  width: 1,
-                  height: 40,
-                  color: Colors.grey[300],
-                ),
+                Container(width: 1, height: 40, color: Colors.grey[300]),
                 Expanded(
                   child: _buildStatItem(
                     'العمليات',
@@ -278,10 +272,7 @@ class StaffReportsPage extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 11,
-            color: AppColors.textSecondary,
-          ),
+          style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
           textAlign: TextAlign.center,
         ),
       ],

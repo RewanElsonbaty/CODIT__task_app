@@ -5,10 +5,7 @@ import '../../domain/models/branch_summary.dart';
 class CashSummaryCard extends StatelessWidget {
   final CashSummary cash;
 
-  const CashSummaryCard({
-    super.key,
-    required this.cash,
-  });
+  const CashSummaryCard({super.key, required this.cash});
 
   @override
   Widget build(BuildContext context) {
@@ -16,10 +13,7 @@ class CashSummaryCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            Color(0xFF1A1A1A),
-            Color(0xFF2A2A2A),
-          ],
+          colors: [Color(0xFF1A1A1A), Color(0xFF2A2A2A)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -106,10 +100,7 @@ class CashSummaryCard extends StatelessWidget {
         Expanded(
           child: Text(
             label,
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.white70,
-            ),
+            style: TextStyle(fontSize: 14, color: Colors.white70),
           ),
         ),
         Text(

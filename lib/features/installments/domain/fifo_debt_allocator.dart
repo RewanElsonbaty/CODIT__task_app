@@ -22,8 +22,9 @@ class FifoDebtAllocator {
     for (final debt in sorted) {
       if (remaining <= 0) break;
       if (debt.remainingPiastres <= 0) continue;
-      final applied =
-          remaining < debt.remainingPiastres ? remaining : debt.remainingPiastres;
+      final applied = remaining < debt.remainingPiastres
+          ? remaining
+          : debt.remainingPiastres;
       debt.collectedPiastres += applied;
       debt.remainingPiastres -= applied;
       remaining -= applied;

@@ -1,0 +1,13 @@
+﻿# تقرير مراجعة الأخطاء الإملائية في المشروع
+
+## الملفات التي تم فحصها:
+
+### lib\features\gold_sales\presentation\pages\new_gold_invoice_page.dart
+- حجم الملف: 11671 حرف
+
+### lib\features\gold_sales\presentation\widgets\payment_section.dart
+- حجم الملف: 14077 حرف
+
+### lib\features\approvals\presentation\approvals_page.dart
+- حجم الملف: 27060 حرف
+

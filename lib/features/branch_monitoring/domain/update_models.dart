@@ -31,13 +31,13 @@ class DashboardUpdate extends Equatable {
 
   @override
   List<Object?> get props => [
-        sequenceNumber,
-        branchId,
-        timestamp,
-        salesDeltaPiastres,
-        cashDeltaPiastres,
-        goldPricePiastres,
-      ];
+    sequenceNumber,
+    branchId,
+    timestamp,
+    salesDeltaPiastres,
+    cashDeltaPiastres,
+    goldPricePiastres,
+  ];
 }
 
 /// Tracker لآخر sequence لكل فرع
@@ -67,10 +67,7 @@ class SequenceTracker {
 
 /// Response من السيرفر مع تحديثات أو بيانات كاملة
 class DashboardResponse {
-  const DashboardResponse({
-    this.fullData,
-    this.updates = const [],
-  });
+  const DashboardResponse({this.fullData, this.updates = const []});
 
   final DashboardData? fullData;
   final List<DashboardUpdate> updates;
@@ -150,15 +147,15 @@ class DashboardData extends Equatable {
 
   @override
   List<Object?> get props => [
-        branchId,
-        branchName,
-        salesPiastres,
-        cashPiastres,
-        goldPricePiastres,
-        recentOperations,
-        lastUpdated,
-        sequenceNumber,
-      ];
+    branchId,
+    branchName,
+    salesPiastres,
+    cashPiastres,
+    goldPricePiastres,
+    recentOperations,
+    lastUpdated,
+    sequenceNumber,
+  ];
 }
 
 class RecentOperation extends Equatable {

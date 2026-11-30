@@ -15,7 +15,7 @@ class LocaleCubit extends Cubit<Locale> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final savedLanguageCode = prefs.getString(_localeKey);
-      
+
       if (savedLanguageCode != null) {
         emit(Locale(savedLanguageCode, ''));
       }

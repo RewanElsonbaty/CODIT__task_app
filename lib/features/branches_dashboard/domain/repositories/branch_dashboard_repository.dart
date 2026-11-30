@@ -6,14 +6,14 @@ import '../models/branch_selection.dart';
 /// Repository for branch dashboard data with real-time updates
 abstract class BranchDashboardRepository {
   /// Get initial snapshot of branch data
-  /// 
+  ///
   /// Returns full data with current sequence number
   Future<Either<Failure, BranchSummary>> getBranchSnapshot({
     String? branchId, // null = all branches
   });
 
   /// Stream of incremental updates for a branch
-  /// 
+  ///
   /// Each update contains a sequence number to prevent duplicates
   /// If a sequence gap is detected, client should request a new snapshot
   Stream<Either<Failure, BranchUpdate>> watchBranchUpdates({

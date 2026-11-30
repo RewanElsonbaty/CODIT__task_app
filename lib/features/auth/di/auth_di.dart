@@ -13,21 +13,19 @@ import '../domain/repositories/auth_repository.dart';
 import '../presentation/auth_cubit.dart';
 
 /// Setup authentication dependency injection
-/// 
+///
 /// This function registers all authentication-related dependencies
 /// with GetIt service locator.
 void setupAuthDependencies(GetIt getIt) {
   // ==================== External Dependencies ====================
-  
+
   // Flutter Secure Storage
   getIt.registerLazySingleton<FlutterSecureStorage>(
     () => const FlutterSecureStorage(),
   );
 
   // Device Info Plugin
-  getIt.registerLazySingleton<DeviceInfoPlugin>(
-    () => DeviceInfoPlugin(),
-  );
+  getIt.registerLazySingleton<DeviceInfoPlugin>(() => DeviceInfoPlugin());
 
   // Firebase Messaging
   getIt.registerLazySingleton<FirebaseMessaging>(
@@ -35,7 +33,7 @@ void setupAuthDependencies(GetIt getIt) {
   );
 
   // ==================== Services ====================
-  
+
   // Secure Storage Service
   getIt.registerLazySingleton<SecureStorageService>(
     () => SecureStorageService(getIt<FlutterSecureStorage>()),
@@ -52,13 +50,10 @@ void setupAuthDependencies(GetIt getIt) {
   );
 
   // ==================== Repository ====================
-  
+
   // Auth Repository (registered as singleton to share state)
   getIt.registerLazySingleton<AuthRepository>(
-    () => AuthRepositoryImpl(
-      getIt<Dio>(),
-      getIt<SecureStorageService>(),
-    ),
+    () => AuthRepositoryImpl(getIt<Dio>(), getIt<SecureStorageService>()),
   );
 
   // Token Manager (must be singleton for single-flight to work)
@@ -67,7 +62,7 @@ void setupAuthDependencies(GetIt getIt) {
   );
 
   // ==================== Dio Setup ====================
-  
+
   // Dio instance with auth interceptor
   // NOTE: This should be called AFTER TokenManager is registered
   if (!getIt.isRegistered<Dio>()) {
@@ -89,10 +84,7 @@ void setupAuthDependencies(GetIt getIt) {
 
       // Add auth interceptor
       dio.interceptors.add(
-        AuthInterceptor(
-          tokenManager: getIt<TokenManager>(),
-          dio: dio,
-        ),
+        AuthInterceptor(tokenManager: getIt<TokenManager>(), dio: dio),
       );
 
       // Add logging interceptor in debug mode
@@ -112,18 +104,15 @@ void setupAuthDependencies(GetIt getIt) {
   }
 
   // ==================== BLoC ====================
-  
+
   // Auth Cubit (factory - new instance each time)
   getIt.registerFactory<AuthCubit>(
-    () => AuthCubit(
-      getIt<AuthRepository>(),
-      getIt<TokenManager>(),
-    ),
+    () => AuthCubit(getIt<AuthRepository>(), getIt<TokenManager>()),
   );
 }
 
 /// Initialize notification service
-/// 
+///
 /// This should be called early in app initialization
 Future<void> initializeNotifications(GetIt getIt) async {
   final notificationService = getIt<NotificationService>();

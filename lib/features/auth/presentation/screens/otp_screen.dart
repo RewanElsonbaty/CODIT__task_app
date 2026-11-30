@@ -12,25 +12,23 @@ class OtpScreen extends StatefulWidget {
   final String sessionId;
   final String phone;
 
-  const OtpScreen({
-    super.key,
-    required this.sessionId,
-    required this.phone,
-  });
+  const OtpScreen({super.key, required this.sessionId, required this.phone});
 
   @override
   State<OtpScreen> createState() => _OtpScreenState();
 }
 
 class _OtpScreenState extends State<OtpScreen> {
-  final List<TextEditingController> _controllers =
-      List.generate(6, (_) => TextEditingController());
+  final List<TextEditingController> _controllers = List.generate(
+    6,
+    (_) => TextEditingController(),
+  );
   final List<FocusNode> _focusNodes = List.generate(6, (_) => FocusNode());
 
   Timer? _timer;
   int _remainingSeconds = 30;
   bool _canResend = false;
-  
+
   // Device info
   String _deviceId = '';
 
@@ -124,10 +122,7 @@ class _OtpScreenState extends State<OtpScreen> {
           gradient: RadialGradient(
             center: Alignment.center,
             radius: 1.2,
-            colors: [
-              const Color(0xFF0D1F3C),
-              const Color(0xFF000000),
-            ],
+            colors: [const Color(0xFF0D1F3C), const Color(0xFF000000)],
           ),
         ),
         child: SafeArea(
@@ -184,15 +179,17 @@ class _OtpScreenState extends State<OtpScreen> {
                           onPressed: isLoading ? null : _handleVerify,
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFFD4AF37),
-                            disabledBackgroundColor:
-                                const Color(0xFFD4AF37).withOpacity(0.5),
+                            disabledBackgroundColor: const Color(
+                              0xFFD4AF37,
+                            ).withOpacity(0.5),
                             foregroundColor: Colors.black,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                             elevation: 8,
-                            shadowColor:
-                                const Color(0xFFD4AF37).withOpacity(0.5),
+                            shadowColor: const Color(
+                              0xFFD4AF37,
+                            ).withOpacity(0.5),
                           ),
                           child: isLoading
                               ? const SizedBox(
@@ -261,18 +258,11 @@ class _OtpScreenState extends State<OtpScreen> {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [
-                    const Color(0xFF3D6FA8),
-                    const Color(0xFF1E3A5F),
-                  ],
+                  colors: [const Color(0xFF3D6FA8), const Color(0xFF1E3A5F)],
                 ),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
-                Icons.lock,
-                size: 40,
-                color: Colors.white,
-              ),
+              child: const Icon(Icons.lock, size: 40, color: Colors.white),
             ),
           ),
         ),
@@ -299,9 +289,7 @@ class _OtpScreenState extends State<OtpScreen> {
               fontWeight: FontWeight.bold,
               color: Colors.white,
             ),
-            inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly,
-            ],
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             decoration: InputDecoration(
               counterText: '',
               filled: true,
@@ -422,9 +410,9 @@ class _OtpScreenState extends State<OtpScreen> {
     }
 
     context.read<AuthCubit>().verifyOtp(
-          sessionId: widget.sessionId,
-          otp: otp,
-          deviceId: _deviceId.isNotEmpty ? _deviceId : 'unknown',
-        );
+      sessionId: widget.sessionId,
+      otp: otp,
+      deviceId: _deviceId.isNotEmpty ? _deviceId : 'unknown',
+    );
   }
 }

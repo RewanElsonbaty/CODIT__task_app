@@ -14,7 +14,8 @@ class CollectionFormPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => getIt<CollectionFormCubit>()..loadCustomerDebts(customer.customerId),
+      create: (_) =>
+          getIt<CollectionFormCubit>()..loadCustomerDebts(customer.customerId),
       child: _CollectionFormView(customer: customer),
     );
   }
@@ -37,10 +38,7 @@ class _CollectionFormView extends StatelessWidget {
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [
-                    AppColors.successDark,
-                    AppColors.successLight,
-                  ],
+                  colors: [AppColors.successDark, AppColors.successLight],
                 ),
                 borderRadius: BorderRadius.circular(8),
                 boxShadow: [

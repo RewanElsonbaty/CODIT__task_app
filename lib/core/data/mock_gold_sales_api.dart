@@ -553,6 +553,28 @@ class MockGoldSalesApi {
   }
 
   /// البحث عن منتج بالكود أو الباركود
+  /// البحث عن منتج بالباركود
+  GoldProduct? getProductByBarcode(String barcode) {
+    try {
+      return _products.firstWhere(
+        (p) => p.barcode == barcode && p.status == ProductStatus.available,
+      );
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /// البحث عن منتج بالكود
+  GoldProduct? getProductByCode(String code) {
+    try {
+      return _products.firstWhere(
+        (p) => p.code == code && p.status == ProductStatus.available,
+      );
+    } catch (e) {
+      return null;
+    }
+  }
+
   Future<Map<String, dynamic>> searchProduct({
     String? code,
     String? barcode,

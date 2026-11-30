@@ -13,24 +13,18 @@ class CustomerBalanceHeader extends StatelessWidget {
     final localPending = data['local_pending_piastres'] as int;
     final serverOutstanding = data['server_outstanding_piastres'] as int? ?? 0;
     final hasPending = localPending > 0;
-    
+
     return Container(
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            AppColors.infoDark,
-            AppColors.infoLight,
-          ],
+          colors: [AppColors.infoDark, AppColors.infoLight],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColors.goldenNeon,
-          width: 2,
-        ),
+        border: Border.all(color: AppColors.goldenNeon, width: 2),
         boxShadow: [
           BoxShadow(
             color: AppColors.goldenGlow.withOpacity(0.3),
@@ -51,11 +45,7 @@ class CustomerBalanceHeader extends StatelessWidget {
                   color: Colors.white.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(
-                  Icons.person,
-                  color: Colors.white,
-                  size: 24,
-                ),
+                child: const Icon(Icons.person, color: Colors.white, size: 24),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -70,9 +60,9 @@ class CustomerBalanceHeader extends StatelessWidget {
               ),
             ],
           ),
-          
+
           const SizedBox(height: 20),
-          
+
           // Balance Cards
           Row(
             children: [
@@ -81,8 +71,8 @@ class CustomerBalanceHeader extends StatelessWidget {
                   icon: Icons.account_balance_wallet,
                   label: 'المتاح للتحصيل',
                   amount: Money(maxCollectible).formatEgp(),
-                  color: maxCollectible > 0 
-                      ? AppColors.successLight 
+                  color: maxCollectible > 0
+                      ? AppColors.successLight
                       : AppColors.textSecondary,
                   isHighlight: true,
                 ),
@@ -93,15 +83,15 @@ class CustomerBalanceHeader extends StatelessWidget {
                   icon: Icons.sync,
                   label: 'معلق محلياً',
                   amount: Money(localPending).formatEgp(),
-                  color: hasPending 
-                      ? AppColors.warningLight 
+                  color: hasPending
+                      ? AppColors.warningLight
                       : AppColors.successLight,
                   isHighlight: hasPending,
                 ),
               ),
             ],
           ),
-          
+
           if (hasPending) ...[
             const SizedBox(height: 12),
             Container(
@@ -134,7 +124,7 @@ class CustomerBalanceHeader extends StatelessWidget {
               ),
             ),
           ],
-          
+
           if (maxCollectible <= 0) ...[
             const SizedBox(height: 12),
             Container(
@@ -157,10 +147,7 @@ class CustomerBalanceHeader extends StatelessWidget {
                   const Expanded(
                     child: Text(
                       'لا يمكن تحصيل مبالغ إضافية حالياً',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.white,
-                      ),
+                      style: TextStyle(fontSize: 12, color: Colors.white),
                     ),
                   ),
                 ],

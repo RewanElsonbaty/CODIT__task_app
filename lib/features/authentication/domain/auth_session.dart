@@ -40,6 +40,12 @@ class AuthSession extends Equatable {
   }
 
   @override
-  List<Object?> get props =>
-      [step, accessToken, accountId, shopName, userName, challengeId];
+  List<Object?> get props => [
+    step,
+    accessToken,
+    accountId,
+    shopName,
+    userName,
+    challengeId,
+  ];
 }

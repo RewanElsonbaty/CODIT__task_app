@@ -52,9 +52,11 @@ class _NotificationsPageContent extends StatelessWidget {
           BlocBuilder<NotificationsCubit, NotificationsState>(
             builder: (context, state) {
               if (state is! NotificationsLoaded) return const SizedBox();
-              
-              final unreadCount = context.read<NotificationsCubit>().getUnreadCount();
-              
+
+              final unreadCount = context
+                  .read<NotificationsCubit>()
+                  .getUnreadCount();
+
               return PopupMenuButton<String>(
                 icon: const Icon(Icons.more_vert),
                 shape: RoundedRectangleBorder(
@@ -67,7 +69,11 @@ class _NotificationsPageContent extends StatelessWidget {
                       value: 'mark_all_read',
                       child: Row(
                         children: [
-                          const Icon(Icons.done_all, color: AppColors.successLight, size: 20),
+                          const Icon(
+                            Icons.done_all,
+                            color: AppColors.successLight,
+                            size: 20,
+                          ),
                           const SizedBox(width: 12),
                           const Text('تعليم الكل كمقروء'),
                         ],
@@ -77,7 +83,11 @@ class _NotificationsPageContent extends StatelessWidget {
                     value: 'clear_all',
                     child: Row(
                       children: [
-                        const Icon(Icons.delete_sweep, color: AppColors.errorLight, size: 20),
+                        const Icon(
+                          Icons.delete_sweep,
+                          color: AppColors.errorLight,
+                          size: 20,
+                        ),
                         const SizedBox(width: 12),
                         const Text('حذف الكل'),
                       ],
@@ -101,9 +111,7 @@ class _NotificationsPageContent extends StatelessWidget {
         builder: (context, state) {
           if (state is NotificationsLoading) {
             return const Center(
-              child: CircularProgressIndicator(
-                color: AppColors.goldenNeon,
-              ),
+              child: CircularProgressIndicator(color: AppColors.goldenNeon),
             );
           }
 
@@ -129,9 +137,7 @@ class _NotificationsPageContent extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     state.message,
-                    style: TextStyle(
-                      color: AppColors.textSecondary,
-                    ),
+                    style: TextStyle(color: AppColors.textSecondary),
                   ),
                 ],
               ),
@@ -139,14 +145,15 @@ class _NotificationsPageContent extends StatelessWidget {
           }
 
           if (state is NotificationsLoaded) {
-            final filteredNotifications =
-                context.read<NotificationsCubit>().getFilteredNotifications();
+            final filteredNotifications = context
+                .read<NotificationsCubit>()
+                .getFilteredNotifications();
 
             return Column(
               children: [
                 // Filter chips
                 const NotificationFilterChips(),
-                
+
                 // Statistics
                 _buildStatistics(context, state),
 
@@ -177,7 +184,7 @@ class _NotificationsPageContent extends StatelessWidget {
   Widget _buildStatistics(BuildContext context, NotificationsLoaded state) {
     final total = state.notifications.length;
     final unread = context.read<NotificationsCubit>().getUnreadCount();
-    
+
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       padding: const EdgeInsets.all(16),
@@ -189,10 +196,7 @@ class _NotificationsPageContent extends StatelessWidget {
           ],
         ),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: AppColors.goldenNeon,
-          width: 2,
-        ),
+        border: Border.all(color: AppColors.goldenNeon, width: 2),
         boxShadow: [
           BoxShadow(
             color: AppColors.goldenGlow.withOpacity(0.3),
@@ -249,10 +253,7 @@ class _NotificationsPageContent extends StatelessWidget {
         ),
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 12,
-            color: AppColors.textSecondary,
-          ),
+          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
         ),
       ],
     );
@@ -289,9 +290,7 @@ class _NotificationsPageContent extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             'سيتم عرض الإشعارات هنا عند وصولها',
-            style: TextStyle(
-              color: AppColors.textSecondary,
-            ),
+            style: TextStyle(color: AppColors.textSecondary),
           ),
         ],
       ),
@@ -306,12 +305,14 @@ class _NotificationsPageContent extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.card,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Row(
           children: [
-            Icon(Icons.warning_amber_rounded, color: AppColors.warningLight, size: 28),
+            Icon(
+              Icons.warning_amber_rounded,
+              color: AppColors.warningLight,
+              size: 28,
+            ),
             const SizedBox(width: 12),
             const Text('تأكيد الحذف', style: TextStyle(color: Colors.white)),
           ],
@@ -323,7 +324,10 @@ class _NotificationsPageContent extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('إلغاء', style: TextStyle(color: AppColors.textSecondary)),
+            child: const Text(
+              'إلغاء',
+              style: TextStyle(color: AppColors.textSecondary),
+            ),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),

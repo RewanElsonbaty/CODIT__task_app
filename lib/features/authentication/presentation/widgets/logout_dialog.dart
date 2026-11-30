@@ -42,18 +42,12 @@ class LogoutDialog {
           children: [
             Text(
               'هل أنت متأكد من تسجيل الخروج؟',
-              style: TextStyle(
-                color: AppColors.textPrimary,
-                fontSize: 16,
-              ),
+              style: TextStyle(color: AppColors.textPrimary, fontSize: 16),
             ),
             SizedBox(height: 12),
             Text(
               'سيتم إنهاء جلستك الحالية وستحتاج إلى تسجيل الدخول مرة أخرى.',
-              style: TextStyle(
-                color: AppColors.textSecondary,
-                fontSize: 14,
-              ),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
             ),
           ],
         ),
@@ -62,10 +56,7 @@ class LogoutDialog {
             onPressed: () => Navigator.of(context).pop(false),
             child: const Text(
               'إلغاء',
-              style: TextStyle(
-                color: AppColors.textSecondary,
-                fontSize: 16,
-              ),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
             ),
           ),
           ElevatedButton(
@@ -80,10 +71,7 @@ class LogoutDialog {
             ),
             child: const Text(
               'تسجيل الخروج',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
           ),
         ],

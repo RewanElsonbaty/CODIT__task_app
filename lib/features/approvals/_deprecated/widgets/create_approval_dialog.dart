@@ -190,7 +190,10 @@ class _CreateApprovalDialogState extends State<CreateApprovalDialog> {
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.close, color: AppColors.textSecondary),
+                      icon: const Icon(
+                        Icons.close,
+                        color: AppColors.textSecondary,
+                      ),
                       onPressed: () => Navigator.of(context).pop(),
                     ),
                   ],
@@ -206,7 +209,10 @@ class _CreateApprovalDialogState extends State<CreateApprovalDialog> {
                   decoration: InputDecoration(
                     labelText: 'نوع الطلب',
                     labelStyle: const TextStyle(color: AppColors.textSecondary),
-                    prefixIcon: const Icon(Icons.category, color: AppColors.primary),
+                    prefixIcon: const Icon(
+                      Icons.category,
+                      color: AppColors.primary,
+                    ),
                     filled: true,
                     fillColor: AppColors.background,
                     border: OutlineInputBorder(
@@ -214,18 +220,12 @@ class _CreateApprovalDialogState extends State<CreateApprovalDialog> {
                     ),
                   ),
                   items: const [
-                    DropdownMenuItem(
-                      value: 'discount',
-                      child: Text('خصم'),
-                    ),
+                    DropdownMenuItem(value: 'discount', child: Text('خصم')),
                     DropdownMenuItem(
                       value: 'price_override',
                       child: Text('تعديل سعر'),
                     ),
-                    DropdownMenuItem(
-                      value: 'return',
-                      child: Text('إرجاع'),
-                    ),
+                    DropdownMenuItem(value: 'return', child: Text('إرجاع')),
                   ],
                   onChanged: (value) {
                     if (value != null) {
@@ -245,7 +245,10 @@ class _CreateApprovalDialogState extends State<CreateApprovalDialog> {
                   decoration: InputDecoration(
                     labelText: 'الأولوية',
                     labelStyle: const TextStyle(color: AppColors.textSecondary),
-                    prefixIcon: const Icon(Icons.priority_high, color: AppColors.primary),
+                    prefixIcon: const Icon(
+                      Icons.priority_high,
+                      color: AppColors.primary,
+                    ),
                     filled: true,
                     fillColor: AppColors.background,
                     border: OutlineInputBorder(
@@ -253,18 +256,9 @@ class _CreateApprovalDialogState extends State<CreateApprovalDialog> {
                     ),
                   ),
                   items: const [
-                    DropdownMenuItem(
-                      value: 'low',
-                      child: Text('منخفضة'),
-                    ),
-                    DropdownMenuItem(
-                      value: 'medium',
-                      child: Text('متوسطة'),
-                    ),
-                    DropdownMenuItem(
-                      value: 'high',
-                      child: Text('عالية'),
-                    ),
+                    DropdownMenuItem(value: 'low', child: Text('منخفضة')),
+                    DropdownMenuItem(value: 'medium', child: Text('متوسطة')),
+                    DropdownMenuItem(value: 'high', child: Text('عالية')),
                   ],
                   onChanged: (value) {
                     if (value != null) {
@@ -282,7 +276,10 @@ class _CreateApprovalDialogState extends State<CreateApprovalDialog> {
                   decoration: InputDecoration(
                     labelText: 'العنوان',
                     labelStyle: const TextStyle(color: AppColors.textSecondary),
-                    prefixIcon: const Icon(Icons.title, color: AppColors.primary),
+                    prefixIcon: const Icon(
+                      Icons.title,
+                      color: AppColors.primary,
+                    ),
                     filled: true,
                     fillColor: AppColors.background,
                     border: OutlineInputBorder(
@@ -307,7 +304,10 @@ class _CreateApprovalDialogState extends State<CreateApprovalDialog> {
                   decoration: InputDecoration(
                     labelText: 'الوصف',
                     labelStyle: const TextStyle(color: AppColors.textSecondary),
-                    prefixIcon: const Icon(Icons.description, color: AppColors.primary),
+                    prefixIcon: const Icon(
+                      Icons.description,
+                      color: AppColors.primary,
+                    ),
                     filled: true,
                     fillColor: AppColors.background,
                     border: OutlineInputBorder(
@@ -427,7 +427,9 @@ class _CreateApprovalDialogState extends State<CreateApprovalDialog> {
             const SizedBox(height: 16),
             TextFormField(
               controller: _discountPercentageController,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               inputFormatters: [
                 FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}')),
               ],
@@ -476,7 +478,10 @@ class _CreateApprovalDialogState extends State<CreateApprovalDialog> {
               decoration: InputDecoration(
                 labelText: 'رقم المنتج',
                 labelStyle: const TextStyle(color: AppColors.textSecondary),
-                prefixIcon: const Icon(Icons.inventory, color: AppColors.primary),
+                prefixIcon: const Icon(
+                  Icons.inventory,
+                  color: AppColors.primary,
+                ),
                 filled: true,
                 fillColor: AppColors.background,
                 border: OutlineInputBorder(
@@ -493,7 +498,9 @@ class _CreateApprovalDialogState extends State<CreateApprovalDialog> {
             const SizedBox(height: 16),
             TextFormField(
               controller: _newPriceController,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               inputFormatters: [
                 FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}')),
               ],
@@ -501,7 +508,10 @@ class _CreateApprovalDialogState extends State<CreateApprovalDialog> {
               decoration: InputDecoration(
                 labelText: 'السعر الجديد (ج.م)',
                 labelStyle: const TextStyle(color: AppColors.textSecondary),
-                prefixIcon: const Icon(Icons.price_change, color: AppColors.primary),
+                prefixIcon: const Icon(
+                  Icons.price_change,
+                  color: AppColors.primary,
+                ),
                 filled: true,
                 fillColor: AppColors.background,
                 border: OutlineInputBorder(

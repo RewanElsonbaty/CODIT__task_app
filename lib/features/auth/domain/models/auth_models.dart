@@ -136,9 +136,8 @@ abstract class DeviceVerificationResponse with _$DeviceVerificationResponse {
 /// Resend OTP request
 @freezed
 abstract class ResendOtpRequest with _$ResendOtpRequest {
-  const factory ResendOtpRequest({
-    required String sessionId,
-  }) = _ResendOtpRequest;
+  const factory ResendOtpRequest({required String sessionId}) =
+      _ResendOtpRequest;
 
   factory ResendOtpRequest.fromJson(Map<String, dynamic> json) =>
       _$ResendOtpRequestFromJson(json);

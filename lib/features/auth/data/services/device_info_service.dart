@@ -9,7 +9,7 @@ class DeviceInfoService {
   DeviceInfoService(this._deviceInfo);
 
   /// Get unique device ID
-  /// 
+  ///
   /// This generates a consistent device identifier that can be used
   /// for device verification and session management.
   Future<String> getDeviceId() async {

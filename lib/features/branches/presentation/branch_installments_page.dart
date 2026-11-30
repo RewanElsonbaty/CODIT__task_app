@@ -5,7 +5,7 @@ import 'package:codit/core/utils/exception_handler.dart';
 import '../../installments/data/mock_installments_api.dart';
 
 /// صفحة أقساط الفرع
-/// 
+///
 /// تعرض جميع أقساط الفرع بالحالات المختلفة:
 /// - الكل
 /// - نشط
@@ -36,7 +36,7 @@ class _BranchInstallmentsPageState extends State<BranchInstallmentsPage>
   List<Map<String, dynamic>> _overdueInstallments = [];
   List<Map<String, dynamic>> _completedInstallments = [];
   List<Map<String, dynamic>> _cancelledInstallments = [];
-  
+
   bool _isLoading = true;
   String? _errorMessage;
 
@@ -62,10 +62,11 @@ class _BranchInstallmentsPageState extends State<BranchInstallmentsPage>
     try {
       // تحميل جميع الأقساط
       final response = await _api.getCustomersWithContracts();
-      
+
       if (response['success'] == true) {
-        final customers = (response['data'] as List).cast<Map<String, dynamic>>();
-        
+        final customers = (response['data'] as List)
+            .cast<Map<String, dynamic>>();
+
         // استخراج جميع العقود من العملاء
         final allContracts = <Map<String, dynamic>>[];
         for (final customer in customers) {
@@ -94,28 +95,29 @@ class _BranchInstallmentsPageState extends State<BranchInstallmentsPage>
         if (mounted) {
           setState(() {
             _allInstallments = branchContracts;
-            
+
             // تقسيم حسب الحالة
             _activeInstallments = branchContracts
                 .where((c) => c['status'] == 'active')
                 .toList();
-            
+
             _overdueInstallments = branchContracts.where((c) {
               if (c['status'] != 'active') return false;
               final startDate = DateTime.parse(c['start_date'] as String);
               final paidInstallments = c['paid_installments'] as int;
-              final monthsSinceStart = DateTime.now().difference(startDate).inDays ~/ 30;
+              final monthsSinceStart =
+                  DateTime.now().difference(startDate).inDays ~/ 30;
               return paidInstallments < monthsSinceStart;
             }).toList();
-            
+
             _completedInstallments = branchContracts
                 .where((c) => c['status'] == 'completed')
                 .toList();
-            
+
             _cancelledInstallments = branchContracts
                 .where((c) => c['status'] == 'cancelled')
                 .toList();
-            
+
             _isLoading = false;
           });
         }
@@ -221,17 +223,17 @@ class _BranchInstallmentsPageState extends State<BranchInstallmentsPage>
               child: CircularProgressIndicator(color: AppColors.goldenNeon),
             )
           : _errorMessage != null
-              ? _buildErrorView()
-              : TabBarView(
-                  controller: _tabController,
-                  children: [
-                    _buildInstallmentsList(_allInstallments),
-                    _buildInstallmentsList(_activeInstallments),
-                    _buildInstallmentsList(_overdueInstallments),
-                    _buildInstallmentsList(_completedInstallments),
-                    _buildInstallmentsList(_cancelledInstallments),
-                  ],
-                ),
+          ? _buildErrorView()
+          : TabBarView(
+              controller: _tabController,
+              children: [
+                _buildInstallmentsList(_allInstallments),
+                _buildInstallmentsList(_activeInstallments),
+                _buildInstallmentsList(_overdueInstallments),
+                _buildInstallmentsList(_completedInstallments),
+                _buildInstallmentsList(_cancelledInstallments),
+              ],
+            ),
     );
   }
 
@@ -260,7 +262,11 @@ class _BranchInstallmentsPageState extends State<BranchInstallmentsPage>
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.error_outline, size: 64, color: AppColors.errorDark),
+            const Icon(
+              Icons.error_outline,
+              size: 64,
+              color: AppColors.errorDark,
+            ),
             const SizedBox(height: 16),
             const Text(
               'حدث خطأ',
@@ -333,12 +339,15 @@ class _BranchInstallmentsPageState extends State<BranchInstallmentsPage>
   Widget _buildInstallmentCard(Map<String, dynamic> installment) {
     final status = installment['status'] as String;
     final customerName = installment['customer_name'] ?? 'غير محدد';
-    final totalAmount = (installment['total_amount'] as num?)?.toDouble() ?? 0.0;
-    final remainingAmount = (installment['remaining_amount'] as num?)?.toDouble() ?? 0.0;
+    final totalAmount =
+        (installment['total_amount'] as num?)?.toDouble() ?? 0.0;
+    final remainingAmount =
+        (installment['remaining_amount'] as num?)?.toDouble() ?? 0.0;
     final paidInstallments = installment['paid_installments'] as int? ?? 0;
     final totalInstallments = installment['installments_count'] as int? ?? 0;
-    final monthlyInstallment = (installment['monthly_installment'] as num?)?.toDouble() ?? 0.0;
-    
+    final monthlyInstallment =
+        (installment['monthly_installment'] as num?)?.toDouble() ?? 0.0;
+
     final isOverdue = _overdueInstallments.contains(installment);
     final statusColor = _getStatusColor(status, isOverdue);
     final statusText = _getStatusText(status, isOverdue);
@@ -349,9 +358,7 @@ class _BranchInstallmentsPageState extends State<BranchInstallmentsPage>
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: statusColor.withOpacity(0.3),
-        ),
+        border: Border.all(color: statusColor.withOpacity(0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -369,11 +376,7 @@ class _BranchInstallmentsPageState extends State<BranchInstallmentsPage>
                         color: statusColor.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: Icon(
-                        Icons.person,
-                        color: statusColor,
-                        size: 20,
-                      ),
+                      child: Icon(Icons.person, color: statusColor, size: 20),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -404,7 +407,10 @@ class _BranchInstallmentsPageState extends State<BranchInstallmentsPage>
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: statusColor.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(12),
@@ -420,11 +426,11 @@ class _BranchInstallmentsPageState extends State<BranchInstallmentsPage>
               ),
             ],
           ),
-          
+
           const SizedBox(height: 16),
           const Divider(color: AppColors.border, height: 1),
           const SizedBox(height: 16),
-          
+
           // المبالغ
           Row(
             children: [
@@ -451,9 +457,9 @@ class _BranchInstallmentsPageState extends State<BranchInstallmentsPage>
               ),
             ],
           ),
-          
+
           const SizedBox(height: 16),
-          
+
           // التقدم
           Row(
             children: [
@@ -498,9 +504,9 @@ class _BranchInstallmentsPageState extends State<BranchInstallmentsPage>
               ),
             ],
           ),
-          
+
           const SizedBox(height: 12),
-          
+
           // معلومات إضافية
           if (installment['invoice_id'] != null)
             Row(
@@ -527,10 +533,7 @@ class _BranchInstallmentsPageState extends State<BranchInstallmentsPage>
       children: [
         Text(
           label,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
-            fontSize: 11,
-          ),
+          style: const TextStyle(color: AppColors.textSecondary, fontSize: 11),
         ),
         const SizedBox(height: 4),
         Text(

@@ -10,6 +10,7 @@ import 'package:codit/features/auth/data/repositories/mock_auth_repository.dart'
 import 'package:codit/features/auth/domain/repositories/auth_repository.dart';
 import 'package:codit/features/auth/presentation/auth_cubit.dart';
 import 'package:codit/features/auth/data/services/token_manager.dart';
+import 'package:codit/features/approvals/data/mock_approvals_api.dart';
 import 'package:codit/mocks/mock_api_server.dart';
 import 'package:codit/mocks/mock_scenario_controller.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -31,11 +32,9 @@ Future<void> configureDependencies() async {
 
   // Security & Storage
   getIt.registerSingleton<SecureStorageService>(SecureStorageService());
-  
+
   // Flutter Secure Storage (for new auth)
-  getIt.registerSingleton<FlutterSecureStorage>(
-    const FlutterSecureStorage(),
-  );
+  getIt.registerSingleton<FlutterSecureStorage>(const FlutterSecureStorage());
 
   // Database
   getIt.registerSingleton<AppDatabase>(AppDatabase());
@@ -50,25 +49,18 @@ Future<void> configureDependencies() async {
   // Mock APIs
   getIt.registerSingleton<MockGoldSalesApi>(MockGoldSalesApi());
   getIt.registerSingleton<MockAuthApi>(MockAuthApi());
+  getIt.registerSingleton<MockApprovalsApi>(MockApprovalsApi());
 
   // Auth Repository (using MockAuthApi) - Register BEFORE TokenManager
   getIt.registerSingleton<AuthRepository>(
-    MockAuthRepository(
-      getIt<MockAuthApi>(),
-      getIt<SecureStorageService>(),
-    ),
+    MockAuthRepository(getIt<MockAuthApi>(), getIt<SecureStorageService>()),
   );
 
   // Token Manager (using AuthRepository, not FlutterSecureStorage)
-  getIt.registerSingleton<TokenManager>(
-    TokenManager(getIt<AuthRepository>()),
-  );
+  getIt.registerSingleton<TokenManager>(TokenManager(getIt<AuthRepository>()));
 
   // Auth Cubit
-  final authCubit = AuthCubit(
-    getIt<AuthRepository>(),
-    getIt<TokenManager>(),
-  );
+  final authCubit = AuthCubit(getIt<AuthRepository>(), getIt<TokenManager>());
   getIt.registerSingleton<AuthCubit>(authCubit);
 
   // Initialize auth status

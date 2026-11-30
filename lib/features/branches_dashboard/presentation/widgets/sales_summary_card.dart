@@ -5,10 +5,7 @@ import '../../domain/models/branch_summary.dart';
 class SalesSummaryCard extends StatelessWidget {
   final SalesSummary sales;
 
-  const SalesSummaryCard({
-    super.key,
-    required this.sales,
-  });
+  const SalesSummaryCard({super.key, required this.sales});
 
   @override
   Widget build(BuildContext context) {
@@ -16,10 +13,7 @@ class SalesSummaryCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            Color(0xFF1A1A1A),
-            Color(0xFF2A2A2A),
-          ],
+          colors: [Color(0xFF1A1A1A), Color(0xFF2A2A2A)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -53,11 +47,7 @@ class SalesSummaryCard extends StatelessWidget {
                   color: Color(0xFFD4AF37).withOpacity(0.2),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(
-                  Icons.diamond,
-                  color: Color(0xFFD4AF37),
-                  size: 24,
-                ),
+                child: Icon(Icons.diamond, color: Color(0xFFD4AF37), size: 24),
               ),
               SizedBox(width: 12),
               Text(
@@ -88,7 +78,7 @@ class SalesSummaryCard extends StatelessWidget {
             value: '${sales.invoicesCount}',
             valueColor: Color(0xFFD4AF37),
           ),
-          
+
           // Returns (if available)
           if (sales.totalReturnsPiastres > 0) ...[
             SizedBox(height: 12),
@@ -117,10 +107,7 @@ class SalesSummaryCard extends StatelessWidget {
         Expanded(
           child: Text(
             label,
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.white70,
-            ),
+            style: TextStyle(fontSize: 14, color: Colors.white70),
           ),
         ),
         Text(

@@ -1,11 +1,11 @@
-﻿import 'dart:math';
+import 'dart:math';
 import '../../../core/data/mock_api_client.dart';
 import '../domain/installment_request_models.dart';
 import '../../installments/data/mock_installments_api.dart';
 import '../../notifications/data/mock_notifications_api.dart';
 
 /// Mock API لطلبات التقسيط
-/// 
+///
 /// يربط بين:
 /// 1. المدير → يرسل طلب تقسيط
 /// 2. المالك → يوافق/يرفض
@@ -18,7 +18,7 @@ class MockInstallmentRequestsApi {
 
   // قاعدة بيانات طلبات التقسيط
   final List<Map<String, dynamic>> _requests = [];
-  
+
   // عداد لرقم الطلب
   int _requestCounter = 1000;
 
@@ -29,7 +29,7 @@ class MockInstallmentRequestsApi {
   /// تهيئة البيانات التجريبية
   void _initializeMockData() {
     final now = DateTime.now();
-    
+
     _requests.addAll([
       // طلب معلق 1
       {
@@ -44,7 +44,9 @@ class MockInstallmentRequestsApi {
         'down_payment_piastres': 1000000, // 10,000 جنيه
         'installment_amount_piastres': 500000, // 5,000 جنيه
         'number_of_installments': 8,
-        'first_payment_date': now.add(const Duration(days: 30)).toIso8601String(),
+        'first_payment_date': now
+            .add(const Duration(days: 30))
+            .toIso8601String(),
         'payment_interval': 'monthly',
         'branch_id': 'branch_001',
         'branch_name': 'فرع المعادي',
@@ -55,7 +57,7 @@ class MockInstallmentRequestsApi {
         'notes': 'عميل دائم، سجل جيد في السداد',
         'version': 1,
       },
-      
+
       // طلب معلق 2
       {
         'id': 'inst_req_002',
@@ -69,7 +71,9 @@ class MockInstallmentRequestsApi {
         'down_payment_piastres': 2000000, // 20,000 جنيه
         'installment_amount_piastres': 1000000, // 10,000 جنيه
         'number_of_installments': 6,
-        'first_payment_date': now.add(const Duration(days: 15)).toIso8601String(),
+        'first_payment_date': now
+            .add(const Duration(days: 15))
+            .toIso8601String(),
         'payment_interval': 'monthly',
         'branch_id': 'branch_002',
         'branch_name': 'فرع مدينة نصر',
@@ -80,7 +84,7 @@ class MockInstallmentRequestsApi {
         'notes': 'عميلة جديدة، الفاتورة كبيرة',
         'version': 1,
       },
-      
+
       // طلب موافق عليه
       {
         'id': 'inst_req_003',
@@ -94,7 +98,9 @@ class MockInstallmentRequestsApi {
         'down_payment_piastres': 500000, // 5,000 جنيه
         'installment_amount_piastres': 500000, // 5,000 جنيه
         'number_of_installments': 6,
-        'first_payment_date': now.add(const Duration(days: 20)).toIso8601String(),
+        'first_payment_date': now
+            .add(const Duration(days: 20))
+            .toIso8601String(),
         'payment_interval': 'monthly',
         'branch_id': 'branch_001',
         'branch_name': 'فرع المعادي',
@@ -108,7 +114,7 @@ class MockInstallmentRequestsApi {
         'notes': 'عميل موثوق',
         'version': 2,
       },
-      
+
       // طلب مرفوض
       {
         'id': 'inst_req_004',
@@ -122,7 +128,9 @@ class MockInstallmentRequestsApi {
         'down_payment_piastres': 1000000, // 10,000 جنيه
         'installment_amount_piastres': 1500000, // 15,000 جنيه
         'number_of_installments': 6,
-        'first_payment_date': now.add(const Duration(days: 10)).toIso8601String(),
+        'first_payment_date': now
+            .add(const Duration(days: 10))
+            .toIso8601String(),
         'payment_interval': 'monthly',
         'branch_id': 'branch_003',
         'branch_name': 'فرع الزمالك',
@@ -133,11 +141,12 @@ class MockInstallmentRequestsApi {
         'reviewed_by': 'OWNER-001',
         'reviewed_by_name': 'أحمد المالك',
         'reviewed_at': now.subtract(const Duration(days: 2)).toIso8601String(),
-        'rejection_reason': 'المبلغ كبير جدًا والعميلة جديدة، الدفعة الأولى غير كافية',
+        'rejection_reason':
+            'المبلغ كبير جدًا والعميلة جديدة، الدفعة الأولى غير كافية',
         'notes': 'عميلة جديدة، أول تعامل',
         'version': 2,
       },
-      
+
       // طلب معلق 3 - تقسيط أسبوعي
       {
         'id': 'inst_req_005',
@@ -151,19 +160,23 @@ class MockInstallmentRequestsApi {
         'down_payment_piastres': 500000, // 5,000 جنيه
         'installment_amount_piastres': 250000, // 2,500 جنيه
         'number_of_installments': 6,
-        'first_payment_date': now.add(const Duration(days: 7)).toIso8601String(),
+        'first_payment_date': now
+            .add(const Duration(days: 7))
+            .toIso8601String(),
         'payment_interval': 'weekly',
         'branch_id': 'branch_002',
         'branch_name': 'فرع مدينة نصر',
         'requested_by': 'MGR-002',
         'requested_by_name': 'سارة علي - مديرة الفرع',
-        'created_at': now.subtract(const Duration(minutes: 30)).toIso8601String(),
+        'created_at': now
+            .subtract(const Duration(minutes: 30))
+            .toIso8601String(),
         'status': 'pending',
         'notes': 'تقسيط أسبوعي - عميلة موظفة',
         'version': 1,
       },
     ]);
-    
+
     _requestCounter = 1005; // آخر رقم مستخدم + 1
   }
 
@@ -177,8 +190,10 @@ class MockInstallmentRequestsApi {
       canFail: true,
     );
 
-    final requestId = 'inst_req_${_random.nextInt(999999).toString().padLeft(6, '0')}';
-    final requestNumber = 'IR-2024-${_requestCounter.toString().padLeft(3, '0')}';
+    final requestId =
+        'inst_req_${_random.nextInt(999999).toString().padLeft(6, '0')}';
+    final requestNumber =
+        'IR-2024-${_requestCounter.toString().padLeft(3, '0')}';
     _requestCounter++;
 
     final newRequest = {
@@ -320,9 +335,12 @@ class MockInstallmentRequestsApi {
         invoiceId: request['invoice_id'] as String,
         totalAmount: (request['total_amount_piastres'] as int) / 100,
         downPayment: (request['down_payment_piastres'] as int) / 100,
-        installmentAmount: (request['installment_amount_piastres'] as int) / 100,
+        installmentAmount:
+            (request['installment_amount_piastres'] as int) / 100,
         numberOfInstallments: request['number_of_installments'] as int,
-        firstPaymentDate: DateTime.parse(request['first_payment_date'] as String),
+        firstPaymentDate: DateTime.parse(
+          request['first_payment_date'] as String,
+        ),
         paymentInterval: request['payment_interval'] as String,
         branchId: request['branch_id'] as String,
         branchName: request['branch_name'] as String,
@@ -463,10 +481,7 @@ class MockInstallmentRequestsApi {
 
     final approvedAmount = filtered
         .where((r) => r['status'] == 'approved')
-        .fold<int>(
-          0,
-          (sum, r) => sum + (r['total_amount_piastres'] as int),
-        );
+        .fold<int>(0, (sum, r) => sum + (r['total_amount_piastres'] as int));
 
     // متوسط وقت الموافقة
     final approvedRequests = filtered.where((r) => r['status'] == 'approved');
@@ -501,7 +516,9 @@ class MockInstallmentRequestsApi {
     final queryLower = query.toLowerCase();
 
     final results = _requests.where((r) {
-      return (r['customer_name'] as String).toLowerCase().contains(queryLower) ||
+      return (r['customer_name'] as String).toLowerCase().contains(
+            queryLower,
+          ) ||
           (r['customer_phone'] as String).contains(query) ||
           (r['national_id'] as String).contains(query) ||
           (r['invoice_id'] as String).toLowerCase().contains(queryLower) ||
@@ -523,4 +540,3 @@ class MockInstallmentRequestsApi {
     return _requests.where((r) => r['status'] == 'pending').length;
   }
 }
-

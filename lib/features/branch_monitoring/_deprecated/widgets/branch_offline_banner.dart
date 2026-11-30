@@ -9,24 +9,20 @@ class BranchOfflineBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String updateText = 'لا يوجد اتصال بالإنترنت';
-    
+
     if (lastUpdate != null) {
       final cairoTime = lastUpdate!.add(const Duration(hours: 2));
       final formatter = DateFormat('h:mm a - d/M/yyyy', 'ar');
       updateText = 'آخر تحديث: ${formatter.format(cairoTime)}';
     }
-    
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       color: Colors.orange[100],
       child: Row(
         children: [
-          Icon(
-            Icons.cloud_off,
-            color: Colors.orange[900],
-            size: 20,
-          ),
+          Icon(Icons.cloud_off, color: Colors.orange[900], size: 20),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -42,10 +38,7 @@ class BranchOfflineBanner extends StatelessWidget {
                 ),
                 Text(
                   updateText,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.orange[800],
-                  ),
+                  style: TextStyle(fontSize: 12, color: Colors.orange[800]),
                 ),
               ],
             ),

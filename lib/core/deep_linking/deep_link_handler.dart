@@ -36,7 +36,8 @@ class DeepLinkHandler {
     }
 
     // Check if already on the same route (prevent duplicates)
-    final currentLocation = router.routeInformationProvider.value.uri.toString();
+    final currentLocation = router.routeInformationProvider.value.uri
+        .toString();
     if (currentLocation == '/approvals/$approvalId') {
       debugPrint('[DeepLink] Already on target route, ignoring');
       return;

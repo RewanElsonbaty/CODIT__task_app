@@ -76,12 +76,15 @@ class _BranchesPageState extends State<BranchesPage> {
 
   @override
   Widget build(BuildContext context) {
-    final activeBranches =
-        _branches.where((b) => b['status'] == 'نشط').length;
+    final activeBranches = _branches.where((b) => b['status'] == 'نشط').length;
     final totalSales = _branches.fold<double>(
-        0.0, (sum, b) => sum + (b['todaySales'] as double));
-    final totalTransactions =
-        _branches.fold<int>(0, (sum, b) => sum + (b['todayTransactions'] as int));
+      0.0,
+      (sum, b) => sum + (b['todaySales'] as double),
+    );
+    final totalTransactions = _branches.fold<int>(
+      0,
+      (sum, b) => sum + (b['todayTransactions'] as int),
+    );
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -100,11 +103,7 @@ class _BranchesPageState extends State<BranchesPage> {
                 ),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(
-                Icons.store,
-                size: 24,
-                color: Colors.purple,
-              ),
+              child: const Icon(Icons.store, size: 24, color: Colors.purple),
             ),
             const SizedBox(width: 12),
             const Text(
@@ -251,7 +250,8 @@ class _BranchesPageState extends State<BranchesPage> {
   Widget _buildBranchCard(Map<String, dynamic> branch) {
     final isOpen = branch['status'] == 'نشط';
     final statusColor = isOpen ? Colors.green : Colors.red;
-    final employeePercentage = branch['activeEmployees'] / branch['totalEmployees'];
+    final employeePercentage =
+        branch['activeEmployees'] / branch['totalEmployees'];
 
     return Card(
       color: AppColors.card,
@@ -259,9 +259,7 @@ class _BranchesPageState extends State<BranchesPage> {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(
-          color: isOpen
-              ? Colors.green.withOpacity(0.3)
-              : Colors.grey[800]!,
+          color: isOpen ? Colors.green.withOpacity(0.3) : Colors.grey[800]!,
           width: 1.5,
         ),
       ),
@@ -283,11 +281,7 @@ class _BranchesPageState extends State<BranchesPage> {
                           color: statusColor.withOpacity(0.2),
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(
-                          Icons.store,
-                          color: statusColor,
-                          size: 20,
-                        ),
+                        child: Icon(Icons.store, color: statusColor, size: 20),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -489,7 +483,11 @@ class _BranchesPageState extends State<BranchesPage> {
             ] else ...[
               Row(
                 children: [
-                  const Icon(Icons.schedule, color: AppColors.textSecondary, size: 14),
+                  const Icon(
+                    Icons.schedule,
+                    color: AppColors.textSecondary,
+                    size: 14,
+                  ),
                   const SizedBox(width: 4),
                   Text(
                     'مواعيد العمل: ${branch['openTime']} - ${branch['closeTime']}',
@@ -507,12 +505,7 @@ class _BranchesPageState extends State<BranchesPage> {
     );
   }
 
-  Widget _buildStatBox(
-    String label,
-    String value,
-    Color color,
-    IconData icon,
-  ) {
+  Widget _buildStatBox(String label, String value, Color color, IconData icon) {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
@@ -535,10 +528,7 @@ class _BranchesPageState extends State<BranchesPage> {
           ),
           Text(
             label,
-            style: TextStyle(
-              color: color.withOpacity(0.8),
-              fontSize: 10,
-            ),
+            style: TextStyle(color: color.withOpacity(0.8), fontSize: 10),
             textAlign: TextAlign.center,
           ),
         ],

@@ -24,7 +24,7 @@ class _CustomerListView extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     final isSmallScreen = size.width < 400;
-    
+
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
@@ -37,10 +37,7 @@ class _CustomerListView extends StatelessWidget {
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [
-                        AppColors.primary,
-                        AppColors.secondary,
-                      ],
+                      colors: [AppColors.primary, AppColors.secondary],
                     ),
                     borderRadius: BorderRadius.circular(8),
                     boxShadow: [
@@ -51,7 +48,11 @@ class _CustomerListView extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: const Icon(Icons.people, size: 24, color: Colors.white),
+                  child: const Icon(
+                    Icons.people,
+                    size: 24,
+                    color: Colors.white,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Flexible(

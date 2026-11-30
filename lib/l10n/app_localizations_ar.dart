@@ -33,7 +33,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginButton => 'دخول';
 
   @override
-  String get loggingIn => 'جاري تسجيل الدخول...';
+  String get loggingIn => 'جارٍ تسجيل الدخول...';
 
   @override
   String get loginError => 'خطأ في تسجيل الدخول';
@@ -99,10 +99,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get todayTransactions => 'معاملات اليوم';
 
   @override
-  String get employees => 'الموظفين';
+  String get employees => 'الموظفون';
 
   @override
-  String get activeEmployees => 'الموظفين الحاليين';
+  String get activeEmployees => 'الموظفون الحاليون';
 
   @override
   String get totalEmployees => 'إجمالي الموظفين';
@@ -150,7 +150,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get numberOfInstallments => 'عدد الأقساط';
 
   @override
-  String get firstPaymentDate => 'موعد أول دفعة';
+  String get firstPaymentDate => 'موعد الدفعة الأولى';
 
   @override
   String get paymentInterval => 'فترة السداد';
@@ -363,7 +363,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get retry => 'إعادة المحاولة';
 
   @override
-  String get loading => 'جاري التحميل...';
+  String get loading => 'جارٍ التحميل...';
 
   @override
   String get error => 'خطأ';

@@ -31,10 +31,7 @@ class ConflictResolutionDialog extends StatelessWidget {
             const Expanded(
               child: Text(
                 'تعارض في المزامنة',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
             ),
           ],
@@ -81,7 +78,7 @@ class ConflictResolutionDialog extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              
+
               // الرسالة التوضيحية
               Container(
                 padding: const EdgeInsets.all(12),
@@ -113,13 +110,10 @@ class ConflictResolutionDialog extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              
+
               const Text(
                 'اختر الإجراء المناسب:',
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
               ),
             ],
           ),
@@ -134,13 +128,10 @@ class ConflictResolutionDialog extends StatelessWidget {
             icon: const Icon(Icons.refresh),
             label: const Text('إعادة المحاولة'),
             style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 12,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             ),
           ),
-          
+
           // حذف محلياً
           TextButton.icon(
             onPressed: () {
@@ -153,13 +144,10 @@ class ConflictResolutionDialog extends StatelessWidget {
               style: TextStyle(color: Colors.red),
             ),
             style: TextButton.styleFrom(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 12,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             ),
           ),
-          
+
           // مراجعة لاحقاً
           TextButton(
             onPressed: () {
@@ -190,10 +178,7 @@ class ConflictResolutionDialog extends StatelessWidget {
         Expanded(
           child: Text(
             value,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-            ),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
           ),
         ),
       ],
@@ -223,7 +208,7 @@ class ConflictResolutionDialog extends StatelessWidget {
 
 /// خيارات حل التعارض
 enum ConflictResolution {
-  retry,        // إعادة محاولة المزامنة
+  retry, // إعادة محاولة المزامنة
   discardLocal, // حذف السجل المحلي
-  reviewLater,  // مراجعة لاحقاً
+  reviewLater, // مراجعة لاحقاً
 }

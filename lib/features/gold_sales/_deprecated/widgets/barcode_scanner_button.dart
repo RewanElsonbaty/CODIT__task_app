@@ -15,15 +15,16 @@ class _BarcodeScannerButtonState extends State<BarcodeScannerButton> {
 
   Future<void> _scanBarcode() async {
     setState(() => _isScanning = true);
-    
+
     try {
       // Mock barcode scanner - في الـ production يتم استخدام mobile_scanner package
       await Future.delayed(const Duration(milliseconds: 800));
-      
+
       // محاكاة نتيجة المسح - في الـ production يأتي من الـ scanner
       final mockBarcodes = ['G001', 'G002', 'G003', 'G004'];
-      final randomBarcode = mockBarcodes[DateTime.now().second % mockBarcodes.length];
-      
+      final randomBarcode =
+          mockBarcodes[DateTime.now().second % mockBarcodes.length];
+
       if (mounted) {
         await context.read<GoldSaleCubit>().searchProduct(randomBarcode);
       }
@@ -49,7 +50,7 @@ class _BarcodeScannerButtonState extends State<BarcodeScannerButton> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(

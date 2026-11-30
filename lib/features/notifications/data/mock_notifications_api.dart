@@ -3,7 +3,7 @@ import '../../../core/data/mock_api_client.dart';
 import '../domain/notification_models.dart';
 
 /// Mock Notifications API
-/// 
+///
 /// يدير جميع أنواع الإشعارات في النظام
 class MockNotificationsApi {
   final MockApiClient _client = MockApiClient();
@@ -11,7 +11,7 @@ class MockNotificationsApi {
 
   // قاعدة بيانات الإشعارات
   final List<Map<String, dynamic>> _notifications = [];
-  
+
   // عداد للإشعارات
   int _notificationCounter = 1000;
 
@@ -22,7 +22,7 @@ class MockNotificationsApi {
   /// تهيئة البيانات التجريبية
   void _initializeMockData() {
     final now = DateTime.now();
-    
+
     _notifications.addAll([
       // إشعار طلب موافقة جديد
       {
@@ -32,13 +32,10 @@ class MockNotificationsApi {
         'type': 'approval_request',
         'timestamp': now.subtract(const Duration(hours: 2)).toIso8601String(),
         'isRead': false,
-        'data': {
-          'requestId': 'req_001',
-          'requestType': 'discount',
-        },
+        'data': {'requestId': 'req_001', 'requestType': 'discount'},
         'actionUrl': '/approvals/req_001',
       },
-      
+
       // إشعار قسط مستحق
       {
         'id': 'notif_002',
@@ -54,7 +51,7 @@ class MockNotificationsApi {
         },
         'actionUrl': '/installments',
       },
-      
+
       // إشعار موافقة تمت
       {
         'id': 'notif_003',
@@ -63,14 +60,11 @@ class MockNotificationsApi {
         'type': 'approval_response',
         'timestamp': now.subtract(const Duration(days: 1)).toIso8601String(),
         'isRead': true,
-        'data': {
-          'requestId': 'req_456',
-          'approved': true,
-        },
+        'data': {'requestId': 'req_456', 'approved': true},
         'actionUrl': '/approvals/req_456',
       },
     ]);
-    
+
     _notificationCounter = 1003;
   }
 
@@ -96,7 +90,8 @@ class MockNotificationsApi {
       canFail: true,
     );
 
-    final notificationId = 'notif_${_notificationCounter.toString().padLeft(6, '0')}';
+    final notificationId =
+        'notif_${_notificationCounter.toString().padLeft(6, '0')}';
     _notificationCounter++;
 
     final notification = {
@@ -127,8 +122,9 @@ class MockNotificationsApi {
   }) async {
     return createNotification(
       title: 'طلب تقسيط جديد',
-      body: 'طلب $requestNumber من $branchName\n'
-            'العميل: $customerName - ${amount.toStringAsFixed(0)} جنيه',
+      body:
+          'طلب $requestNumber من $branchName\n'
+          'العميل: $customerName - ${amount.toStringAsFixed(0)} جنيه',
       type: NotificationType.approvalRequest,
       userId: ownerId,
       data: {
@@ -151,8 +147,9 @@ class MockNotificationsApi {
   }) async {
     return createNotification(
       title: 'تمت الموافقة على طلب التقسيط ✓',
-      body: 'طلب $requestNumber\n'
-            'العميل: $customerName',
+      body:
+          'طلب $requestNumber\n'
+          'العميل: $customerName',
       type: NotificationType.approvalResponse,
       userId: managerId,
       data: {
@@ -174,8 +171,9 @@ class MockNotificationsApi {
   }) async {
     return createNotification(
       title: 'تم رفض طلب التقسيط ✗',
-      body: 'طلب $requestNumber - $customerName\n'
-            'السبب: $rejectionReason',
+      body:
+          'طلب $requestNumber - $customerName\n'
+          'السبب: $rejectionReason',
       type: NotificationType.approvalResponse,
       userId: managerId,
       data: {
@@ -201,8 +199,9 @@ class MockNotificationsApi {
     for (final userId in recipientIds) {
       final notification = await createNotification(
         title: 'موعد دفع قسط',
-        body: 'قسط $customerName\n'
-              '${amount.toStringAsFixed(0)} جنيه - ${_formatDate(dueDate)}',
+        body:
+            'قسط $customerName\n'
+            '${amount.toStringAsFixed(0)} جنيه - ${_formatDate(dueDate)}',
         type: NotificationType.installmentDue,
         userId: userId,
         data: {
@@ -231,8 +230,9 @@ class MockNotificationsApi {
     for (final userId in recipientIds) {
       final notification = await createNotification(
         title: 'تم تحصيل قسط ✓',
-        body: 'تم تحصيل قسط $customerName\n'
-              '${amount.toStringAsFixed(0)} جنيه',
+        body:
+            'تم تحصيل قسط $customerName\n'
+            '${amount.toStringAsFixed(0)} جنيه',
         type: NotificationType.installmentCollected,
         userId: userId,
         data: {
@@ -261,8 +261,9 @@ class MockNotificationsApi {
     for (final userId in recipientIds) {
       final notification = await createNotification(
         title: 'قسط متأخر ⚠️',
-        body: 'قسط $customerName متأخر $daysOverdue يوم\n'
-              '${amount.toStringAsFixed(0)} جنيه',
+        body:
+            'قسط $customerName متأخر $daysOverdue يوم\n'
+            '${amount.toStringAsFixed(0)} جنيه',
         type: NotificationType.systemAlert,
         userId: userId,
         data: {
@@ -309,10 +310,7 @@ class MockNotificationsApi {
       body: body,
       type: NotificationType.approvalResponse,
       userId: userId,
-      data: {
-        'requestId': requestId,
-        'approved': approved,
-      },
+      data: {'requestId': requestId, 'approved': approved},
       actionUrl: '/approvals/$requestId',
     );
   }
@@ -322,7 +320,9 @@ class MockNotificationsApi {
     await _client.get('/notifications/user/$userId');
 
     final userNotifications = _notifications
-        .where((n) => n['userId'] == userId || n['userId'] == null) // null = للجميع
+        .where(
+          (n) => n['userId'] == userId || n['userId'] == null,
+        ) // null = للجميع
         .toList();
 
     return userNotifications.map((n) => AppNotification.fromJson(n)).toList();
@@ -333,9 +333,11 @@ class MockNotificationsApi {
     await _client.get('/notifications/user/$userId/unread');
 
     final unread = _notifications
-        .where((n) => 
-            (n['userId'] == userId || n['userId'] == null) &&
-            n['isRead'] == false)
+        .where(
+          (n) =>
+              (n['userId'] == userId || n['userId'] == null) &&
+              n['isRead'] == false,
+        )
         .toList();
 
     return unread.map((n) => AppNotification.fromJson(n)).toList();
@@ -346,9 +348,11 @@ class MockNotificationsApi {
     await _client.get('/notifications/user/$userId/unread/count');
 
     return _notifications
-        .where((n) => 
-            (n['userId'] == userId || n['userId'] == null) &&
-            n['isRead'] == false)
+        .where(
+          (n) =>
+              (n['userId'] == userId || n['userId'] == null) &&
+              n['isRead'] == false,
+        )
         .length;
   }
 

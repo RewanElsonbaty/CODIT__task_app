@@ -54,7 +54,8 @@ class _CollectionFormState extends State<CollectionForm> {
         return;
       }
 
-      if (widget.maxAmountPiastres != null && piastres > widget.maxAmountPiastres!) {
+      if (widget.maxAmountPiastres != null &&
+          piastres > widget.maxAmountPiastres!) {
         final egp = widget.maxAmountPiastres! / 100;
         _errorText = 'المبلغ يتجاوز المتاح (${egp.toStringAsFixed(2)} ج)';
         return;
@@ -69,7 +70,8 @@ class _CollectionFormState extends State<CollectionForm> {
     if (text.isEmpty) return false;
     final piastres = int.tryParse(text);
     if (piastres == null || piastres <= 0) return false;
-    if (widget.maxAmountPiastres != null && piastres > widget.maxAmountPiastres!) {
+    if (widget.maxAmountPiastres != null &&
+        piastres > widget.maxAmountPiastres!) {
       return false;
     }
     return true;
@@ -78,7 +80,7 @@ class _CollectionFormState extends State<CollectionForm> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -111,7 +113,10 @@ class _CollectionFormState extends State<CollectionForm> {
                 const Spacer(),
                 if (widget.isOffline)
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.orange.shade100,
                       borderRadius: BorderRadius.circular(12),
@@ -144,9 +149,7 @@ class _CollectionFormState extends State<CollectionForm> {
             TextField(
               controller: widget.amountController,
               keyboardType: TextInputType.number,
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-              ],
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               decoration: InputDecoration(
                 labelText: 'مبلغ التحصيل (قرش)',
                 hintText: 'أدخل المبلغ بالقرش',
@@ -199,8 +202,16 @@ class _CollectionFormState extends State<CollectionForm> {
                     spacing: 8,
                     children: [
                       _buildPaymentMethodChip('cash', 'نقدي', Icons.money),
-                      _buildPaymentMethodChip('card', 'بطاقة', Icons.credit_card),
-                      _buildPaymentMethodChip('transfer', 'تحويل', Icons.account_balance),
+                      _buildPaymentMethodChip(
+                        'card',
+                        'بطاقة',
+                        Icons.credit_card,
+                      ),
+                      _buildPaymentMethodChip(
+                        'transfer',
+                        'تحويل',
+                        Icons.account_balance,
+                      ),
                     ],
                   ),
                 ],
@@ -219,7 +230,11 @@ class _CollectionFormState extends State<CollectionForm> {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.info_outline, size: 20, color: Colors.blue.shade700),
+                    Icon(
+                      Icons.info_outline,
+                      size: 20,
+                      color: Colors.blue.shade700,
+                    ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(

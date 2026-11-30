@@ -1,6 +1,7 @@
 import 'package:codit/core/network/api_client.dart';
 import 'package:codit/core/network/network_info.dart';
 import 'package:codit/features/approvals/domain/approval_models.dart';
+import 'package:codit/features/approvals/domain/entities/approval_request.dart';
 
 /// Repository للموافقات
 class ApprovalRepository {
@@ -8,15 +9,13 @@ class ApprovalRepository {
 
   final ApiClient _api;
   final NetworkInfo _network;
-  
+
   // Cache للقرارات المرسلة (في الذاكرة)
   // TODO: حفظ في Database بعد انتهاء build_runner
   final Map<String, ApprovalDecision> _sentDecisions = {};
 
   /// جلب قائمة الموافقات
-  Future<List<ApprovalSummary>> fetchApprovals({
-    ApprovalStatus? status,
-  }) async {
+  Future<List<ApprovalSummary>> fetchApprovals({ApprovalStatus? status}) async {
     final response = await _api.dio.get(
       '/approvals',
       queryParameters: status != null ? {'status': status.name} : null,
@@ -68,10 +67,7 @@ class ApprovalRepository {
           ? '/approvals/${decision.requestId}/approve'
           : '/approvals/${decision.requestId}/reject';
 
-      final response = await _api.dio.post(
-        endpoint,
-        data: decision.toJson(),
-      );
+      final response = await _api.dio.post(endpoint, data: decision.toJson());
 
       // 4️⃣ حفظ القرار في الكاش
       _sentDecisions[decision.idempotencyKey] = decision;
@@ -79,12 +75,11 @@ class ApprovalRepository {
       // 5️⃣ إرجاع التفاصيل المحدثة
       final data = response.data as Map<String, dynamic>;
       return ApprovalDetail.fromJson(data);
-      
     } catch (e) {
       // إذا كان خطأ شبكة، نرمي exception خاص
       // ونحفظ القرار في الكاش (ربما وصل للسيرفر)
       _sentDecisions[decision.idempotencyKey] = decision;
-      
+
       if (e.toString().contains('SocketException') ||
           e.toString().contains('TimeoutException')) {
         throw UnknownDecisionException(

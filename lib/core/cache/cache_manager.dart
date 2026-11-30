@@ -12,23 +12,23 @@ class CacheManager {
   static const String _branchesKey = 'cached_branches';
   static const String _notificationsKey = 'cached_notifications';
   static const String _goldProductsKey = 'cached_gold_products';
-  
+
   // Timestamps
   static const String _approvalsTimestampKey = 'cached_approvals_timestamp';
-  static const String _installmentsTimestampKey = 'cached_installments_timestamp';
+  static const String _installmentsTimestampKey =
+      'cached_installments_timestamp';
   static const String _branchesTimestampKey = 'cached_branches_timestamp';
-  static const String _notificationsTimestampKey = 'cached_notifications_timestamp';
-  static const String _goldProductsTimestampKey = 'cached_gold_products_timestamp';
-  
+  static const String _notificationsTimestampKey =
+      'cached_notifications_timestamp';
+  static const String _goldProductsTimestampKey =
+      'cached_gold_products_timestamp';
+
   // Cache expiration (1 hour)
   static const Duration _cacheExpiration = Duration(hours: 1);
 
   /// حفظ الموافقات في الكاش
   Future<void> cacheApprovals(List<Map<String, dynamic>> approvals) async {
-    await _storage.write(
-      key: _approvalsKey,
-      value: jsonEncode(approvals),
-    );
+    await _storage.write(key: _approvalsKey, value: jsonEncode(approvals));
     await _storage.write(
       key: _approvalsTimestampKey,
       value: DateTime.now().toIso8601String(),
@@ -53,7 +53,9 @@ class CacheManager {
   }
 
   /// حفظ الأقساط في الكاش
-  Future<void> cacheInstallments(List<Map<String, dynamic>> installments) async {
+  Future<void> cacheInstallments(
+    List<Map<String, dynamic>> installments,
+  ) async {
     await _storage.write(
       key: _installmentsKey,
       value: jsonEncode(installments),
@@ -83,10 +85,7 @@ class CacheManager {
 
   /// حفظ الفروع في الكاش
   Future<void> cacheBranches(List<Map<String, dynamic>> branches) async {
-    await _storage.write(
-      key: _branchesKey,
-      value: jsonEncode(branches),
-    );
+    await _storage.write(key: _branchesKey, value: jsonEncode(branches));
     await _storage.write(
       key: _branchesTimestampKey,
       value: DateTime.now().toIso8601String(),
@@ -111,7 +110,9 @@ class CacheManager {
   }
 
   /// حفظ الإشعارات في الكاش
-  Future<void> cacheNotifications(List<Map<String, dynamic>> notifications) async {
+  Future<void> cacheNotifications(
+    List<Map<String, dynamic>> notifications,
+  ) async {
     await _storage.write(
       key: _notificationsKey,
       value: jsonEncode(notifications),
@@ -141,10 +142,7 @@ class CacheManager {
 
   /// حفظ منتجات الذهب في الكاش
   Future<void> cacheGoldProducts(List<Map<String, dynamic>> products) async {
-    await _storage.write(
-      key: _goldProductsKey,
-      value: jsonEncode(products),
-    );
+    await _storage.write(key: _goldProductsKey, value: jsonEncode(products));
     await _storage.write(
       key: _goldProductsTimestampKey,
       value: DateTime.now().toIso8601String(),

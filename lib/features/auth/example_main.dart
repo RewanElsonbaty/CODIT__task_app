@@ -8,7 +8,7 @@ import 'presentation/auth_wrapper.dart';
 import 'data/services/notification_service.dart';
 
 /// Example main.dart showing how to integrate the auth system
-/// 
+///
 /// This file demonstrates:
 /// 1. Firebase initialization
 /// 2. Dependency injection setup
@@ -107,10 +107,7 @@ class MyApp extends StatelessWidget {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
-              padding: const EdgeInsets.symmetric(
-                horizontal: 24,
-                vertical: 16,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
               textStyle: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -122,22 +119,18 @@ class MyApp extends StatelessWidget {
             elevation: 4,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
-              side: BorderSide(
-                color: const Color(0xFFD4AF37).withOpacity(0.2),
-              ),
+              side: BorderSide(color: const Color(0xFFD4AF37).withOpacity(0.2)),
             ),
           ),
         ),
-        home: AuthWrapper(
-          home: const HomePage(),
-        ),
+        home: AuthWrapper(home: const HomePage()),
       ),
     );
   }
 }
 
 /// Placeholder home page
-/// 
+///
 /// Replace this with your actual home page
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -167,10 +160,7 @@ class HomePage extends StatelessWidget {
               height: 120,
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [
-                    const Color(0xFFD4AF37),
-                    const Color(0xFFB8941E),
-                  ],
+                  colors: [const Color(0xFFD4AF37), const Color(0xFFB8941E)],
                 ),
                 shape: BoxShape.circle,
                 boxShadow: [
@@ -181,19 +171,12 @@ class HomePage extends StatelessWidget {
                   ),
                 ],
               ),
-              child: const Icon(
-                Icons.diamond,
-                size: 60,
-                color: Colors.white,
-              ),
+              child: const Icon(Icons.diamond, size: 60, color: Colors.white),
             ),
             const SizedBox(height: 32),
             const Text(
               'مرحباً بك في',
-              style: TextStyle(
-                fontSize: 20,
-                color: Colors.white70,
-              ),
+              style: TextStyle(fontSize: 20, color: Colors.white70),
             ),
             const SizedBox(height: 8),
             ShaderMask(

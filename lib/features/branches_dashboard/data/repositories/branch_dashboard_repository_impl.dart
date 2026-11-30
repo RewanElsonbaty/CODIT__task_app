@@ -7,7 +7,7 @@ import '../../domain/models/branch_selection.dart';
 import '../../domain/repositories/branch_dashboard_repository.dart';
 
 /// Mock implementation of branch dashboard repository
-/// 
+///
 /// Simulates real-time updates with sequence tracking
 class BranchDashboardRepositoryImpl implements BranchDashboardRepository {
   final Map<String, BranchSummary> _cache = {};
@@ -24,9 +24,9 @@ class BranchDashboardRepositoryImpl implements BranchDashboardRepository {
     try {
       final effectiveBranchId = branchId ?? 'all_branches';
       final summary = _generateSnapshot(effectiveBranchId);
-      
+
       _currentSequences[effectiveBranchId] = summary.sequence;
-      
+
       return Right(summary);
     } catch (e) {
       return Left(ServerFailure(message: 'فشل تحميل البيانات'));
@@ -34,44 +34,27 @@ class BranchDashboardRepositoryImpl implements BranchDashboardRepository {
   }
 
   @override
-  Stream<Either<Failure, BranchUpdate>> watchBranchUpdates({
-    String? branchId,
-  }) {
+  Stream<Either<Failure, BranchUpdate>> watchBranchUpdates({String? branchId}) {
     final effectiveBranchId = branchId ?? 'all_branches';
-    
+
     // Generate updates every 5-10 seconds
-    return Stream.periodic(
-      Duration(seconds: 5 + _random.nextInt(5)),
-      (count) {
-        final currentSeq = _currentSequences[effectiveBranchId] ?? 0;
-        final newSeq = currentSeq + 1;
-        _currentSequences[effectiveBranchId] = newSeq;
-        
-        return Right(_generateUpdate(effectiveBranchId, newSeq));
-      },
-    );
+    return Stream.periodic(Duration(seconds: 5 + _random.nextInt(5)), (count) {
+      final currentSeq = _currentSequences[effectiveBranchId] ?? 0;
+      final newSeq = currentSeq + 1;
+      _currentSequences[effectiveBranchId] = newSeq;
+
+      return Right(_generateUpdate(effectiveBranchId, newSeq));
+    });
   }
 
   @override
   Future<Either<Failure, List<BranchInfo>>> getAvailableBranches() async {
     await Future.delayed(Duration(milliseconds: 300));
-    
+
     return Right([
-      BranchInfo(
-        id: 'cairo',
-        name: 'فرع القاهرة',
-        isActive: true,
-      ),
-      BranchInfo(
-        id: 'alexandria',
-        name: 'فرع الإسكندرية',
-        isActive: true,
-      ),
-      BranchInfo(
-        id: 'giza',
-        name: 'فرع الجيزة',
-        isActive: true,
-      ),
+      BranchInfo(id: 'cairo', name: 'فرع القاهرة', isActive: true),
+      BranchInfo(id: 'alexandria', name: 'فرع الإسكندرية', isActive: true),
+      BranchInfo(id: 'giza', name: 'فرع الجيزة', isActive: true),
     ]);
   }
 
@@ -93,19 +76,27 @@ class BranchDashboardRepositoryImpl implements BranchDashboardRepository {
       branchName: _getBranchName(branchId),
       sequence: 0,
       sales: SalesSummary(
-        totalSalesPiastres: 10000000 + _random.nextInt(5000000), // 100k-150k EGP
+        totalSalesPiastres:
+            10000000 + _random.nextInt(5000000), // 100k-150k EGP
         invoicesCount: 50 + _random.nextInt(50),
         totalReturnsPiastres: 500000 + _random.nextInt(500000), // 5k-10k EGP
       ),
       cash: CashSummary(
-        availableCashPiastres: 5000000 + _random.nextInt(3000000), // 50k-80k EGP
-        totalCollectionsPiastres: 8000000 + _random.nextInt(2000000), // 80k-100k EGP
+        availableCashPiastres:
+            5000000 + _random.nextInt(3000000), // 50k-80k EGP
+        totalCollectionsPiastres:
+            8000000 + _random.nextInt(2000000), // 80k-100k EGP
       ),
       goldPrices: GoldPrices(
-        karat18PricePerGramPiastres: 380000 + _random.nextInt(20000), // 3800-4000 EGP
-        karat21PricePerGramPiastres: 420000 + _random.nextInt(20000), // 4200-4400 EGP
-        karat24PricePerGramPiastres: 480000 + _random.nextInt(20000), // 4800-5000 EGP
-        lastUpdated: DateTime.now().subtract(Duration(minutes: _random.nextInt(60))),
+        karat18PricePerGramPiastres:
+            380000 + _random.nextInt(20000), // 3800-4000 EGP
+        karat21PricePerGramPiastres:
+            420000 + _random.nextInt(20000), // 4200-4400 EGP
+        karat24PricePerGramPiastres:
+            480000 + _random.nextInt(20000), // 4800-5000 EGP
+        lastUpdated: DateTime.now().subtract(
+          Duration(minutes: _random.nextInt(60)),
+        ),
       ),
       recentOperations: _generateRecentOperations(5),
       lastUpdate: DateTime.now(),

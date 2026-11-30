@@ -7,12 +7,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// قسم خصم البائع (Seller Discount)
-/// 
+///
 /// **المتطلبات:**
 /// 1. خصم حتى 10% → مسموح مباشرة
 /// 2. خصم أكثر من 10% → يحتاج موافقة
 /// 3. يُطبق على الإجمالي النهائي
-/// 
+///
 class SellerDiscountSection extends StatelessWidget {
   const SellerDiscountSection({super.key});
 
@@ -28,16 +28,10 @@ class SellerDiscountSection extends StatelessWidget {
         return Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                AppColors.card,
-                AppColors.background,
-              ],
+              colors: [AppColors.card, AppColors.background],
             ),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: AppColors.goldenNeon,
-              width: 2,
-            ),
+            border: Border.all(color: AppColors.goldenNeon, width: 2),
             boxShadow: [
               BoxShadow(
                 color: AppColors.goldenGlow.withOpacity(0.3),
@@ -53,12 +47,11 @@ class SellerDiscountSection extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [
-                      AppColors.successDark,
-                      AppColors.successLight,
-                    ],
+                    colors: [AppColors.successDark, AppColors.successLight],
                   ),
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(14),
+                  ),
                   boxShadow: [
                     BoxShadow(
                       color: AppColors.successDark.withOpacity(0.3),
@@ -128,13 +121,21 @@ class SellerDiscountSection extends StatelessWidget {
                             child: OutlinedButton.icon(
                               onPressed: () => _showEditDiscountDialog(context),
                               style: OutlinedButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(vertical: 14),
-                                side: const BorderSide(color: AppColors.primary, width: 2),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 14,
+                                ),
+                                side: const BorderSide(
+                                  color: AppColors.primary,
+                                  width: 2,
+                                ),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                               ),
-                              icon: const Icon(Icons.edit, color: AppColors.primary),
+                              icon: const Icon(
+                                Icons.edit,
+                                color: AppColors.primary,
+                              ),
                               label: const Text(
                                 'تعديل',
                                 style: TextStyle(
@@ -150,13 +151,21 @@ class SellerDiscountSection extends StatelessWidget {
                             child: OutlinedButton.icon(
                               onPressed: () => _removeDiscount(context),
                               style: OutlinedButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(vertical: 14),
-                                side: const BorderSide(color: AppColors.errorDark, width: 2),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 14,
+                                ),
+                                side: const BorderSide(
+                                  color: AppColors.errorDark,
+                                  width: 2,
+                                ),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                               ),
-                              icon: const Icon(Icons.delete, color: AppColors.errorDark),
+                              icon: const Icon(
+                                Icons.delete,
+                                color: AppColors.errorDark,
+                              ),
                               label: const Text(
                                 'إلغاء',
                                 style: TextStyle(
@@ -177,12 +186,18 @@ class SellerDiscountSection extends StatelessWidget {
                           onPressed: () => _showEditDiscountDialog(context),
                           style: OutlinedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 14),
-                            side: const BorderSide(color: AppColors.successDark, width: 2),
+                            side: const BorderSide(
+                              color: AppColors.successDark,
+                              width: 2,
+                            ),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          icon: const Icon(Icons.add_circle, color: AppColors.successDark),
+                          icon: const Icon(
+                            Icons.add_circle,
+                            color: AppColors.successDark,
+                          ),
                           label: const Text(
                             'إضافة خصم البائع',
                             style: TextStyle(
@@ -196,10 +211,7 @@ class SellerDiscountSection extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text(
                         'خصم البائع يُطبق على الإجمالي الكلي',
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: Colors.grey[400],
-                        ),
+                        style: TextStyle(fontSize: 13, color: Colors.grey[400]),
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -240,7 +252,11 @@ class SellerDiscountSection extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.warning, color: AppColors.warningDark, size: 20),
+                  const Icon(
+                    Icons.warning,
+                    color: AppColors.warningDark,
+                    size: 20,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -350,11 +366,11 @@ class _EditDiscountDialogState extends State<_EditDiscountDialog> {
     super.initState();
     final cubit = context.read<GoldSaleCubit>();
     final state = cubit.state;
-    
+
     final currentDiscount = state is InvoiceBuilding
         ? state.invoice.sellerDiscountPercent.toDouble()
         : 0.0;
-    
+
     _discountController = TextEditingController(
       text: currentDiscount > 0 ? currentDiscount.toStringAsFixed(1) : '',
     );
@@ -392,7 +408,10 @@ class _EditDiscountDialogState extends State<_EditDiscountDialog> {
                     ),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Icon(Icons.discount, color: AppColors.successDark),
+                  child: const Icon(
+                    Icons.discount,
+                    color: AppColors.successDark,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 const Expanded(
@@ -416,7 +435,9 @@ class _EditDiscountDialogState extends State<_EditDiscountDialog> {
             // Discount input
             TextField(
               controller: _discountController,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               inputFormatters: [
                 FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
               ],
@@ -438,11 +459,16 @@ class _EditDiscountDialogState extends State<_EditDiscountDialog> {
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: AppColors.successDark.withOpacity(0.3)),
+                  borderSide: BorderSide(
+                    color: AppColors.successDark.withOpacity(0.3),
+                  ),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: AppColors.successDark, width: 2),
+                  borderSide: const BorderSide(
+                    color: AppColors.successDark,
+                    width: 2,
+                  ),
                 ),
               ),
               onChanged: (value) {
@@ -488,15 +514,16 @@ class _EditDiscountDialogState extends State<_EditDiscountDialog> {
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.warning, color: AppColors.warningDark, size: 20),
+                    const Icon(
+                      Icons.warning,
+                      color: AppColors.warningDark,
+                      size: 20,
+                    ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
                         'هذا الخصم يتجاوز 10٪ ويحتاج موافقة المدير قبل إتمام البيع',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.grey[300],
-                        ),
+                        style: TextStyle(fontSize: 12, color: Colors.grey[300]),
                       ),
                     ),
                   ],
@@ -534,11 +561,17 @@ class _EditDiscountDialogState extends State<_EditDiscountDialog> {
                         children: [
                           const Text(
                             'الإجمالي الأصلي',
-                            style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                           Text(
                             '${subtotal.toStringAsFixed(2)} ج.م',
-                            style: const TextStyle(fontSize: 13, color: Colors.white),
+                            style: const TextStyle(
+                              fontSize: 13,
+                              color: Colors.white,
+                            ),
                           ),
                         ],
                       ),
@@ -548,11 +581,17 @@ class _EditDiscountDialogState extends State<_EditDiscountDialog> {
                         children: [
                           const Text(
                             'قيمة الخصم',
-                            style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                           Text(
                             '${discountAmount.toStringAsFixed(2)} ج.م',
-                            style: const TextStyle(fontSize: 13, color: AppColors.successLight),
+                            style: const TextStyle(
+                              fontSize: 13,
+                              color: AppColors.successLight,
+                            ),
                           ),
                         ],
                       ),
@@ -616,7 +655,9 @@ class _EditDiscountDialogState extends State<_EditDiscountDialog> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    child: Text(_needsApproval ? 'تطبيق (يحتاج موافقة)' : 'تطبيق الخصم'),
+                    child: Text(
+                      _needsApproval ? 'تطبيق (يحتاج موافقة)' : 'تطبيق الخصم',
+                    ),
                   ),
                 ),
               ],
@@ -633,7 +674,10 @@ class _EditDiscountDialogState extends State<_EditDiscountDialog> {
     if (discount < 0 || discount > 100) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('نسبة الخصم يجب أن تكون بين 0 و 100', textDirection: TextDirection.rtl),
+          content: Text(
+            'نسبة الخصم يجب أن تكون بين 0 و 100',
+            textDirection: TextDirection.rtl,
+          ),
           backgroundColor: AppColors.errorDark,
         ),
       );

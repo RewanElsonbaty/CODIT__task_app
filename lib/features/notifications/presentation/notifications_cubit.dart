@@ -1,74 +1,108 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../domain/notification_models.dart';
+import '../data/mock_notifications_api.dart';
 
 /// Notifications Cubit
 class NotificationsCubit extends Cubit<NotificationsState> {
+  final MockNotificationsApi _api = MockNotificationsApi();
+
   NotificationsCubit() : super(NotificationsLoading()) {
     _loadNotifications();
   }
 
-  /// Load notifications (from local storage or API)
+  /// Load notifications (from Mock API)
   Future<void> _loadNotifications() async {
     try {
       await Future.delayed(const Duration(milliseconds: 500));
-      
-      // Mock data - replace with actual API call
-      final notifications = _generateMockNotifications();
-      
-      emit(NotificationsLoaded(
-        notifications: notifications,
-        filter: NotificationFilter.all,
-      ));
+
+      // Load from Mock API
+      final notifications = await _api.getUserNotifications('current_user');
+
+      emit(
+        NotificationsLoaded(
+          notifications: notifications,
+          filter: NotificationFilter.all,
+        ),
+      );
     } catch (e) {
       emit(NotificationsError(message: e.toString()));
     }
   }
 
   /// Mark notification as read
-  void markAsRead(String notificationId) {
+  Future<void> markAsRead(String notificationId) async {
     final currentState = state;
     if (currentState is! NotificationsLoaded) return;
 
-    final updatedNotifications = currentState.notifications.map((notification) {
-      if (notification.id == notificationId) {
-        return notification.copyWith(isRead: true);
-      }
-      return notification;
-    }).toList();
+    try {
+      // Update in Mock API
+      await _api.markAsRead(notificationId);
 
-    emit(currentState.copyWith(notifications: updatedNotifications));
+      final updatedNotifications = currentState.notifications
+          .map(
+            (notification) => notification.id == notificationId
+                ? notification.copyWith(isRead: true)
+                : notification,
+          )
+          .toList();
+
+      emit(currentState.copyWith(notifications: updatedNotifications));
+    } catch (e) {
+      // Handle error silently
+    }
   }
 
   /// Mark all as read
-  void markAllAsRead() {
+  Future<void> markAllAsRead() async {
     final currentState = state;
     if (currentState is! NotificationsLoaded) return;
 
-    final updatedNotifications = currentState.notifications
-        .map((n) => n.copyWith(isRead: true))
-        .toList();
+    try {
+      // Update all in Mock API
+      await _api.markAllAsRead('current_user');
 
-    emit(currentState.copyWith(notifications: updatedNotifications));
+      final updatedNotifications = currentState.notifications
+          .map((n) => n.copyWith(isRead: true))
+          .toList();
+
+      emit(currentState.copyWith(notifications: updatedNotifications));
+    } catch (e) {
+      // Handle error silently
+    }
   }
 
   /// Delete notification
-  void deleteNotification(String notificationId) {
+  Future<void> deleteNotification(String notificationId) async {
     final currentState = state;
     if (currentState is! NotificationsLoaded) return;
 
-    final updatedNotifications = currentState.notifications
-        .where((n) => n.id != notificationId)
-        .toList();
+    try {
+      // Delete from Mock API
+      await _api.deleteNotification(notificationId);
 
-    emit(currentState.copyWith(notifications: updatedNotifications));
+      final updatedNotifications = currentState.notifications
+          .where((n) => n.id != notificationId)
+          .toList();
+
+      emit(currentState.copyWith(notifications: updatedNotifications));
+    } catch (e) {
+      // Handle error silently
+    }
   }
 
   /// Clear all notifications
-  void clearAll() {
+  Future<void> clearAll() async {
     final currentState = state;
     if (currentState is! NotificationsLoaded) return;
 
-    emit(currentState.copyWith(notifications: []));
+    try {
+      // Clear all in Mock API
+      await _api.deleteAllUserNotifications('current_user');
+
+      emit(currentState.copyWith(notifications: []));
+    } catch (e) {
+      // Handle error silently
+    }
   }
 
   /// Apply filter
@@ -91,9 +125,11 @@ class NotificationsCubit extends Cubit<NotificationsState> {
         return currentState.notifications.where((n) => !n.isRead).toList();
       case NotificationFilter.approvals:
         return currentState.notifications
-            .where((n) =>
-                n.type == NotificationType.approvalRequest ||
-                n.type == NotificationType.approvalResponse)
+            .where(
+              (n) =>
+                  n.type == NotificationType.approvalRequest ||
+                  n.type == NotificationType.approvalResponse,
+            )
             .toList();
       case NotificationFilter.sales:
         return currentState.notifications
@@ -101,16 +137,20 @@ class NotificationsCubit extends Cubit<NotificationsState> {
             .toList();
       case NotificationFilter.installments:
         return currentState.notifications
-            .where((n) =>
-                n.type == NotificationType.installmentDue ||
-                n.type == NotificationType.installmentCollected)
+            .where(
+              (n) =>
+                  n.type == NotificationType.installmentDue ||
+                  n.type == NotificationType.installmentCollected,
+            )
             .toList();
       case NotificationFilter.system:
         return currentState.notifications
-            .where((n) =>
-                n.type == NotificationType.systemAlert ||
-                n.type == NotificationType.priceUpdate ||
-                n.type == NotificationType.branchAlert)
+            .where(
+              (n) =>
+                  n.type == NotificationType.systemAlert ||
+                  n.type == NotificationType.priceUpdate ||
+                  n.type == NotificationType.branchAlert,
+            )
             .toList();
     }
   }
@@ -123,92 +163,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     return currentState.notifications.where((n) => !n.isRead).length;
   }
 
-  /// Generate mock notifications for testing
-  List<AppNotification> _generateMockNotifications() {
-    final now = DateTime.now();
-    
-    return [
-      AppNotification(
-        id: '1',
-        title: 'طلب موافقة على خصم',
-        body: 'يوجد طلب موافقة على خصم 15% من محمد أحمد',
-        type: NotificationType.approvalRequest,
-        timestamp: now.subtract(const Duration(minutes: 5)),
-        isRead: false,
-        data: {'approvalId': 'APR-001', 'amount': '15000'},
-      ),
-      AppNotification(
-        id: '2',
-        title: 'تمت الموافقة على طلبك',
-        body: 'تمت الموافقة على طلب الخصم للعميل أحمد محمود',
-        type: NotificationType.approvalResponse,
-        timestamp: now.subtract(const Duration(hours: 1)),
-        isRead: false,
-        data: {'approvalId': 'APR-002'},
-      ),
-      AppNotification(
-        id: '3',
-        title: 'عملية بيع جديدة',
-        body: 'تم إتمام عملية بيع بقيمة 25,000 ج.م',
-        type: NotificationType.saleCompleted,
-        timestamp: now.subtract(const Duration(hours: 2)),
-        isRead: true,
-        data: {'invoiceId': 'INV-12345', 'amount': '25000'},
-      ),
-      AppNotification(
-        id: '4',
-        title: 'قسط مستحق',
-        body: 'قسط العميل سارة أحمد مستحق اليوم - 500 ج.م',
-        type: NotificationType.installmentDue,
-        timestamp: now.subtract(const Duration(hours: 3)),
-        isRead: false,
-        data: {'customerId': 'CUST-001', 'amount': '500'},
-      ),
-      AppNotification(
-        id: '5',
-        title: 'تم تحصيل قسط',
-        body: 'تم تحصيل قسط بقيمة 1,000 ج.م من العميل خالد محمد',
-        type: NotificationType.installmentCollected,
-        timestamp: now.subtract(const Duration(hours: 5)),
-        isRead: true,
-        data: {'customerId': 'CUST-002', 'amount': '1000'},
-      ),
-      AppNotification(
-        id: '6',
-        title: 'تحديث أسعار الذهب',
-        body: 'تم تحديث أسعار الذهب - عيار 21: 3,800 ج.م',
-        type: NotificationType.priceUpdate,
-        timestamp: now.subtract(const Duration(hours: 6)),
-        isRead: true,
-        data: {'karat21': '3800', 'karat24': '4200'},
-      ),
-      AppNotification(
-        id: '7',
-        title: 'تنبيه من فرع المعادي',
-        body: 'فرع المعادي وصل لـ 90% من طاقته - يحتاج موظفين إضافيين',
-        type: NotificationType.branchAlert,
-        timestamp: now.subtract(const Duration(hours: 4)),
-        isRead: false,
-        data: {'branchId': 'BR-001', 'capacity': '90'},
-      ),
-      AppNotification(
-        id: '8',
-        title: 'تنبيه النظام',
-        body: 'سيتم إجراء صيانة على النظام غداً الساعة 2 صباحاً',
-        type: NotificationType.systemAlert,
-        timestamp: now.subtract(const Duration(days: 1)),
-        isRead: false,
-        data: {'maintenanceDate': '2024-01-15'},
-      ),
-      AppNotification(
-        id: '9',
-        title: 'إشعار عام',
-        body: 'تم إضافة ميزات جديدة للنظام',
-        type: NotificationType.general,
-        timestamp: now.subtract(const Duration(days: 2)),
-        isRead: true,
-      ),
-    ];
+  /// Refresh notifications
+  Future<void> refreshNotifications() async {
+    await _loadNotifications();
   }
 }
 
@@ -220,10 +177,7 @@ class NotificationsLoading extends NotificationsState {}
 class NotificationsLoaded extends NotificationsState {
   final List<AppNotification> notifications;
   final NotificationFilter filter;
-  NotificationsLoaded({
-    required this.notifications,
-    required this.filter,
-  });
+  NotificationsLoaded({required this.notifications, required this.filter});
 
   NotificationsLoaded copyWith({
     List<AppNotification>? notifications,

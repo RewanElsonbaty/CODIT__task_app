@@ -1,4 +1,3 @@
-
 import 'package:codit/features/installments/data/installment_repository.dart';
 import 'package:codit/features/installments/domain/installment_models.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,7 +12,7 @@ class PendingSyncReady extends PendingSyncState {
   PendingSyncReady(this.items, {this.conflictItems = const []});
   final List<Collection> items;
   final List<Collection> conflictItems;
-  
+
   int get totalCount => items.length;
   int get conflictCount => conflictItems.length;
   bool get hasConflicts => conflictItems.isNotEmpty;
@@ -33,11 +32,15 @@ class PendingSyncCubit extends Cubit<PendingSyncState> {
     emit(PendingSyncLoading());
     try {
       final items = await _repo.pendingCollections();
-      
+
       // فصل العمليات المتعارضة
-      final conflictItems = items.where((c) => c.syncStatus == 'conflict_review').toList();
-      final regularItems = items.where((c) => c.syncStatus != 'conflict_review').toList();
-      
+      final conflictItems = items
+          .where((c) => c.syncStatus == 'conflict_review')
+          .toList();
+      final regularItems = items
+          .where((c) => c.syncStatus != 'conflict_review')
+          .toList();
+
       emit(PendingSyncReady(regularItems, conflictItems: conflictItems));
     } catch (e) {
       emit(PendingSyncError(e.toString()));
@@ -56,7 +59,10 @@ class PendingSyncCubit extends Cubit<PendingSyncState> {
   }
 
   /// حل التعارض لعملية محددة
-  Future<void> resolveConflict(String collectionId, ConflictResolutionAction action) async {
+  Future<void> resolveConflict(
+    String collectionId,
+    ConflictResolutionAction action,
+  ) async {
     try {
       await _repo.resolveConflict(collectionId, action);
       await load();

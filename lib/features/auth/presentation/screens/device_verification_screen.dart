@@ -9,10 +9,7 @@ import '../auth_cubit.dart';
 class DeviceVerificationScreen extends StatefulWidget {
   final String verificationId;
 
-  const DeviceVerificationScreen({
-    super.key,
-    required this.verificationId,
-  });
+  const DeviceVerificationScreen({super.key, required this.verificationId});
 
   @override
   State<DeviceVerificationScreen> createState() =>
@@ -24,7 +21,7 @@ class _DeviceVerificationScreenState extends State<DeviceVerificationScreen>
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
   late Animation<double> _rotateAnimation;
-  
+
   // Device info
   String _deviceId = '';
   String _deviceName = '';
@@ -39,21 +36,19 @@ class _DeviceVerificationScreenState extends State<DeviceVerificationScreen>
       duration: const Duration(milliseconds: 2000),
     );
 
-    _scaleAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: const Interval(0.0, 0.5, curve: Curves.elasticOut),
-    ));
+    _scaleAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.0, 0.5, curve: Curves.elasticOut),
+      ),
+    );
 
-    _rotateAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: const Interval(0.5, 1.0, curve: Curves.easeInOut),
-    ));
+    _rotateAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.5, 1.0, curve: Curves.easeInOut),
+      ),
+    );
 
     _controller.forward();
     _initializeDeviceInfo();
@@ -216,15 +211,17 @@ class _DeviceVerificationScreenState extends State<DeviceVerificationScreen>
                                   : () => _handleConfirm(context),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: const Color(0xFF4CAF50),
-                                disabledBackgroundColor:
-                                    const Color(0xFF4CAF50).withOpacity(0.5),
+                                disabledBackgroundColor: const Color(
+                                  0xFF4CAF50,
+                                ).withOpacity(0.5),
                                 foregroundColor: Colors.white,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 elevation: 8,
-                                shadowColor:
-                                    const Color(0xFF4CAF50).withOpacity(0.5),
+                                shadowColor: const Color(
+                                  0xFF4CAF50,
+                                ).withOpacity(0.5),
                               ),
                               child: isLoading
                                   ? const SizedBox(
@@ -234,16 +231,18 @@ class _DeviceVerificationScreenState extends State<DeviceVerificationScreen>
                                         strokeWidth: 2,
                                         valueColor:
                                             AlwaysStoppedAnimation<Color>(
-                                          Colors.white,
-                                        ),
+                                              Colors.white,
+                                            ),
                                       ),
                                     )
                                   : Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
-                                        const Icon(Icons.check_circle,
-                                            size: 24),
+                                        const Icon(
+                                          Icons.check_circle,
+                                          size: 24,
+                                        ),
                                         const SizedBox(width: 12),
                                         const Text(
                                           'تأكيد الجهاز',
@@ -263,8 +262,9 @@ class _DeviceVerificationScreenState extends State<DeviceVerificationScreen>
                             width: double.infinity,
                             height: 56,
                             child: OutlinedButton(
-                              onPressed:
-                                  isLoading ? null : () => _handleCancel(context),
+                              onPressed: isLoading
+                                  ? null
+                                  : () => _handleCancel(context),
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: Colors.red,
                                 side: const BorderSide(
@@ -374,15 +374,10 @@ class _DeviceVerificationScreenState extends State<DeviceVerificationScreen>
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            const Color(0xFF1A1A1A),
-            const Color(0xFF2A2A2A),
-          ],
+          colors: [const Color(0xFF1A1A1A), const Color(0xFF2A2A2A)],
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFF4CAF50).withOpacity(0.3),
-        ),
+        border: Border.all(color: const Color(0xFF4CAF50).withOpacity(0.3)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.3),
@@ -428,11 +423,7 @@ class _DeviceVerificationScreenState extends State<DeviceVerificationScreen>
             color: const Color(0xFF4CAF50).withOpacity(0.2),
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(
-            icon,
-            color: const Color(0xFF4CAF50),
-            size: 24,
-          ),
+          child: Icon(icon, color: const Color(0xFF4CAF50), size: 24),
         ),
         const SizedBox(width: 16),
         Expanded(
@@ -468,17 +459,11 @@ class _DeviceVerificationScreenState extends State<DeviceVerificationScreen>
       decoration: BoxDecoration(
         color: const Color(0xFFFFA726).withOpacity(0.1),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: const Color(0xFFFFA726).withOpacity(0.3),
-        ),
+        border: Border.all(color: const Color(0xFFFFA726).withOpacity(0.3)),
       ),
       child: Row(
         children: [
-          Icon(
-            Icons.security,
-            color: const Color(0xFFFFA726),
-            size: 24,
-          ),
+          Icon(Icons.security, color: const Color(0xFFFFA726), size: 24),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
@@ -511,10 +496,10 @@ class _DeviceVerificationScreenState extends State<DeviceVerificationScreen>
     }
 
     context.read<AuthCubit>().verifyDevice(
-          deviceVerificationId: widget.verificationId,
-          deviceId: _deviceId,
-          deviceName: _deviceName,
-        );
+      deviceVerificationId: widget.verificationId,
+      deviceId: _deviceId,
+      deviceName: _deviceName,
+    );
   }
 
   void _handleCancel(BuildContext context) {

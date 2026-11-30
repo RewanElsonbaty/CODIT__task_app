@@ -118,7 +118,7 @@ class Collection {
       case 'saved_local':
         return 'محفوظ محلياً';
       case 'sending':
-        return 'جاري الإرسال';
+        return 'جارٍ الإرسال';
       case 'confirmed':
         return 'تمت المزامنة';
       case 'send_failed':

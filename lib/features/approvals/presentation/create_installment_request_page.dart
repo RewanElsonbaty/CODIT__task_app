@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:codit/core/theme/app_colors.dart';
 import 'package:codit/core/utils/responsive_utils.dart';
@@ -7,7 +7,7 @@ import '../domain/installment_request_models.dart';
 import '../data/mock_installment_requests_api.dart';
 
 /// ØµÙØ­Ø© Ø¥Ù†Ø´Ø§Ø¡ Ø·Ù„Ø¨ ØªÙ‚Ø³ÙŠØ· Ø¬Ø¯ÙŠØ¯
-/// 
+///
 /// ÙŠØ³ØªØ®Ø¯Ù…Ù‡Ø§ Ø§Ù„Ù…Ø¯ÙŠØ± Ù„Ø¥Ø±Ø³Ø§Ù„ Ø·Ù„Ø¨ ØªÙ‚Ø³ÙŠØ· Ù„Ù„Ù…Ø§Ù„Ùƒ
 class CreateInstallmentRequestPage extends StatefulWidget {
   const CreateInstallmentRequestPage({super.key});
@@ -106,12 +106,15 @@ class _CreateInstallmentRequestPageState
       final totalAmount = double.parse(_totalAmountController.text);
       final downPayment = double.parse(_downPaymentController.text);
       final installmentAmount = double.parse(_installmentAmountController.text);
-      final numberOfInstallments =
-          int.parse(_numberOfInstallmentsController.text);
+      final numberOfInstallments = int.parse(
+        _numberOfInstallmentsController.text,
+      );
 
       // Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† ØµØ­Ø© Ø§Ù„Ù…Ø¨Ø§Ù„Øº
       if (downPayment >= totalAmount) {
-        throw Exception('Ø§Ù„Ø¯ÙØ¹Ø© Ø§Ù„Ø£ÙˆÙ„Ù‰ ÙŠØ¬Ø¨ Ø£Ù† ØªÙƒÙˆÙ† Ø£Ù‚Ù„ Ù…Ù† Ø§Ù„Ù…Ø¨Ù„Øº Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ');
+        throw Exception(
+          'Ø§Ù„Ø¯ÙØ¹Ø© Ø§Ù„Ø£ÙˆÙ„Ù‰ ÙŠØ¬Ø¨ Ø£Ù† ØªÙƒÙˆÙ† Ø£Ù‚Ù„ Ù…Ù† Ø§Ù„Ù…Ø¨Ù„Øº Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ',
+        );
       }
 
       final remainingAmount = totalAmount - downPayment;
@@ -139,7 +142,8 @@ class _CreateInstallmentRequestPageState
         branchId: 'branch_001', // TODO: Get from current user
         branchName: 'ÙØ±Ø¹ Ø§Ù„Ù…Ø¹Ø§Ø¯ÙŠ', // TODO: Get from current user
         requestedBy: 'MGR-001', // TODO: Get from current user
-        requestedByName: 'Ù…Ø­Ù…Ø¯ Ø£Ø­Ù…Ø¯ - Ù…Ø¯ÙŠØ± Ø§Ù„ÙØ±Ø¹', // TODO: Get from current user
+        requestedByName:
+            'Ù…Ø­Ù…Ø¯ Ø£Ø­Ù…Ø¯ - Ù…Ø¯ÙŠØ± Ø§Ù„ÙØ±Ø¹', // TODO: Get from current user
         notes: _notesController.text.trim().isEmpty
             ? null
             : _notesController.text.trim(),
@@ -542,10 +546,7 @@ class _CreateInstallmentRequestPageState
               const SizedBox(width: 12),
               const Text(
                 'ÙØªØ±Ø© Ø§Ù„Ø³Ø¯Ø§Ø¯',
-                style: TextStyle(
-                  color: AppColors.textSecondary,
-                  fontSize: 14,
-                ),
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
               ),
             ],
           ),

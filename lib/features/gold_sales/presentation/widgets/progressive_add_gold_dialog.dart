@@ -7,7 +7,7 @@ import 'package:codit/features/gold_sales/domain/product_categories.dart';
 import 'package:codit/features/gold_sales/presentation/pages/product_details_page.dart';
 
 /// Dialog متعدد المراحل لإضافة قطعة ذهب
-/// 
+///
 /// المراحل:
 /// 1. اختيار الفئة (خاتم، سلسلة، إلخ) - بالبحث
 /// 2. اختيار النوع (ذهب، فضة، لازوردي)
@@ -24,7 +24,8 @@ class ProgressiveAddGoldDialog extends StatefulWidget {
   });
 
   @override
-  State<ProgressiveAddGoldDialog> createState() => _ProgressiveAddGoldDialogState();
+  State<ProgressiveAddGoldDialog> createState() =>
+      _ProgressiveAddGoldDialogState();
 }
 
 class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
@@ -63,12 +64,10 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
 
   void _calculateWeightRange() {
     if (widget.availableProducts.isEmpty) return;
-    
-    final weights = widget.availableProducts
-        .map((p) => p.netWeightGrams)
-        .toList()
-      ..sort();
-    
+
+    final weights =
+        widget.availableProducts.map((p) => p.netWeightGrams).toList()..sort();
+
     setState(() {
       _weightRange = RangeValues(
         weights.first.floorToDouble(),
@@ -142,16 +141,19 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
   }
 
   /// تحقق من تطابق الفئة
-  bool _matchesCategory(String productCategory, ProductCategory selectedCategory) {
+  bool _matchesCategory(
+    String productCategory,
+    ProductCategory selectedCategory,
+  ) {
     final productCat = productCategory.toLowerCase().trim();
     final selectedId = selectedCategory.id.toLowerCase();
     final selectedNameAr = selectedCategory.nameAr.toLowerCase();
-    
+
     // تطابق مباشر
     if (productCat == selectedNameAr || productCat.contains(selectedNameAr)) {
       return true;
     }
-    
+
     // تطابق ID (مثل: rings → خواتم)
     final Map<String, List<String>> categoryMapping = {
       'rings': ['خواتم', 'خاتم', 'دبل', 'دبلة'],
@@ -163,11 +165,13 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
       'brooches': ['توك', 'توكة', 'دبوس'],
       'anklets': ['غوايش', 'غويشة', 'خلخال'],
     };
-    
+
     if (categoryMapping.containsKey(selectedId)) {
-      return categoryMapping[selectedId]!.any((term) => productCat.contains(term));
+      return categoryMapping[selectedId]!.any(
+        (term) => productCat.contains(term),
+      );
     }
-    
+
     return false;
   }
 
@@ -175,18 +179,18 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
   bool _matchesType(GoldProduct product, ProductType selectedType) {
     // حالياً نفترض أن كل المنتجات ذهب
     // في المستقبل يمكن إضافة حقل type في GoldProduct
-    
+
     // إذا كان النوع فضة أو لازوردي، نتحقق من الاسم
     if (selectedType.id == 'silver') {
       return product.name.toLowerCase().contains('فضة') ||
-             product.name.toLowerCase().contains('silver');
+          product.name.toLowerCase().contains('silver');
     }
-    
+
     if (selectedType.id == 'lazurde') {
       return product.name.toLowerCase().contains('لازورد') ||
-             product.name.toLowerCase().contains('lazurde');
+          product.name.toLowerCase().contains('lazurde');
     }
-    
+
     // افتراضي: ذهب
     return true;
   }
@@ -203,7 +207,7 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
     if (result != null && mounted) {
       final quantity = result['quantity'] as int? ?? 1;
       widget.onAddItem(product, quantity);
-      
+
       if (mounted) {
         Navigator.of(context).pop();
       }
@@ -217,10 +221,10 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
 
     try {
       widget.onAddItem(_selectedProduct!, _quantity);
-      
+
       if (mounted) {
         Navigator.of(context).pop();
-        
+
         // Show success message
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -270,7 +274,7 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
     setState(() {
       if (_currentStep > 0) {
         _currentStep--;
-        
+
         // إعادة تعيين الاختيارات حسب المرحلة
         switch (_currentStep) {
           case 0:
@@ -322,15 +326,13 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
           children: [
             // Header with progress
             _buildHeader(context),
-            
+
             // Progress indicator
             _buildProgressIndicator(context),
-            
+
             // Content based on step
-            Expanded(
-              child: _buildStepContent(context, isMobile),
-            ),
-            
+            Expanded(child: _buildStepContent(context, isMobile)),
+
             // Actions
             _buildActions(context),
           ],
@@ -351,10 +353,7 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
       padding: EdgeInsets.all(ResponsiveUtils.spacing(context, factor: 2)),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            AppColors.goldenNeon.withOpacity(0.2),
-            AppColors.background,
-          ],
+          colors: [AppColors.goldenNeon.withOpacity(0.2), AppColors.background],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -427,7 +426,7 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
         children: List.generate(4, (index) {
           final isActive = index == _currentStep;
           final isCompleted = index < _currentStep;
-          
+
           return Expanded(
             child: Container(
               height: 4,
@@ -474,11 +473,17 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
             style: const TextStyle(color: AppColors.textPrimary),
             decoration: InputDecoration(
               hintText: 'ابحث... (مثال: r أو ر للخواتم، c أو س للسلاسل)',
-              hintStyle: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+              hintStyle: const TextStyle(
+                color: AppColors.textSecondary,
+                fontSize: 13,
+              ),
               prefixIcon: const Icon(Icons.search, color: AppColors.goldenNeon),
               suffixIcon: _searchController.text.isNotEmpty
                   ? IconButton(
-                      icon: const Icon(Icons.clear, color: AppColors.textSecondary),
+                      icon: const Icon(
+                        Icons.clear,
+                        color: AppColors.textSecondary,
+                      ),
                       onPressed: () {
                         _searchController.clear();
                       },
@@ -492,7 +497,10 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: AppColors.goldenNeon, width: 2),
+                borderSide: const BorderSide(
+                  color: AppColors.goldenNeon,
+                  width: 2,
+                ),
               ),
             ),
           ),
@@ -653,10 +661,7 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
         ),
         child: Row(
           children: [
-            Text(
-              type.icon,
-              style: const TextStyle(fontSize: 32),
-            ),
+            Text(type.icon, style: const TextStyle(fontSize: 32)),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
@@ -693,7 +698,8 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
 
   // ========== المرحلة 3: فلترة حسب العيار والوزن ==========
   Widget _buildFilterSelection(BuildContext context, bool isMobile) {
-    if (_selectedCategory == null || _selectedType == null) return const SizedBox();
+    if (_selectedCategory == null || _selectedType == null)
+      return const SizedBox();
 
     return SingleChildScrollView(
       padding: EdgeInsets.all(ResponsiveUtils.horizontalPadding(context)),
@@ -723,7 +729,9 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
               runSpacing: 12,
               children: [
                 _buildKaratChip(null, 'الكل'),
-                ...Karat.values.map((karat) => _buildKaratChip(karat, karat.displayName)),
+                ...Karat.values.map(
+                  (karat) => _buildKaratChip(karat, karat.displayName),
+                ),
               ],
             ),
             const SizedBox(height: 24),
@@ -777,10 +785,7 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
               ),
               child: const Text(
                 'عرض النتائج',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ),
           ),
@@ -794,24 +799,15 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            AppColors.goldenNeon.withOpacity(0.1),
-            AppColors.card,
-          ],
+          colors: [AppColors.goldenNeon.withOpacity(0.1), AppColors.card],
         ),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [
-          Text(
-            _selectedCategory!.icon,
-            style: const TextStyle(fontSize: 32),
-          ),
+          Text(_selectedCategory!.icon, style: const TextStyle(fontSize: 32)),
           const SizedBox(width: 12),
-          Text(
-            _selectedType!.icon,
-            style: const TextStyle(fontSize: 32),
-          ),
+          Text(_selectedType!.icon, style: const TextStyle(fontSize: 32)),
           const SizedBox(width: 16),
           Expanded(
             child: Column(
@@ -842,7 +838,7 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
 
   Widget _buildKaratChip(Karat? karat, String label) {
     final isSelected = _selectedKarat == karat;
-    
+
     return GestureDetector(
       onTap: () {
         setState(() {
@@ -852,10 +848,14 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.goldenNeon.withOpacity(0.2) : AppColors.card,
+          color: isSelected
+              ? AppColors.goldenNeon.withOpacity(0.2)
+              : AppColors.card,
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
-            color: isSelected ? AppColors.goldenNeon : AppColors.border.withOpacity(0.3),
+            color: isSelected
+                ? AppColors.goldenNeon
+                : AppColors.border.withOpacity(0.3),
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -973,7 +973,9 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
           color: isSelected ? null : AppColors.card,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? AppColors.goldenNeon : AppColors.border.withOpacity(0.3),
+            color: isSelected
+                ? AppColors.goldenNeon
+                : AppColors.border.withOpacity(0.3),
             width: isSelected ? 2 : 1,
           ),
           boxShadow: isSelected
@@ -1033,9 +1035,17 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
               // Details
               Column(
                 children: [
-                  _buildInfoRow(Icons.balance, 'الوزن', '${netWeightG.toStringAsFixed(2)} جم'),
+                  _buildInfoRow(
+                    Icons.balance,
+                    'الوزن',
+                    '${netWeightG.toStringAsFixed(2)} جم',
+                  ),
                   const SizedBox(height: 4),
-                  _buildInfoRow(Icons.diamond, 'العيار', product.karat.displayName),
+                  _buildInfoRow(
+                    Icons.diamond,
+                    'العيار',
+                    product.karat.displayName,
+                  ),
                   const SizedBox(height: 4),
                   _buildInfoRow(Icons.category, 'الفئة', product.category),
                 ],
@@ -1054,10 +1064,7 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
         const SizedBox(width: 6),
         Text(
           '$label: ',
-          style: const TextStyle(
-            color: AppColors.textSecondary,
-            fontSize: 12,
-          ),
+          style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
         ),
         Text(
           value,
@@ -1077,10 +1084,7 @@ class _ProgressiveAddGoldDialogState extends State<ProgressiveAddGoldDialog> {
       decoration: BoxDecoration(
         color: AppColors.card,
         border: Border(
-          top: BorderSide(
-            color: AppColors.border.withOpacity(0.3),
-            width: 1,
-          ),
+          top: BorderSide(color: AppColors.border.withOpacity(0.3), width: 1),
         ),
       ),
       child: Row(

@@ -24,7 +24,7 @@ class MockAuthApi {
       fullName: 'أحمد محمد - مالك النظام',
       permissions: ['all'], // جميع الصلاحيات
     ),
-    
+
     // ═══════════════════════════════════════════════════════════
     // 2️⃣ المدير (Manager) - إدارة الفرع + الموافقة والرفض
     // ═══════════════════════════════════════════════════════════
@@ -36,17 +36,17 @@ class MockAuthApi {
       branchId: 'branch_001',
       fullName: 'محمد أحمد - مدير الفرع',
       permissions: [
-        'installments',              // عرض الأقساط
+        'installments', // عرض الأقساط
         'create_installment_request', // إنشاء طلبات تقسيط
-        'approvals',                 // عرض الموافقات
-        'approve_requests',          // الموافقة على الطلبات ← جديد
-        'reject_requests',           // رفض الطلبات ← جديد
-        'staff_management',          // إدارة موظفي فرعه
-        'branch_reports',            // تقارير فرعه
-        'branch_monitoring',         // مراقبة فرعه
+        'approvals', // عرض الموافقات
+        'approve_requests', // الموافقة على الطلبات ← جديد
+        'reject_requests', // رفض الطلبات ← جديد
+        'staff_management', // إدارة موظفي فرعه
+        'branch_reports', // تقارير فرعه
+        'branch_monitoring', // مراقبة فرعه
       ],
     ),
-    
+
     // ═══════════════════════════════════════════════════════════
     // 3️⃣ الكاشير (Cashier) - المدفوعات فقط
     // ═══════════════════════════════════════════════════════════
@@ -58,13 +58,13 @@ class MockAuthApi {
       branchId: 'branch_001',
       fullName: 'فاطمة حسن - كاشير',
       permissions: [
-        'installments',         // عرض الأقساط
-        'payments',            // استلام المدفوعات
-        'installments_pos',    // نقطة البيع للأقساط
-        'print_receipts',      // طباعة الإيصالات
+        'installments', // عرض الأقساط
+        'payments', // استلام المدفوعات
+        'installments_pos', // نقطة البيع للأقساط
+        'print_receipts', // طباعة الإيصالات
       ],
     ),
-    
+
     // ═══════════════════════════════════════════════════════════
     // 4️⃣ مدير الأقساط (Installments Manager) - المراقبة والتقارير
     // ═══════════════════════════════════════════════════════════
@@ -76,14 +76,14 @@ class MockAuthApi {
       branchId: null, // يمكنه رؤية جميع الفروع
       fullName: 'خالد محمود - مدير الأقساط',
       permissions: [
-        'installments',              // عرض الأقساط
-        'installments_monitoring',   // مراقبة جميع الأقساط
-        'installments_reports',      // تقارير الأقساط
-        'overdue_tracking',         // متابعة المتأخرات
-        'send_reminders',           // إرسال التذكيرات
+        'installments', // عرض الأقساط
+        'installments_monitoring', // مراقبة جميع الأقساط
+        'installments_reports', // تقارير الأقساط
+        'overdue_tracking', // متابعة المتأخرات
+        'send_reminders', // إرسال التذكيرات
       ],
     ),
-    
+
     // ═══════════════════════════════════════════════════════════
     // Legacy/Backward Compatibility Users
     // ═══════════════════════════════════════════════════════════
@@ -96,7 +96,7 @@ class MockAuthApi {
       fullName: 'أحمد محمد - مالك النظام',
       permissions: ['all'],
     ),
-    
+
     // Legacy email-based users (backward compatibility)
     'admin@codit.gold': MockUser(
       id: 'user_001',
@@ -139,7 +139,11 @@ class MockAuthApi {
     try {
       await _client.post(
         '/auth/login',
-        body: {'username': username, 'password': password, 'device_id': deviceId},
+        body: {
+          'username': username,
+          'password': password,
+          'device_id': deviceId,
+        },
       );
 
       // التحقق من فراغ البيانات
@@ -226,7 +230,10 @@ class MockAuthApi {
     required String sessionId,
   }) async {
     try {
-      await _client.post('/auth/refresh', body: {'refresh_token': refreshToken});
+      await _client.post(
+        '/auth/refresh',
+        body: {'refresh_token': refreshToken},
+      );
 
       final session = _sessions[sessionId];
       if (session == null) {
@@ -368,7 +375,9 @@ class MockAuthApi {
       }
 
       if (oldPassword == newPassword) {
-        throw ValidationException('كلمة المرور الجديدة يجب أن تكون مختلفة عن القديمة');
+        throw ValidationException(
+          'كلمة المرور الجديدة يجب أن تكون مختلفة عن القديمة',
+        );
       }
 
       final user = _users.values.firstWhere(
@@ -423,7 +432,8 @@ class MockUser {
   final String username;
   final String password;
   final String role;
-  final String? branchId; // ← nullable لأن المالك ومدير الأقساط لا ينتميان لفرع محدد
+  final String?
+  branchId; // ← nullable لأن المالك ومدير الأقساط لا ينتميان لفرع محدد
   final String fullName;
   final List<String> permissions;
 

@@ -35,16 +35,10 @@ class NotificationIconButton extends StatelessWidget {
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [
-                          AppColors.goldenNeon,
-                          AppColors.goldenGlow,
-                        ],
+                        colors: [AppColors.goldenNeon, AppColors.goldenGlow],
                       ),
                       shape: BoxShape.circle,
-                      border: Border.all(
-                        color: AppColors.background,
-                        width: 2,
-                      ),
+                      border: Border.all(color: AppColors.background, width: 2),
                       boxShadow: [
                         BoxShadow(
                           color: AppColors.goldenGlow.withOpacity(0.5),

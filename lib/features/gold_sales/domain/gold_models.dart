@@ -2,12 +2,12 @@ import 'package:equatable/equatable.dart';
 
 /// حالة القطعة في المخزون
 enum ProductStatus {
-  available,    // متاحة للبيع
-  sold,         // مباعة
-  reserved,     // محجوزة
-  inWorkshop,   // في الورشة
-  inTransit;    // في الطريق
-  
+  available, // متاحة للبيع
+  sold, // مباعة
+  reserved, // محجوزة
+  inWorkshop, // في الورشة
+  inTransit; // في الطريق
+
   String get displayName {
     switch (this) {
       case ProductStatus.available:
@@ -22,15 +22,15 @@ enum ProductStatus {
         return 'في الطريق';
     }
   }
-  
+
   bool get canSell => this == ProductStatus.available;
 }
 
 /// نوع المصنعية
 enum MakingChargeType {
-  perGram,    // لكل جرام
-  fixed;      // مبلغ ثابت
-  
+  perGram, // لكل جرام
+  fixed; // مبلغ ثابت
+
   String get displayName {
     switch (this) {
       case MakingChargeType.perGram:
@@ -47,7 +47,7 @@ enum PaymentMethod {
   card,
   transfer,
   check;
-  
+
   String get displayName {
     switch (this) {
       case PaymentMethod.cash:
@@ -67,7 +67,7 @@ enum Karat {
   k18,
   k21,
   k24;
-  
+
   String get displayName {
     switch (this) {
       case Karat.k18:
@@ -78,7 +78,7 @@ enum Karat {
         return '24 قيراط';
     }
   }
-  
+
   int get value {
     switch (this) {
       case Karat.k18:
@@ -89,6 +89,18 @@ enum Karat {
         return 24;
     }
   }
+
+  // سعر السوق التقريبي للجرام بالقرش (1 جنيه = 100 قرش)
+  int get marketPricePerGramPiastres {
+    switch (this) {
+      case Karat.k18:
+        return 350000; // 3500 جنيه للجرام
+      case Karat.k21:
+        return 400000; // 4000 جنيه للجرام
+      case Karat.k24:
+        return 460000; // 4600 جنيه للجرام
+    }
+  }
 }
 
 /// قطعة ذهب
@@ -96,14 +108,14 @@ class GoldProduct extends Equatable {
   final String code;
   final String name;
   final String barcode;
-  final int grossWeightMg;        // الوزن القائم بالمليجرام
-  final int stonesWeightMg;       // وزن الفصوص بالمليجرام
+  final int grossWeightMg; // الوزن القائم بالمليجرام
+  final int stonesWeightMg; // وزن الفصوص بالمليجرام
   final Karat karat;
   final ProductStatus status;
   final String? imageUrl;
-  final String category;          // الفئة (خواتم، سلاسل، أساور...)
+  final String category; // الفئة (خواتم، سلاسل، أساور...)
   final double makingChargePerGram; // المصنعية الافتراضية للجرام (بالجنيه)
-  
+
   GoldProduct({
     required this.code,
     required this.name,
@@ -116,26 +128,30 @@ class GoldProduct extends Equatable {
     this.category = 'عام',
     this.makingChargePerGram = 50.0,
   });
-  
+
   int get netWeightMg => grossWeightMg - stonesWeightMg;
   double get netWeightGrams => netWeightMg / 1000.0;
   double get grossWeightGrams => grossWeightMg / 1000.0;
   double get stonesWeightGrams => stonesWeightMg / 1000.0;
-  
+
+  // للتوافق مع الكود الجديد
+  int get goldPricePerGramPiastres => (karat.marketPricePerGramPiastres);
+  int get makingChargePerGramPiastres => (makingChargePerGram * 100).round();
+
   @override
   List<Object?> get props => [
-        code,
-        name,
-        barcode,
-        grossWeightMg,
-        stonesWeightMg,
-        karat,
-        status,
-        imageUrl,
-        category,
-        makingChargePerGram,
-      ];
-  
+    code,
+    name,
+    barcode,
+    grossWeightMg,
+    stonesWeightMg,
+    karat,
+    status,
+    imageUrl,
+    category,
+    makingChargePerGram,
+  ];
+
   factory GoldProduct.fromJson(Map<String, dynamic> json) {
     return GoldProduct(
       code: json['code'] as String,
@@ -147,10 +163,11 @@ class GoldProduct extends Equatable {
       status: ProductStatus.values.byName(json['status'] as String),
       imageUrl: json['image_url'] as String?,
       category: json['category'] as String? ?? 'عام',
-      makingChargePerGram: (json['making_charge_per_gram'] as num?)?.toDouble() ?? 50.0,
+      makingChargePerGram:
+          (json['making_charge_per_gram'] as num?)?.toDouble() ?? 50.0,
     );
   }
-  
+
   Map<String, dynamic> toJson() {
     return {
       'code': code,
@@ -171,12 +188,12 @@ class GoldProduct extends Equatable {
 class InvoiceLineItem extends Equatable {
   final String id;
   final GoldProduct product;
-  final int pricePerGramPiastres;           // سعر الجرام بالقرش
+  final int pricePerGramPiastres; // سعر الجرام بالقرش
   final MakingChargeType makingChargeType;
-  final int makingChargePerGramPiastres;    // لكل جرام
-  final int? makingChargeFixedPiastres;     // ثابت
-  final int discountPercentage;             // نسبة الخصم (0-100)
-  
+  final int makingChargePerGramPiastres; // لكل جرام
+  final int? makingChargeFixedPiastres; // ثابت
+  final int discountPercentage; // نسبة الخصم (0-100)
+
   // الحسابات (من Calculator)
   final int netWeightMg;
   final int goldValuePiastres;
@@ -185,7 +202,7 @@ class InvoiceLineItem extends Equatable {
   final int makingChargeAfterDiscountPiastres;
   final int taxPiastres;
   final int totalPiastres;
-  
+
   const InvoiceLineItem({
     required this.id,
     required this.product,
@@ -202,7 +219,7 @@ class InvoiceLineItem extends Equatable {
     required this.taxPiastres,
     required this.totalPiastres,
   });
-  
+
   // للعرض
   double get pricePerGram => pricePerGramPiastres / 100.0;
   double get makingChargePerGram => makingChargePerGramPiastres / 100.0;
@@ -210,28 +227,37 @@ class InvoiceLineItem extends Equatable {
   double get goldValue => goldValuePiastres / 100.0;
   double get makingCharge => makingChargePiastres / 100.0;
   double get discount => discountPiastres / 100.0;
-  double get makingChargeAfterDiscount => makingChargeAfterDiscountPiastres / 100.0;
+  double get makingChargeAfterDiscount =>
+      makingChargeAfterDiscountPiastres / 100.0;
   double get tax => taxPiastres / 100.0;
   double get total => totalPiastres / 100.0;
-  
+
+  // Aliases for compatibility
+  String? get productCode => product.code;
+  double get netWeight => netWeightMg / 1000.0;
+  int? get karat => product.karat.value;
+  double get goldPricePerGram => pricePerGram;
+  double get workmanship => makingCharge;
+  double get totalPrice => total;
+
   @override
   List<Object?> get props => [
-        id,
-        product,
-        pricePerGramPiastres,
-        makingChargeType,
-        makingChargePerGramPiastres,
-        makingChargeFixedPiastres,
-        discountPercentage,
-        netWeightMg,
-        goldValuePiastres,
-        makingChargePiastres,
-        discountPiastres,
-        makingChargeAfterDiscountPiastres,
-        taxPiastres,
-        totalPiastres,
-      ];
-  
+    id,
+    product,
+    pricePerGramPiastres,
+    makingChargeType,
+    makingChargePerGramPiastres,
+    makingChargeFixedPiastres,
+    discountPercentage,
+    netWeightMg,
+    goldValuePiastres,
+    makingChargePiastres,
+    discountPiastres,
+    makingChargeAfterDiscountPiastres,
+    taxPiastres,
+    totalPiastres,
+  ];
+
   InvoiceLineItem copyWith({
     int? pricePerGramPiastres,
     int? makingChargePerGramPiastres,
@@ -250,14 +276,18 @@ class InvoiceLineItem extends Equatable {
       product: product,
       pricePerGramPiastres: pricePerGramPiastres ?? this.pricePerGramPiastres,
       makingChargeType: makingChargeType,
-      makingChargePerGramPiastres: makingChargePerGramPiastres ?? this.makingChargePerGramPiastres,
-      makingChargeFixedPiastres: makingChargeFixedPiastres ?? this.makingChargeFixedPiastres,
+      makingChargePerGramPiastres:
+          makingChargePerGramPiastres ?? this.makingChargePerGramPiastres,
+      makingChargeFixedPiastres:
+          makingChargeFixedPiastres ?? this.makingChargeFixedPiastres,
       discountPercentage: discountPercentage ?? this.discountPercentage,
       netWeightMg: netWeightMg ?? this.netWeightMg,
       goldValuePiastres: goldValuePiastres ?? this.goldValuePiastres,
       makingChargePiastres: makingChargePiastres ?? this.makingChargePiastres,
       discountPiastres: discountPiastres ?? this.discountPiastres,
-      makingChargeAfterDiscountPiastres: makingChargeAfterDiscountPiastres ?? this.makingChargeAfterDiscountPiastres,
+      makingChargeAfterDiscountPiastres:
+          makingChargeAfterDiscountPiastres ??
+          this.makingChargeAfterDiscountPiastres,
       taxPiastres: taxPiastres ?? this.taxPiastres,
       totalPiastres: totalPiastres ?? this.totalPiastres,
     );
@@ -266,29 +296,29 @@ class InvoiceLineItem extends Equatable {
 
 /// بدل (Trade-in)
 class TradeInItem extends Equatable {
-  final int weightMg;                    // الوزن بالمليجرام
-  final int discountPercentage;          // خصم الوزن
+  final int weightMg; // الوزن بالمليجرام
+  final int discountPercentage; // خصم الوزن
   final int buyBackPricePerGramPiastres; // سعر الشراء بالقرش
-  final int valuePiastres;               // القيمة المحسوبة
-  
+  final int valuePiastres; // القيمة المحسوبة
+
   const TradeInItem({
     required this.weightMg,
     required this.discountPercentage,
     required this.buyBackPricePerGramPiastres,
     required this.valuePiastres,
   });
-  
+
   double get weightGrams => weightMg / 1000.0;
   double get buyBackPricePerGram => buyBackPricePerGramPiastres / 100.0;
   double get value => valuePiastres / 100.0;
-  
+
   @override
   List<Object?> get props => [
-        weightMg,
-        discountPercentage,
-        buyBackPricePerGramPiastres,
-        valuePiastres,
-      ];
+    weightMg,
+    discountPercentage,
+    buyBackPricePerGramPiastres,
+    valuePiastres,
+  ];
 }
 
 /// دفعة
@@ -297,18 +327,20 @@ class Payment extends Equatable {
   final PaymentMethod method;
   final int amountPiastres;
   final String? reference;
-  
+  final DateTime? timestamp;
+
   const Payment({
     required this.id,
     required this.method,
     required this.amountPiastres,
     this.reference,
+    this.timestamp,
   });
-  
+
   double get amount => amountPiastres / 100.0;
-  
+
   @override
-  List<Object?> get props => [id, method, amountPiastres, reference];
+  List<Object?> get props => [id, method, amountPiastres, reference, timestamp];
 }
 
 /// فاتورة بيع
@@ -318,7 +350,7 @@ class GoldInvoice extends Equatable {
   final List<InvoiceLineItem> lineItems;
   final TradeInItem? tradeIn;
   final List<Payment> payments;
-  
+
   // الحسابات الإجمالية
   final int totalGoldValuePiastres;
   final int totalMakingChargePiastres;
@@ -329,10 +361,10 @@ class GoldInvoice extends Equatable {
   final int grandTotalPiastres;
   final int paidPiastres;
   final int remainingPiastres;
-  
+
   final bool isDraft;
   final bool isComplete;
-  
+
   const GoldInvoice({
     required this.id,
     required this.createdAt,
@@ -351,7 +383,7 @@ class GoldInvoice extends Equatable {
     required this.isDraft,
     required this.isComplete,
   });
-  
+
   // للعرض
   double get totalGoldValue => totalGoldValuePiastres / 100.0;
   double get totalMakingCharge => totalMakingChargePiastres / 100.0;
@@ -362,37 +394,44 @@ class GoldInvoice extends Equatable {
   double get grandTotal => grandTotalPiastres / 100.0;
   double get paid => paidPiastres / 100.0;
   double get remaining => remainingPiastres / 100.0;
-  
+
+  // Aliases for compatibility
+  double get netTotal => grandTotal;
+  double get totalPaid => paid;
+  int get discountPercentage => subtotalPiastres > 0
+      ? ((totalDiscountPiastres / subtotalPiastres) * 100).round()
+      : 0;
+
   bool get needsApproval {
     // يحتاج موافقة لو أي سطر فيه خصم أكتر من 10%
     return lineItems.any((item) => item.discountPercentage > 10);
   }
-  
+
   bool get canComplete {
     // يمكن إتمامها لو المدفوع يساوي أو أكبر من المطلوب
     return paidPiastres >= grandTotalPiastres;
   }
-  
+
   @override
   List<Object?> get props => [
-        id,
-        createdAt,
-        lineItems,
-        tradeIn,
-        payments,
-        totalGoldValuePiastres,
-        totalMakingChargePiastres,
-        totalDiscountPiastres,
-        totalTaxPiastres,
-        subtotalPiastres,
-        tradeInValuePiastres,
-        grandTotalPiastres,
-        paidPiastres,
-        remainingPiastres,
-        isDraft,
-        isComplete,
-      ];
-  
+    id,
+    createdAt,
+    lineItems,
+    tradeIn,
+    payments,
+    totalGoldValuePiastres,
+    totalMakingChargePiastres,
+    totalDiscountPiastres,
+    totalTaxPiastres,
+    subtotalPiastres,
+    tradeInValuePiastres,
+    grandTotalPiastres,
+    paidPiastres,
+    remainingPiastres,
+    isDraft,
+    isComplete,
+  ];
+
   GoldInvoice copyWith({
     List<InvoiceLineItem>? lineItems,
     TradeInItem? tradeIn,
@@ -415,9 +454,12 @@ class GoldInvoice extends Equatable {
       lineItems: lineItems ?? this.lineItems,
       tradeIn: tradeIn ?? this.tradeIn,
       payments: payments ?? this.payments,
-      totalGoldValuePiastres: totalGoldValuePiastres ?? this.totalGoldValuePiastres,
-      totalMakingChargePiastres: totalMakingChargePiastres ?? this.totalMakingChargePiastres,
-      totalDiscountPiastres: totalDiscountPiastres ?? this.totalDiscountPiastres,
+      totalGoldValuePiastres:
+          totalGoldValuePiastres ?? this.totalGoldValuePiastres,
+      totalMakingChargePiastres:
+          totalMakingChargePiastres ?? this.totalMakingChargePiastres,
+      totalDiscountPiastres:
+          totalDiscountPiastres ?? this.totalDiscountPiastres,
       totalTaxPiastres: totalTaxPiastres ?? this.totalTaxPiastres,
       subtotalPiastres: subtotalPiastres ?? this.subtotalPiastres,
       tradeInValuePiastres: tradeInValuePiastres ?? this.tradeInValuePiastres,
@@ -428,40 +470,53 @@ class GoldInvoice extends Equatable {
       isComplete: isComplete ?? this.isComplete,
     );
   }
-  
+
   /// تحويل إلى JSON
   Map<String, dynamic> toJson() {
     return {
       'id': id,
       'created_at': createdAt.toIso8601String(),
-      'line_items': lineItems.map((item) => {
-        'id': item.id,
-        'product': item.product.toJson(),
-        'price_per_gram_piastres': item.pricePerGramPiastres,
-        'making_charge_type': item.makingChargeType.name,
-        'making_charge_per_gram_piastres': item.makingChargePerGramPiastres,
-        'making_charge_fixed_piastres': item.makingChargeFixedPiastres,
-        'discount_percentage': item.discountPercentage,
-        'net_weight_mg': item.netWeightMg,
-        'gold_value_piastres': item.goldValuePiastres,
-        'making_charge_piastres': item.makingChargePiastres,
-        'discount_piastres': item.discountPiastres,
-        'making_charge_after_discount_piastres': item.makingChargeAfterDiscountPiastres,
-        'tax_piastres': item.taxPiastres,
-        'total_piastres': item.totalPiastres,
-      }).toList(),
-      'trade_in': tradeIn != null ? {
-        'weight_mg': tradeIn!.weightMg,
-        'discount_percentage': tradeIn!.discountPercentage,
-        'buy_back_price_per_gram_piastres': tradeIn!.buyBackPricePerGramPiastres,
-        'value_piastres': tradeIn!.valuePiastres,
-      } : null,
-      'payments': payments.map((p) => {
-        'id': p.id,
-        'method': p.method.name,
-        'amount_piastres': p.amountPiastres,
-        'reference': p.reference,
-      }).toList(),
+      'line_items': lineItems
+          .map(
+            (item) => {
+              'id': item.id,
+              'product': item.product.toJson(),
+              'price_per_gram_piastres': item.pricePerGramPiastres,
+              'making_charge_type': item.makingChargeType.name,
+              'making_charge_per_gram_piastres':
+                  item.makingChargePerGramPiastres,
+              'making_charge_fixed_piastres': item.makingChargeFixedPiastres,
+              'discount_percentage': item.discountPercentage,
+              'net_weight_mg': item.netWeightMg,
+              'gold_value_piastres': item.goldValuePiastres,
+              'making_charge_piastres': item.makingChargePiastres,
+              'discount_piastres': item.discountPiastres,
+              'making_charge_after_discount_piastres':
+                  item.makingChargeAfterDiscountPiastres,
+              'tax_piastres': item.taxPiastres,
+              'total_piastres': item.totalPiastres,
+            },
+          )
+          .toList(),
+      'trade_in': tradeIn != null
+          ? {
+              'weight_mg': tradeIn!.weightMg,
+              'discount_percentage': tradeIn!.discountPercentage,
+              'buy_back_price_per_gram_piastres':
+                  tradeIn!.buyBackPricePerGramPiastres,
+              'value_piastres': tradeIn!.valuePiastres,
+            }
+          : null,
+      'payments': payments
+          .map(
+            (p) => {
+              'id': p.id,
+              'method': p.method.name,
+              'amount_piastres': p.amountPiastres,
+              'reference': p.reference,
+            },
+          )
+          .toList(),
       'total_gold_value_piastres': totalGoldValuePiastres,
       'total_making_charge_piastres': totalMakingChargePiastres,
       'total_discount_piastres': totalDiscountPiastres,
@@ -475,7 +530,7 @@ class GoldInvoice extends Equatable {
       'is_complete': isComplete,
     };
   }
-  
+
   /// تحويل من JSON
   factory GoldInvoice.fromJson(Map<String, dynamic> json) {
     return GoldInvoice(
@@ -484,27 +539,38 @@ class GoldInvoice extends Equatable {
       lineItems: (json['line_items'] as List).map((item) {
         return InvoiceLineItem(
           id: item['id'] as String,
-          product: GoldProduct.fromJson(item['product'] as Map<String, dynamic>),
+          product: GoldProduct.fromJson(
+            item['product'] as Map<String, dynamic>,
+          ),
           pricePerGramPiastres: item['price_per_gram_piastres'] as int,
-          makingChargeType: MakingChargeType.values.byName(item['making_charge_type'] as String),
-          makingChargePerGramPiastres: item['making_charge_per_gram_piastres'] as int,
-          makingChargeFixedPiastres: item['making_charge_fixed_piastres'] as int?,
+          makingChargeType: MakingChargeType.values.byName(
+            item['making_charge_type'] as String,
+          ),
+          makingChargePerGramPiastres:
+              item['making_charge_per_gram_piastres'] as int,
+          makingChargeFixedPiastres:
+              item['making_charge_fixed_piastres'] as int?,
           discountPercentage: item['discount_percentage'] as int,
           netWeightMg: item['net_weight_mg'] as int,
           goldValuePiastres: item['gold_value_piastres'] as int,
           makingChargePiastres: item['making_charge_piastres'] as int,
           discountPiastres: item['discount_piastres'] as int,
-          makingChargeAfterDiscountPiastres: item['making_charge_after_discount_piastres'] as int,
+          makingChargeAfterDiscountPiastres:
+              item['making_charge_after_discount_piastres'] as int,
           taxPiastres: item['tax_piastres'] as int,
           totalPiastres: item['total_piastres'] as int,
         );
       }).toList(),
-      tradeIn: json['trade_in'] != null ? TradeInItem(
-        weightMg: json['trade_in']['weight_mg'] as int,
-        discountPercentage: json['trade_in']['discount_percentage'] as int,
-        buyBackPricePerGramPiastres: json['trade_in']['buy_back_price_per_gram_piastres'] as int,
-        valuePiastres: json['trade_in']['value_piastres'] as int,
-      ) : null,
+      tradeIn: json['trade_in'] != null
+          ? TradeInItem(
+              weightMg: json['trade_in']['weight_mg'] as int,
+              discountPercentage:
+                  json['trade_in']['discount_percentage'] as int,
+              buyBackPricePerGramPiastres:
+                  json['trade_in']['buy_back_price_per_gram_piastres'] as int,
+              valuePiastres: json['trade_in']['value_piastres'] as int,
+            )
+          : null,
       payments: (json['payments'] as List).map((p) {
         return Payment(
           id: p['id'] as String,
@@ -533,12 +599,12 @@ class GoldPrice {
   final Karat karat;
   final int pricePerGramPiastres;
   final DateTime updatedAt;
-  
+
   const GoldPrice({
     required this.karat,
     required this.pricePerGramPiastres,
     required this.updatedAt,
   });
-  
+
   double get pricePerGram => pricePerGramPiastres / 100.0;
 }

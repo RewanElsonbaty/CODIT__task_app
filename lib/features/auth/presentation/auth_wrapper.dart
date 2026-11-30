@@ -7,17 +7,14 @@ import 'screens/otp_screen.dart';
 import 'screens/device_verification_screen.dart';
 
 /// Authentication wrapper that handles navigation based on auth state
-/// 
+///
 /// This widget listens to AuthCubit and displays the appropriate screen
 /// based on the current authentication state.
 class AuthWrapper extends StatelessWidget {
   /// The home widget to display when user is authenticated
   final Widget home;
 
-  const AuthWrapper({
-    super.key,
-    required this.home,
-  });
+  const AuthWrapper({super.key, required this.home});
 
   @override
   Widget build(BuildContext context) {
@@ -33,10 +30,7 @@ class AuthWrapper extends StatelessWidget {
         } else if (state is AuthUnauthenticated) {
           return const LoginScreen();
         } else if (state is AuthOtpRequired) {
-          return OtpScreen(
-            sessionId: state.sessionId,
-            phone: state.phone,
-          );
+          return OtpScreen(sessionId: state.sessionId, phone: state.phone);
         } else if (state is AuthDeviceVerificationRequired) {
           return DeviceVerificationScreen(
             verificationId: state.deviceVerificationId,
@@ -101,11 +95,7 @@ class AuthWrapper extends StatelessWidget {
 
   /// Navigate to sale details
   void _navigateToSale(BuildContext context, String saleId) {
-    Navigator.pushNamed(
-      context,
-      '/sales/$saleId',
-      arguments: {'id': saleId},
-    );
+    Navigator.pushNamed(context, '/sales/$saleId', arguments: {'id': saleId});
   }
 
   /// Navigate to installment details
@@ -135,18 +125,13 @@ class AuthWrapper extends StatelessWidget {
             const Icon(Icons.error_outline, color: Colors.white),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
-                message,
-                style: const TextStyle(color: Colors.white),
-              ),
+              child: Text(message, style: const TextStyle(color: Colors.white)),
             ),
           ],
         ),
         backgroundColor: const Color(0xFFE53935),
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         margin: const EdgeInsets.all(16),
         duration: const Duration(seconds: 4),
       ),
@@ -161,17 +146,12 @@ class AuthWrapper extends StatelessWidget {
           children: [
             const Icon(Icons.check_circle, color: Colors.white),
             const SizedBox(width: 12),
-            Text(
-              message,
-              style: const TextStyle(color: Colors.white),
-            ),
+            Text(message, style: const TextStyle(color: Colors.white)),
           ],
         ),
         backgroundColor: const Color(0xFF4CAF50),
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         margin: const EdgeInsets.all(16),
         duration: const Duration(seconds: 2),
       ),
@@ -187,10 +167,7 @@ class AuthWrapper extends StatelessWidget {
           gradient: RadialGradient(
             center: Alignment.center,
             radius: 1.5,
-            colors: [
-              const Color(0xFF1A1A1A),
-              const Color(0xFF000000),
-            ],
+            colors: [const Color(0xFF1A1A1A), const Color(0xFF000000)],
           ),
         ),
         child: Center(
@@ -203,10 +180,7 @@ class AuthWrapper extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: LinearGradient(
-                    colors: [
-                      const Color(0xFFD4AF37),
-                      const Color(0xFFB8941E),
-                    ],
+                    colors: [const Color(0xFFD4AF37), const Color(0xFFB8941E)],
                   ),
                   boxShadow: [
                     BoxShadow(
@@ -225,7 +199,7 @@ class AuthWrapper extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               const Text(
-                'جاري التحميل...',
+                'جارٍ التحميل...',
                 style: TextStyle(
                   fontSize: 16,
                   color: Colors.white70,
@@ -248,10 +222,7 @@ class AuthWrapper extends StatelessWidget {
           gradient: RadialGradient(
             center: Alignment.center,
             radius: 1.5,
-            colors: [
-              const Color(0xFF1A1A1A),
-              const Color(0xFF000000),
-            ],
+            colors: [const Color(0xFF1A1A1A), const Color(0xFF000000)],
           ),
         ),
         child: SafeArea(
@@ -315,8 +286,7 @@ class AuthWrapper extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         elevation: 8,
-                        shadowColor:
-                            const Color(0xFFD4AF37).withOpacity(0.5),
+                        shadowColor: const Color(0xFFD4AF37).withOpacity(0.5),
                       ),
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.center,

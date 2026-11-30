@@ -45,7 +45,7 @@ class SyncStatusCubit extends Cubit<SyncStatusState> {
   Future<void> syncAll() async {
     final current = state;
     if (current is! SyncStatusLoaded) return;
-    
+
     emit(SyncStatusSyncing(current.collections));
     try {
       await _repo.syncPending();
@@ -55,7 +55,10 @@ class SyncStatusCubit extends Cubit<SyncStatusState> {
     }
   }
 
-  Future<void> resolveConflict(String collectionId, ConflictResolutionAction action) async {
+  Future<void> resolveConflict(
+    String collectionId,
+    ConflictResolutionAction action,
+  ) async {
     try {
       await _repo.resolveConflict(collectionId, action);
       await loadPending();

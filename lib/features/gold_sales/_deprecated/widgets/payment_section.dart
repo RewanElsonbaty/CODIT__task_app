@@ -21,10 +21,7 @@ class PaymentSection extends StatelessWidget {
         return Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                AppColors.card,
-                AppColors.background,
-              ],
+              colors: [AppColors.card, AppColors.background],
             ),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
@@ -39,12 +36,11 @@ class PaymentSection extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [
-                      AppColors.successDark,
-                      AppColors.successLight,
-                    ],
+                    colors: [AppColors.successDark, AppColors.successLight],
                   ),
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(14),
+                  ),
                   boxShadow: [
                     BoxShadow(
                       color: AppColors.successDark.withOpacity(0.3),
@@ -91,15 +87,15 @@ class PaymentSection extends StatelessWidget {
                         color: remaining > 0
                             ? AppColors.warningSurface
                             : remaining < 0
-                                ? AppColors.errorSurface
-                                : AppColors.successSurface,
+                            ? AppColors.errorSurface
+                            : AppColors.successSurface,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                           color: remaining > 0
                               ? AppColors.warningDark
                               : remaining < 0
-                                  ? AppColors.errorDark
-                                  : AppColors.successDark,
+                              ? AppColors.errorDark
+                              : AppColors.successDark,
                         ),
                       ),
                       child: Row(
@@ -111,13 +107,13 @@ class PaymentSection extends StatelessWidget {
                                 remaining == 0
                                     ? Icons.check_circle
                                     : remaining > 0
-                                        ? Icons.pending
-                                        : Icons.error,
+                                    ? Icons.pending
+                                    : Icons.error,
                                 color: remaining > 0
                                     ? AppColors.warningDark
                                     : remaining < 0
-                                        ? AppColors.errorDark
-                                        : AppColors.successDark,
+                                    ? AppColors.errorDark
+                                    : AppColors.successDark,
                                 size: 20,
                               ),
                               const SizedBox(width: 8),
@@ -129,8 +125,8 @@ class PaymentSection extends StatelessWidget {
                                   color: remaining > 0
                                       ? AppColors.warningLight
                                       : remaining < 0
-                                          ? AppColors.errorLight
-                                          : AppColors.successLight,
+                                      ? AppColors.errorLight
+                                      : AppColors.successLight,
                                 ),
                               ),
                             ],
@@ -143,8 +139,8 @@ class PaymentSection extends StatelessWidget {
                               color: remaining > 0
                                   ? AppColors.warningLight
                                   : remaining < 0
-                                      ? AppColors.errorLight
-                                      : AppColors.successLight,
+                                  ? AppColors.errorLight
+                                  : AppColors.successLight,
                             ),
                           ),
                         ],
@@ -168,15 +164,22 @@ class PaymentSection extends StatelessWidget {
                       SizedBox(
                         width: double.infinity,
                         child: OutlinedButton.icon(
-                          onPressed: () => _showAddPaymentDialog(context, remaining),
+                          onPressed: () =>
+                              _showAddPaymentDialog(context, remaining),
                           style: OutlinedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 14),
-                            side: const BorderSide(color: AppColors.primary, width: 2),
+                            side: const BorderSide(
+                              color: AppColors.primary,
+                              width: 2,
+                            ),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          icon: const Icon(Icons.add_circle, color: AppColors.primary),
+                          icon: const Icon(
+                            Icons.add_circle,
+                            color: AppColors.primary,
+                          ),
                           label: const Text(
                             GoldSalesStrings.addPayment,
                             style: TextStyle(
@@ -197,7 +200,10 @@ class PaymentSection extends StatelessWidget {
     );
   }
 
-  Future<void> _showAddPaymentDialog(BuildContext context, double remaining) async {
+  Future<void> _showAddPaymentDialog(
+    BuildContext context,
+    double remaining,
+  ) async {
     await showDialog(
       context: context,
       builder: (ctx) => BlocProvider.value(
@@ -209,10 +215,7 @@ class PaymentSection extends StatelessWidget {
 }
 
 class _PaymentTile extends StatelessWidget {
-  const _PaymentTile({
-    required this.payment,
-    required this.index,
-  });
+  const _PaymentTile({required this.payment, required this.index});
 
   final PaymentLine payment;
   final int index;
@@ -225,9 +228,7 @@ class _PaymentTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: AppColors.primary.withOpacity(0.2),
-        ),
+        border: Border.all(color: AppColors.primary.withOpacity(0.2)),
       ),
       child: Row(
         children: [
@@ -465,7 +466,9 @@ class _AddPaymentDialogState extends State<_AddPaymentDialog> {
             // Amount
             TextField(
               controller: _amountController,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               inputFormatters: [
                 FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}')),
               ],
@@ -481,11 +484,16 @@ class _AddPaymentDialogState extends State<_AddPaymentDialog> {
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: AppColors.primary.withOpacity(0.3)),
+                  borderSide: BorderSide(
+                    color: AppColors.primary.withOpacity(0.3),
+                  ),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: AppColors.primary, width: 2),
+                  borderSide: const BorderSide(
+                    color: AppColors.primary,
+                    width: 2,
+                  ),
                 ),
                 helperText: 'المتبقي: ${widget.maxAmount.toStringAsFixed(2)} ج',
                 helperStyle: const TextStyle(color: AppColors.textSecondary),
@@ -508,11 +516,16 @@ class _AddPaymentDialogState extends State<_AddPaymentDialog> {
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: AppColors.primary.withOpacity(0.3)),
+                  borderSide: BorderSide(
+                    color: AppColors.primary.withOpacity(0.3),
+                  ),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: AppColors.primary, width: 2),
+                  borderSide: const BorderSide(
+                    color: AppColors.primary,
+                    width: 2,
+                  ),
                 ),
               ),
             ),

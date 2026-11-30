@@ -100,7 +100,7 @@ class MockBranchesApi {
   Future<List<Map<String, dynamic>>> getBranches() async {
     try {
       await _client.get('/branches');
-      
+
       if (_branches.isEmpty) {
         throw NotFoundException('لا توجد فروع مسجلة في النظام');
       }
@@ -194,10 +194,7 @@ class MockBranchesApi {
       },
     ];
 
-    return {
-      'success': true,
-      'data': employees,
-    };
+    return {'success': true, 'data': employees};
   }
 
   /// الحصول على إحصائيات الفرع
@@ -217,7 +214,8 @@ class MockBranchesApi {
         'active_employees': branch['active_employees'] ?? 0,
         'today_sales': branch['today_sales'] ?? 0.0,
         'today_transactions': branch['today_transactions'] ?? 0,
-        'total_sales': (branch['today_sales'] as double? ?? 0.0) * 30, // Mock monthly
+        'total_sales':
+            (branch['today_sales'] as double? ?? 0.0) * 30, // Mock monthly
         'active_installments': _random.nextInt(50) + 10,
         'overdue_installments': _random.nextInt(10),
         'completed_installments': _random.nextInt(100) + 50,
@@ -228,7 +226,7 @@ class MockBranchesApi {
   /// الحصول على فرع معين
   Future<Map<String, dynamic>?> getBranch(String branchId) async {
     await _client.get('/branches/$branchId');
-    
+
     try {
       return _branches.firstWhere((b) => b['id'] == branchId);
     } catch (e) {
@@ -239,7 +237,7 @@ class MockBranchesApi {
   /// تحديث حالة فرع
   Future<void> updateBranchStatus(String branchId, String status) async {
     await _client.patch('/branches/$branchId/status', body: {'status': status});
-    
+
     final branch = _branches.firstWhere((b) => b['id'] == branchId);
     branch['status'] = status;
   }
@@ -247,7 +245,7 @@ class MockBranchesApi {
   /// الحصول على إحصائيات اليوم لكل الفروع
   Future<Map<String, dynamic>> getTodayStatistics() async {
     await _client.get('/branches/statistics/today');
-    
+
     final activeBranches = _branches.where((b) => b['status'] == 'نشط').length;
     final totalSales = _branches.fold<double>(
       0.0,
@@ -257,7 +255,7 @@ class MockBranchesApi {
       0,
       (sum, b) => sum + (b['today_transactions'] as int),
     );
-    
+
     return {
       'active_branches': activeBranches,
       'total_branches': _branches.length,
@@ -269,13 +267,15 @@ class MockBranchesApi {
   /// محاكاة تحديث بيانات الفرع (للـ refresh)
   Future<void> refreshBranchData(String branchId) async {
     await _client.post('/branches/$branchId/refresh');
-    
+
     final branch = _branches.firstWhere((b) => b['id'] == branchId);
-    
+
     // تحديث عشوائي للبيانات
     if (branch['status'] == 'نشط') {
-      branch['today_sales'] = (branch['today_sales'] as double) + _random.nextInt(5000);
-      branch['today_transactions'] = (branch['today_transactions'] as int) + _random.nextInt(3);
+      branch['today_sales'] =
+          (branch['today_sales'] as double) + _random.nextInt(5000);
+      branch['today_transactions'] =
+          (branch['today_transactions'] as int) + _random.nextInt(3);
     }
   }
 }

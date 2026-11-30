@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:codit/core/database/app_database.dart';
 import 'package:codit/mocks/mock_scenario_controller.dart';
 import 'package:dio/dio.dart';
+
 class BranchDashboard {
   BranchDashboard({
     required this.branchId,
@@ -17,7 +18,7 @@ class BranchDashboard {
   final String eventId;
   final DateTime updatedAt;
   final Map<String, dynamic> payload;
-  
+
   BranchDashboard copyWith({
     String? branchId,
     int? sequence,
@@ -36,7 +37,12 @@ class BranchDashboard {
 }
 
 class BranchRepository {
-  BranchRepository(this._dio, this._db, this._scenarios, {required this.accountId});
+  BranchRepository(
+    this._dio,
+    this._db,
+    this._scenarios, {
+    required this.accountId,
+  });
 
   final Dio _dio;
   final AppDatabase _db;
@@ -74,9 +80,9 @@ class BranchRepository {
     final sequence = data['sequence'] as int;
     final scopeKey = '$accountId:$branchId';
 
-    final cached = await (_db.select(_db.branchSnapshots)
-          ..where((t) => t.scopeKey.equals(scopeKey)))
-        .getSingleOrNull();
+    final cached = await (_db.select(
+      _db.branchSnapshots,
+    )..where((t) => t.scopeKey.equals(scopeKey))).getSingleOrNull();
 
     if (_scenarios.active == MockScenario.branchSkipSequence &&
         cached != null &&
@@ -114,8 +120,10 @@ class BranchRepository {
     }
 
     _seenEvents.add(eventId);
-  final updatedAt = DateTime.parse(data['updated_at'] as String);
-    await _db.into(_db.branchSnapshots).insertOnConflictUpdate(
+    final updatedAt = DateTime.parse(data['updated_at'] as String);
+    await _db
+        .into(_db.branchSnapshots)
+        .insertOnConflictUpdate(
           BranchSnapshotsCompanion.insert(
             scopeKey: scopeKey,
             payloadJson: jsonEncode(data),

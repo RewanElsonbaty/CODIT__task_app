@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../data/mock_branches_api.dart';
 
 /// صفحة تفاصيل الفرع
-/// 
+///
 /// تعرض:
 /// - اسم الفرع والعنوان
 /// - اسم مدير الفرع
@@ -16,10 +16,7 @@ import '../data/mock_branches_api.dart';
 class BranchDetailsPage extends StatefulWidget {
   final String branchId;
 
-  const BranchDetailsPage({
-    super.key,
-    required this.branchId,
-  });
+  const BranchDetailsPage({super.key, required this.branchId});
 
   @override
   State<BranchDetailsPage> createState() => _BranchDetailsPageState();
@@ -27,7 +24,7 @@ class BranchDetailsPage extends StatefulWidget {
 
 class _BranchDetailsPageState extends State<BranchDetailsPage> {
   final _api = MockBranchesApi();
-  
+
   Map<String, dynamic>? _branchData;
   List<Map<String, dynamic>> _employees = [];
   Map<String, dynamic>? _stats;
@@ -49,16 +46,18 @@ class _BranchDetailsPageState extends State<BranchDetailsPage> {
     try {
       // تحميل بيانات الفرع
       final branchResponse = await _api.getBranchDetails(widget.branchId);
-      
+
       if (branchResponse['success'] == true) {
         final branch = branchResponse['data'] as Map<String, dynamic>;
-        
+
         // تحميل الموظفين
-        final employeesResponse = await _api.getBranchEmployees(widget.branchId);
+        final employeesResponse = await _api.getBranchEmployees(
+          widget.branchId,
+        );
         final employees = employeesResponse['success'] == true
             ? (employeesResponse['data'] as List).cast<Map<String, dynamic>>()
             : <Map<String, dynamic>>[];
-        
+
         // تحميل الإحصائيات
         final statsResponse = await _api.getBranchStatistics(widget.branchId);
         final stats = statsResponse['success'] == true
@@ -105,8 +104,8 @@ class _BranchDetailsPageState extends State<BranchDetailsPage> {
               child: CircularProgressIndicator(color: AppColors.goldenNeon),
             )
           : _errorMessage != null
-              ? _buildErrorView()
-              : _buildContent(),
+          ? _buildErrorView()
+          : _buildContent(),
     );
   }
 
@@ -117,7 +116,11 @@ class _BranchDetailsPageState extends State<BranchDetailsPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.error_outline, size: 64, color: AppColors.errorDark),
+            const Icon(
+              Icons.error_outline,
+              size: 64,
+              color: AppColors.errorDark,
+            ),
             const SizedBox(height: 16),
             Text(
               'حدث خطأ',
@@ -157,32 +160,32 @@ class _BranchDetailsPageState extends State<BranchDetailsPage> {
       children: [
         // معلومات الفرع الأساسية
         _buildInfoCard(),
-        
+
         const SizedBox(height: 16),
-        
+
         // إحصائيات سريعة
         _buildStatsCards(),
-        
+
         const SizedBox(height: 16),
-        
+
         // مدير الفرع
         _buildManagerCard(),
-        
+
         const SizedBox(height: 16),
-        
+
         // الموظفين
         _buildEmployeesCard(),
-        
+
         const SizedBox(height: 16),
-        
+
         // الأقساط (قابلة للنقر)
         _buildInstallmentsCard(),
-        
+
         const SizedBox(height: 16),
-        
+
         // التقارير
         _buildReportsCard(),
-        
+
         const SizedBox(height: 32),
       ],
     );
@@ -204,9 +207,7 @@ class _BranchDetailsPageState extends State<BranchDetailsPage> {
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: Colors.purple.withOpacity(0.3),
-        ),
+        border: Border.all(color: Colors.purple.withOpacity(0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -219,11 +220,7 @@ class _BranchDetailsPageState extends State<BranchDetailsPage> {
                   color: Colors.purple.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(
-                  Icons.store,
-                  color: Colors.purple,
-                  size: 32,
-                ),
+                child: const Icon(Icons.store, color: Colors.purple, size: 32),
               ),
               const SizedBox(width: 16),
               Expanded(
@@ -309,10 +306,7 @@ class _BranchDetailsPageState extends State<BranchDetailsPage> {
         const SizedBox(width: 12),
         Text(
           '$label: ',
-          style: const TextStyle(
-            color: AppColors.textSecondary,
-            fontSize: 14,
-          ),
+          style: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
         ),
         Expanded(
           child: Text(
@@ -363,15 +357,18 @@ class _BranchDetailsPageState extends State<BranchDetailsPage> {
     );
   }
 
-  Widget _buildStatCard(String label, String value, IconData icon, Color color) {
+  Widget _buildStatCard(
+    String label,
+    String value,
+    IconData icon,
+    Color color,
+  ) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: color.withOpacity(0.3),
-        ),
+        border: Border.all(color: color.withOpacity(0.3)),
       ),
       child: Column(
         children: [
@@ -407,9 +404,7 @@ class _BranchDetailsPageState extends State<BranchDetailsPage> {
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: AppColors.border.withOpacity(0.3),
-        ),
+        border: Border.all(color: AppColors.border.withOpacity(0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -472,9 +467,7 @@ class _BranchDetailsPageState extends State<BranchDetailsPage> {
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: AppColors.border.withOpacity(0.3),
-        ),
+        border: Border.all(color: AppColors.border.withOpacity(0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -538,11 +531,7 @@ class _BranchDetailsPageState extends State<BranchDetailsPage> {
                       CircleAvatar(
                         radius: 20,
                         backgroundColor: Colors.blue.withOpacity(0.2),
-                        child: Icon(
-                          Icons.person,
-                          color: Colors.blue,
-                          size: 20,
-                        ),
+                        child: Icon(Icons.person, color: Colors.blue, size: 20),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -609,9 +598,7 @@ class _BranchDetailsPageState extends State<BranchDetailsPage> {
             ],
           ),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: Colors.green.withOpacity(0.3),
-          ),
+          border: Border.all(color: Colors.green.withOpacity(0.3)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -640,11 +627,19 @@ class _BranchDetailsPageState extends State<BranchDetailsPage> {
             Row(
               children: [
                 Expanded(
-                  child: _buildMiniStat('نشط', '$activeInstallments', Colors.green),
+                  child: _buildMiniStat(
+                    'نشط',
+                    '$activeInstallments',
+                    Colors.green,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: _buildMiniStat('متأخر', '$overdueInstallments', Colors.red),
+                  child: _buildMiniStat(
+                    'متأخر',
+                    '$overdueInstallments',
+                    Colors.red,
+                  ),
                 ),
               ],
             ),
@@ -683,10 +678,7 @@ class _BranchDetailsPageState extends State<BranchDetailsPage> {
           ),
           Text(
             label,
-            style: TextStyle(
-              color: color.withOpacity(0.8),
-              fontSize: 12,
-            ),
+            style: TextStyle(color: color.withOpacity(0.8), fontSize: 12),
           ),
         ],
       ),
@@ -699,9 +691,7 @@ class _BranchDetailsPageState extends State<BranchDetailsPage> {
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: AppColors.border.withOpacity(0.3),
-        ),
+        border: Border.all(color: AppColors.border.withOpacity(0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -794,7 +784,11 @@ class _BranchDetailsPageState extends State<BranchDetailsPage> {
                 ],
               ),
             ),
-            Icon(Icons.arrow_forward_ios, color: AppColors.textSecondary, size: 16),
+            Icon(
+              Icons.arrow_forward_ios,
+              color: AppColors.textSecondary,
+              size: 16,
+            ),
           ],
         ),
       ),

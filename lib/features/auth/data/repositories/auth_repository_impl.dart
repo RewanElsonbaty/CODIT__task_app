@@ -27,10 +27,7 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       debugPrint('[AuthRepository] Login attempt for: ${request.phone}');
 
-      final response = await _dio.post(
-        _loginEndpoint,
-        data: request.toJson(),
-      );
+      final response = await _dio.post(_loginEndpoint, data: request.toJson());
 
       debugPrint('[AuthRepository] Login response received');
 
@@ -91,7 +88,9 @@ class AuthRepositoryImpl implements AuthRepository {
       debugPrint('[AuthRepository] OTP verification failed: ${e.message}');
       return Left(_handleDioError(e, 'فشل التحقق من الرمز'));
     } catch (e) {
-      debugPrint('[AuthRepository] Unexpected error during OTP verification: $e');
+      debugPrint(
+        '[AuthRepository] Unexpected error during OTP verification: $e',
+      );
       return Left(ServerFailure(message: 'حدث خطأ غير متوقع'));
     }
   }
@@ -101,10 +100,7 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       debugPrint('[AuthRepository] Resending OTP...');
 
-      await _dio.post(
-        _resendOtpEndpoint,
-        data: request.toJson(),
-      );
+      await _dio.post(_resendOtpEndpoint, data: request.toJson());
 
       debugPrint('[AuthRepository] OTP resent successfully');
 
@@ -132,20 +128,19 @@ class AuthRepositoryImpl implements AuthRepository {
 
       debugPrint('[AuthRepository] Device verification response received');
 
-      final deviceResponse =
-          DeviceVerificationResponse.fromJson(response.data);
+      final deviceResponse = DeviceVerificationResponse.fromJson(response.data);
 
       // Save tokens if verification successful
       if (deviceResponse.verified && deviceResponse.tokens != null) {
-        debugPrint(
-            '[AuthRepository] Device verified, saving tokens...');
+        debugPrint('[AuthRepository] Device verified, saving tokens...');
         await saveTokens(deviceResponse.tokens!);
       }
 
       // Save user if returned
       if (deviceResponse.user != null) {
         debugPrint(
-            '[AuthRepository] User received after device verification, saving...');
+          '[AuthRepository] User received after device verification, saving...',
+        );
         await saveUser(deviceResponse.user!);
       }
 
@@ -155,15 +150,14 @@ class AuthRepositoryImpl implements AuthRepository {
       return Left(_handleDioError(e, 'فشل التحقق من الجهاز'));
     } catch (e) {
       debugPrint(
-          '[AuthRepository] Unexpected error during device verification: $e');
+        '[AuthRepository] Unexpected error during device verification: $e',
+      );
       return Left(ServerFailure(message: 'حدث خطأ غير متوقع'));
     }
   }
 
   @override
-  Future<Either<Failure, AuthTokens>> refreshToken(
-    String refreshToken,
-  ) async {
+  Future<Either<Failure, AuthTokens>> refreshToken(String refreshToken) async {
     try {
       debugPrint('[AuthRepository] Refreshing token...');
 
@@ -292,8 +286,7 @@ class AuthRepositoryImpl implements AuthRepository {
     }
 
     if (error.type == DioExceptionType.connectionError) {
-      return const NetworkFailure(
-          message: 'لا يوجد اتصال بالإنترنت');
+      return const NetworkFailure(message: 'لا يوجد اتصال بالإنترنت');
     }
 
     // Try to extract error message from response

@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import '../../domain/models/auth_models.dart';
 
 /// Service for handling push notifications and deep linking
-/// 
+///
 /// This service:
 /// - Requests notification permissions
 /// - Handles foreground, background, and terminated state notifications
@@ -12,10 +12,10 @@ import '../../domain/models/auth_models.dart';
 /// - Extracts notification payload for deep linking
 class NotificationService {
   final FirebaseMessaging _messaging;
-  
+
   // Track opened notifications to prevent duplicates
   final Set<String> _openedNotificationIds = {};
-  
+
   // Stream controller for notification payloads
   final _notificationController =
       StreamController<NotificationPayload>.broadcast();
@@ -27,7 +27,7 @@ class NotificationService {
   NotificationService(this._messaging);
 
   /// Initialize notification service
-  /// 
+  ///
   /// This should be called early in app initialization, ideally before
   /// showing the UI.
   Future<void> initialize() async {
@@ -46,7 +46,9 @@ class NotificationService {
       // Get FCM token
       final token = await _getFcmToken();
       if (token != null) {
-        debugPrint('[Notifications] FCM Token obtained (not logged for security)');
+        debugPrint(
+          '[Notifications] FCM Token obtained (not logged for security)',
+        );
         // TODO: Send token to server
       }
 
@@ -90,7 +92,7 @@ class NotificationService {
       debugPrint('[Notifications] Foreground message received');
       debugPrint('[Notifications] Title: ${message.notification?.title}');
       debugPrint('[Notifications] Body: ${message.notification?.body}');
-      
+
       // Show local notification (optional)
       // For now, we'll just log it
       _logNotificationData(message.data);
@@ -109,7 +111,9 @@ class NotificationService {
   Future<void> _handleInitialMessage() async {
     final initialMessage = await _messaging.getInitialMessage();
     if (initialMessage != null) {
-      debugPrint('[Notifications] Initial message found (app opened from notification)');
+      debugPrint(
+        '[Notifications] Initial message found (app opened from notification)',
+      );
       _handleNotificationTap(initialMessage);
     }
   }
@@ -117,20 +121,24 @@ class NotificationService {
   /// Handle notification tap
   void _handleNotificationTap(RemoteMessage message) {
     final notificationId = message.messageId ?? '';
-    
+
     // Check if this notification was already opened
     if (_openedNotificationIds.contains(notificationId)) {
-      debugPrint('[Notifications] Notification already opened: $notificationId');
+      debugPrint(
+        '[Notifications] Notification already opened: $notificationId',
+      );
       return;
     }
 
     // Mark as opened
     _openedNotificationIds.add(notificationId);
-    
+
     // Extract payload
     final payload = _extractPayload(message);
     if (payload != null) {
-      debugPrint('[Notifications] Emitting payload: ${payload.type} - ${payload.id}');
+      debugPrint(
+        '[Notifications] Emitting payload: ${payload.type} - ${payload.id}',
+      );
       _notificationController.add(payload);
     } else {
       debugPrint('[Notifications] Could not extract payload from message');
@@ -141,21 +149,17 @@ class NotificationService {
   NotificationPayload? _extractPayload(RemoteMessage message) {
     try {
       final data = message.data;
-      
+
       // Extract type and id from notification data
       final type = data['type'] as String?;
       final id = data['id'] as String?;
-      
+
       if (type == null || id == null) {
         debugPrint('[Notifications] Missing type or id in notification data');
         return null;
       }
 
-      return NotificationPayload(
-        type: type,
-        id: id,
-        data: data,
-      );
+      return NotificationPayload(type: type, id: id, data: data);
     } catch (e) {
       debugPrint('[Notifications] Error extracting payload: $e');
       return null;
@@ -183,7 +187,7 @@ class NotificationService {
 }
 
 /// Top-level function for handling background messages
-/// 
+///
 /// This must be a top-level function, not a class method.
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {

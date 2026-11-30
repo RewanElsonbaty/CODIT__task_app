@@ -9,7 +9,7 @@ part 'branch_selection.g.dart';
 @freezed
 abstract class BranchSelection with _$BranchSelection {
   const factory BranchSelection.all() = AllBranches;
-  
+
   const factory BranchSelection.specific({
     required String branchId,
     required String branchName,
@@ -21,23 +21,14 @@ abstract class BranchSelection with _$BranchSelection {
 
 extension BranchSelectionExtension on BranchSelection {
   String get displayName {
-    return when(
-      all: () => 'كل الفروع',
-      specific: (id, name) => name,
-    );
+    return when(all: () => 'كل الفروع', specific: (id, name) => name);
   }
 
   String? get branchId {
-    return when(
-      all: () => null,
-      specific: (id, name) => id,
-    );
+    return when(all: () => null, specific: (id, name) => id);
   }
 
-  bool get isAll => when(
-        all: () => true,
-        specific: (_, _) => false,
-      );
+  bool get isAll => when(all: () => true, specific: (_, _) => false);
 }
 
 /// Available branch info

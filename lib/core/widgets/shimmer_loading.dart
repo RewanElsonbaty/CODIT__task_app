@@ -7,11 +7,7 @@ class ShimmerLoading extends StatelessWidget {
   final Widget child;
   final bool enabled;
 
-  const ShimmerLoading({
-    super.key,
-    required this.child,
-    this.enabled = true,
-  });
+  const ShimmerLoading({super.key, required this.child, this.enabled = true});
 
   @override
   Widget build(BuildContext context) {

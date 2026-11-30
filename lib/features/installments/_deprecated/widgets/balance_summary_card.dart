@@ -23,18 +23,12 @@ class BalanceSummaryCard extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            AppColors.infoDark,
-            AppColors.infoLight,
-          ],
+          colors: [AppColors.infoDark, AppColors.infoLight],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColors.goldenNeon,
-          width: 2,
-        ),
+        border: Border.all(color: AppColors.goldenNeon, width: 2),
         boxShadow: [
           BoxShadow(
             color: AppColors.goldenGlow.withOpacity(0.3),
@@ -54,11 +48,7 @@ class BalanceSummaryCard extends StatelessWidget {
           // العنوان
           const Row(
             children: [
-              Icon(
-                Icons.account_balance_wallet,
-                color: Colors.white,
-                size: 24,
-              ),
+              Icon(Icons.account_balance_wallet, color: Colors.white, size: 24),
               SizedBox(width: 12),
               Text(
                 'ملخص الرصيد',

@@ -16,9 +16,9 @@ class ScenarioList extends StatelessWidget {
             selected: scenarios.active == s,
             onTap: () {
               scenarios.setScenario(s);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('تم تفعيل: ${s.name}')),
-              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text('تم تفعيل: ${s.name}')));
             },
           ),
       ],

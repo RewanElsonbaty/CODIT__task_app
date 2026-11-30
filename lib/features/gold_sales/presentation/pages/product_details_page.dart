@@ -8,7 +8,8 @@ import 'package:codit/features/gold_sales/domain/gold_models.dart';
 /// صفحة تفاصيل المنتج مع حساب المصنعية والخصم
 class ProductDetailsPage extends StatefulWidget {
   final GoldProduct product;
-  final Function(GoldProduct product, int quantity, double finalPrice)? onAddToCart;
+  final Function(GoldProduct product, int quantity, double finalPrice)?
+  onAddToCart;
 
   const ProductDetailsPage({
     super.key,
@@ -32,17 +33,17 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   Karat? _selectedKarat;
   String? _selectedSize;
   String _selectedType = 'gold'; // gold, silver, lazurde
-  
+
   // Discount
   DiscountType _discountType = DiscountType.none;
   double _discountValue = 0.0;
-  
+
   // Calculations
   double _makingCharge = 0.0;
   double _totalBeforeDiscount = 0.0;
   double _discountAmount = 0.0;
   double _totalAfterDiscount = 0.0;
-  
+
   // Available sizes (من mock)
   final List<String> _availableSizes = [
     '14', '16', '18', '20', '22', // خواتم
@@ -59,7 +60,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     _selectedKarat = widget.product.karat;
     _karatInputController.text = widget.product.karat.value.toString();
     _weightController.text = widget.product.netWeightGrams.toStringAsFixed(2);
-    
+
     // Initial calculation
     _calculateMakingCharge();
   }
@@ -80,7 +81,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
       final goldPrice = double.tryParse(_goldPriceController.text) ?? 0;
       final weight = double.tryParse(_weightController.text) ?? 0;
       final karat = int.tryParse(_karatInputController.text) ?? 21;
-      
+
       if (goldPrice <= 0 || weight <= 0 || karat <= 0) {
         setState(() {
           _makingCharge = 0;
@@ -92,7 +93,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
       // المعادلة: (سعر الذهب * الوزن * العيار) / 21
       final makingCharge = (goldPrice * weight * karat) / 21;
-      
+
       setState(() {
         _makingCharge = makingCharge;
         _totalBeforeDiscount = makingCharge;
@@ -117,15 +118,15 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         case DiscountType.none:
           discountAmount = 0;
           break;
-        
+
         case DiscountType.percentage:
           discountAmount = _totalBeforeDiscount * (_discountValue / 100);
           break;
-        
+
         case DiscountType.fixed:
           discountAmount = _discountValue;
           break;
-        
+
         case DiscountType.code:
           // تطبيق كود الخصم (من mock)
           final discount = _getDiscountFromCode(_discountCodeController.text);
@@ -141,7 +142,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
       setState(() {
         _discountAmount = discountAmount;
-        _totalAfterDiscount = (_totalBeforeDiscount - discountAmount).clamp(0, double.infinity);
+        _totalAfterDiscount = (_totalBeforeDiscount - discountAmount).clamp(
+          0,
+          double.infinity,
+        );
       });
     } catch (e) {
       ExceptionHandler.logException(e);
@@ -200,47 +204,46 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SizedBox(height: ResponsiveUtils.spacing(context)),
-              
+
               // Product info
               _buildProductInfo(context),
-              
+
               SizedBox(height: ResponsiveUtils.spacing(context, factor: 2)),
-              
+
               // Type selection
               _buildTypeSelector(context),
-              
+
               SizedBox(height: ResponsiveUtils.spacing(context, factor: 2)),
-              
+
               // Karat selection
               _buildKaratSelector(context),
-              
+
               SizedBox(height: ResponsiveUtils.spacing(context, factor: 2)),
-              
+
               // Size selection (if applicable)
-              if (_hasSizes())
-                ...[
-                  _buildSizeSelector(context),
-                  SizedBox(height: ResponsiveUtils.spacing(context, factor: 2)),
-                ],
-              
+              if (_hasSizes()) ...[
+                _buildSizeSelector(context),
+                SizedBox(height: ResponsiveUtils.spacing(context, factor: 2)),
+              ],
+
               // Weight input
               _buildWeightInput(context),
-              
+
               SizedBox(height: ResponsiveUtils.spacing(context, factor: 2)),
-              
+
               // Making charge formula
               _buildMakingChargeFormula(context),
-              
+
               SizedBox(height: ResponsiveUtils.spacing(context, factor: 2)),
-              
+
               // Discount section
               _buildDiscountSection(context),
-              
+
               SizedBox(height: ResponsiveUtils.spacing(context, factor: 2)),
-              
+
               // Price summary
               _buildPriceSummary(context),
-              
+
               SizedBox(height: ResponsiveUtils.spacing(context, factor: 10)),
             ],
           ),
@@ -254,12 +257,11 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
       padding: EdgeInsets.all(ResponsiveUtils.spacing(context, factor: 2)),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            AppColors.goldenNeon.withOpacity(0.1),
-            AppColors.card,
-          ],
+          colors: [AppColors.goldenNeon.withOpacity(0.1), AppColors.card],
         ),
-        borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context) * 2),
+        borderRadius: BorderRadius.circular(
+          ResponsiveUtils.radius(context) * 2,
+        ),
         border: Border.all(
           color: AppColors.goldenNeon.withOpacity(0.3),
           width: 2,
@@ -274,7 +276,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 padding: EdgeInsets.all(ResponsiveUtils.spacing(context)),
                 decoration: BoxDecoration(
                   color: AppColors.goldenNeon.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context)),
+                  borderRadius: BorderRadius.circular(
+                    ResponsiveUtils.radius(context),
+                  ),
                 ),
                 child: Icon(
                   Icons.diamond,
@@ -295,7 +299,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                         color: AppColors.textPrimary,
                       ),
                     ),
-                    SizedBox(height: ResponsiveUtils.spacing(context, factor: 0.5)),
+                    SizedBox(
+                      height: ResponsiveUtils.spacing(context, factor: 0.5),
+                    ),
                     Text(
                       'كود: ${widget.product.code}',
                       style: TextStyle(
@@ -312,9 +318,18 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           const Divider(color: AppColors.border),
           SizedBox(height: ResponsiveUtils.spacing(context)),
           _buildInfoRow('الفئة', widget.product.category),
-          _buildInfoRow('الوزن القائم', '${widget.product.grossWeightGrams.toStringAsFixed(2)} جم'),
-          _buildInfoRow('وزن الفصوص', '${widget.product.stonesWeightGrams.toStringAsFixed(2)} جم'),
-          _buildInfoRow('الوزن الصافي', '${widget.product.netWeightGrams.toStringAsFixed(2)} جم'),
+          _buildInfoRow(
+            'الوزن القائم',
+            '${widget.product.grossWeightGrams.toStringAsFixed(2)} جم',
+          ),
+          _buildInfoRow(
+            'وزن الفصوص',
+            '${widget.product.stonesWeightGrams.toStringAsFixed(2)} جم',
+          ),
+          _buildInfoRow(
+            'الوزن الصافي',
+            '${widget.product.netWeightGrams.toStringAsFixed(2)} جم',
+          ),
         ],
       ),
     );
@@ -322,7 +337,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
   Widget _buildInfoRow(String label, String value) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: ResponsiveUtils.spacing(context, factor: 0.5)),
+      padding: EdgeInsets.symmetric(
+        vertical: ResponsiveUtils.spacing(context, factor: 0.5),
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -381,7 +398,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
   Widget _buildTypeButton(String type, String label, String icon) {
     final isSelected = _selectedType == type;
-    
+
     return GestureDetector(
       onTap: () {
         setState(() {
@@ -397,10 +414,14 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           vertical: ResponsiveUtils.spacing(context, factor: 1.5),
         ),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.goldenNeon.withOpacity(0.2) : AppColors.card,
+          color: isSelected
+              ? AppColors.goldenNeon.withOpacity(0.2)
+              : AppColors.card,
           borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context)),
           border: Border.all(
-            color: isSelected ? AppColors.goldenNeon : AppColors.border.withOpacity(0.3),
+            color: isSelected
+                ? AppColors.goldenNeon
+                : AppColors.border.withOpacity(0.3),
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -408,7 +429,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           children: [
             Text(
               icon,
-              style: TextStyle(fontSize: ResponsiveUtils.textSizeLarge(context) * 1.5),
+              style: TextStyle(
+                fontSize: ResponsiveUtils.textSizeLarge(context) * 1.5,
+              ),
             ),
             SizedBox(height: ResponsiveUtils.spacing(context, factor: 0.5)),
             Text(
@@ -416,7 +439,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
               style: TextStyle(
                 fontSize: ResponsiveUtils.textSizeSmall(context),
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                color: isSelected ? AppColors.goldenNeon : AppColors.textPrimary,
+                color: isSelected
+                    ? AppColors.goldenNeon
+                    : AppColors.textPrimary,
               ),
             ),
           ],
@@ -445,23 +470,17 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         ResponsiveLayout(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Expanded(
-              child: _buildKaratButton(Karat.k18),
-            ),
+            Expanded(child: _buildKaratButton(Karat.k18)),
             SizedBox(
               width: ResponsiveUtils.spacing(context),
               height: ResponsiveUtils.spacing(context),
             ),
-            Expanded(
-              child: _buildKaratButton(Karat.k21),
-            ),
+            Expanded(child: _buildKaratButton(Karat.k21)),
             SizedBox(
               width: ResponsiveUtils.spacing(context),
               height: ResponsiveUtils.spacing(context),
             ),
-            Expanded(
-              child: _buildKaratButton(Karat.k24),
-            ),
+            Expanded(child: _buildKaratButton(Karat.k24)),
           ],
         ),
       ],
@@ -470,7 +489,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
   Widget _buildKaratButton(Karat karat) {
     final isSelected = _selectedKarat == karat;
-    
+
     return GestureDetector(
       onTap: () {
         setState(() {
@@ -484,10 +503,14 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           vertical: ResponsiveUtils.spacing(context, factor: 1.5),
         ),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.goldenNeon.withOpacity(0.2) : AppColors.card,
+          color: isSelected
+              ? AppColors.goldenNeon.withOpacity(0.2)
+              : AppColors.card,
           borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context)),
           border: Border.all(
-            color: isSelected ? AppColors.goldenNeon : AppColors.border.withOpacity(0.3),
+            color: isSelected
+                ? AppColors.goldenNeon
+                : AppColors.border.withOpacity(0.3),
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -508,12 +531,12 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   bool _hasSizes() {
     // Rings and bracelets usually have sizes
     final category = widget.product.category.toLowerCase();
-    return category.contains('خاتم') || 
-           category.contains('أسو') || 
-           category.contains('سلسل') ||
-           category.contains('ring') ||
-           category.contains('bracelet') ||
-           category.contains('chain');
+    return category.contains('خاتم') ||
+        category.contains('أسو') ||
+        category.contains('سلسل') ||
+        category.contains('ring') ||
+        category.contains('bracelet') ||
+        category.contains('chain');
   }
 
   Widget _buildSizeSelector(BuildContext context) {
@@ -534,11 +557,16 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           decoration: InputDecoration(
             hintText: 'اختر المقاس',
             hintStyle: const TextStyle(color: AppColors.textSecondary),
-            prefixIcon: const Icon(Icons.straighten, color: AppColors.goldenNeon),
+            prefixIcon: const Icon(
+              Icons.straighten,
+              color: AppColors.goldenNeon,
+            ),
             filled: true,
             fillColor: AppColors.card,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context)),
+              borderRadius: BorderRadius.circular(
+                ResponsiveUtils.radius(context),
+              ),
               borderSide: BorderSide.none,
             ),
           ),
@@ -548,10 +576,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             fontSize: ResponsiveUtils.textSizeMedium(context),
           ),
           items: _availableSizes.map((size) {
-            return DropdownMenuItem(
-              value: size,
-              child: Text(size),
-            );
+            return DropdownMenuItem(value: size, child: Text(size));
           }).toList(),
           onChanged: (value) {
             setState(() {
@@ -592,7 +617,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             filled: true,
             fillColor: AppColors.card,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context)),
+              borderRadius: BorderRadius.circular(
+                ResponsiveUtils.radius(context),
+              ),
               borderSide: BorderSide.none,
             ),
           ),
@@ -612,7 +639,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
       padding: EdgeInsets.all(ResponsiveUtils.spacing(context, factor: 2)),
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context) * 2),
+        borderRadius: BorderRadius.circular(
+          ResponsiveUtils.radius(context) * 2,
+        ),
         border: Border.all(
           color: AppColors.goldenNeon.withOpacity(0.3),
           width: 2,
@@ -640,7 +669,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             ],
           ),
           SizedBox(height: ResponsiveUtils.spacing(context, factor: 1.5)),
-          
+
           // Formula inputs
           ResponsiveLayout(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -658,7 +687,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 width: ResponsiveUtils.spacing(context),
                 height: ResponsiveUtils.spacing(context),
               ),
-              
+
               // Input 2: Fixed 21 (tooltip)
               Expanded(
                 child: Tooltip(
@@ -675,7 +704,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 width: ResponsiveUtils.spacing(context),
                 height: ResponsiveUtils.spacing(context),
               ),
-              
+
               // Input 3: Karat (dropdown or input)
               Expanded(
                 child: _buildFormulaInput(
@@ -688,15 +717,17 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
               ),
             ],
           ),
-          
+
           SizedBox(height: ResponsiveUtils.spacing(context, factor: 1.5)),
-          
+
           // Formula display
           Container(
             padding: EdgeInsets.all(ResponsiveUtils.spacing(context)),
             decoration: BoxDecoration(
               color: AppColors.goldenNeon.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context)),
+              borderRadius: BorderRadius.circular(
+                ResponsiveUtils.radius(context),
+              ),
             ),
             child: Column(
               children: [
@@ -750,9 +781,13 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 decoration: InputDecoration(
                   hintText: hint,
                   filled: true,
-                  fillColor: enabled ? AppColors.background : AppColors.border.withOpacity(0.1),
+                  fillColor: enabled
+                      ? AppColors.background
+                      : AppColors.border.withOpacity(0.1),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context)),
+                    borderRadius: BorderRadius.circular(
+                      ResponsiveUtils.radius(context),
+                    ),
                     borderSide: BorderSide.none,
                   ),
                   contentPadding: EdgeInsets.symmetric(
@@ -782,9 +817,13 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             : TextField(
                 controller: controller,
                 enabled: enabled,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 style: TextStyle(
-                  color: enabled ? AppColors.textPrimary : AppColors.textSecondary,
+                  color: enabled
+                      ? AppColors.textPrimary
+                      : AppColors.textSecondary,
                   fontSize: ResponsiveUtils.textSizeMedium(context),
                   fontWeight: FontWeight.bold,
                 ),
@@ -792,9 +831,13 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 decoration: InputDecoration(
                   hintText: hint,
                   filled: true,
-                  fillColor: enabled ? AppColors.background : AppColors.border.withOpacity(0.1),
+                  fillColor: enabled
+                      ? AppColors.background
+                      : AppColors.border.withOpacity(0.1),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context)),
+                    borderRadius: BorderRadius.circular(
+                      ResponsiveUtils.radius(context),
+                    ),
                     borderSide: BorderSide.none,
                   ),
                   contentPadding: EdgeInsets.symmetric(
@@ -816,11 +859,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
       padding: EdgeInsets.all(ResponsiveUtils.spacing(context, factor: 2)),
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context) * 2),
-        border: Border.all(
-          color: AppColors.warning.withOpacity(0.3),
-          width: 2,
+        borderRadius: BorderRadius.circular(
+          ResponsiveUtils.radius(context) * 2,
         ),
+        border: Border.all(color: AppColors.warning.withOpacity(0.3), width: 2),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -844,7 +886,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             ],
           ),
           SizedBox(height: ResponsiveUtils.spacing(context, factor: 1.5)),
-          
+
           // Discount type selector
           Wrap(
             spacing: ResponsiveUtils.spacing(context),
@@ -856,16 +898,16 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
               _buildDiscountTypeChip(DiscountType.code, 'كود خصم'),
             ],
           ),
-          
+
           SizedBox(height: ResponsiveUtils.spacing(context, factor: 1.5)),
-          
+
           // Discount input based on type
           if (_discountType == DiscountType.percentage)
             _buildPercentageDiscountInput(context),
-          
+
           if (_discountType == DiscountType.fixed)
             _buildFixedDiscountInput(context),
-          
+
           if (_discountType == DiscountType.code)
             _buildDiscountCodeInput(context),
         ],
@@ -875,7 +917,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
   Widget _buildDiscountTypeChip(DiscountType type, String label) {
     final isSelected = _discountType == type;
-    
+
     return GestureDetector(
       onTap: () {
         setState(() {
@@ -892,10 +934,16 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           vertical: ResponsiveUtils.spacing(context),
         ),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.warning.withOpacity(0.2) : AppColors.background,
-          borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context) * 1.5),
+          color: isSelected
+              ? AppColors.warning.withOpacity(0.2)
+              : AppColors.background,
+          borderRadius: BorderRadius.circular(
+            ResponsiveUtils.radius(context) * 1.5,
+          ),
           border: Border.all(
-            color: isSelected ? AppColors.warning : AppColors.border.withOpacity(0.3),
+            color: isSelected
+                ? AppColors.warning
+                : AppColors.border.withOpacity(0.3),
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -923,7 +971,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           ),
         ),
         SizedBox(height: ResponsiveUtils.spacing(context, factor: 0.5)),
-        
+
         // Preset buttons
         Wrap(
           spacing: ResponsiveUtils.spacing(context, factor: 0.5),
@@ -946,7 +994,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                   color: _discountValue == preset
                       ? AppColors.warning.withOpacity(0.2)
                       : AppColors.background,
-                  borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context)),
+                  borderRadius: BorderRadius.circular(
+                    ResponsiveUtils.radius(context),
+                  ),
                   border: Border.all(
                     color: _discountValue == preset
                         ? AppColors.warning
@@ -966,9 +1016,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             );
           }).toList(),
         ),
-        
+
         SizedBox(height: ResponsiveUtils.spacing(context)),
-        
+
         // Custom input
         TextField(
           controller: _customDiscountController,
@@ -982,7 +1032,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             filled: true,
             fillColor: AppColors.background,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context)),
+              borderRadius: BorderRadius.circular(
+                ResponsiveUtils.radius(context),
+              ),
               borderSide: BorderSide.none,
             ),
           ),
@@ -1046,11 +1098,16 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             labelStyle: const TextStyle(color: AppColors.textSecondary),
             hintText: 'مثال: GOLD10',
             hintStyle: const TextStyle(color: AppColors.textSecondary),
-            prefixIcon: const Icon(Icons.card_giftcard, color: AppColors.warning),
+            prefixIcon: const Icon(
+              Icons.card_giftcard,
+              color: AppColors.warning,
+            ),
             filled: true,
             fillColor: AppColors.background,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context)),
+              borderRadius: BorderRadius.circular(
+                ResponsiveUtils.radius(context),
+              ),
               borderSide: BorderSide.none,
             ),
           ),
@@ -1061,13 +1118,15 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           },
         ),
         SizedBox(height: ResponsiveUtils.spacing(context)),
-        
+
         // Available codes hint
         Container(
           padding: EdgeInsets.all(ResponsiveUtils.spacing(context)),
           decoration: BoxDecoration(
             color: AppColors.info.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context)),
+            borderRadius: BorderRadius.circular(
+              ResponsiveUtils.radius(context),
+            ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1100,16 +1159,12 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
       padding: EdgeInsets.all(ResponsiveUtils.spacing(context, factor: 2)),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            AppColors.success.withOpacity(0.1),
-            AppColors.card,
-          ],
+          colors: [AppColors.success.withOpacity(0.1), AppColors.card],
         ),
-        borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context) * 2),
-        border: Border.all(
-          color: AppColors.success.withOpacity(0.3),
-          width: 2,
+        borderRadius: BorderRadius.circular(
+          ResponsiveUtils.radius(context) * 2,
         ),
+        border: Border.all(color: AppColors.success.withOpacity(0.3), width: 2),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1133,14 +1188,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             ],
           ),
           SizedBox(height: ResponsiveUtils.spacing(context, factor: 1.5)),
-          
+
           // Before discount
-          _buildPriceRow(
-            'المصنعية',
-            _makingCharge,
-            isTotal: false,
-          ),
-          
+          _buildPriceRow('المصنعية', _makingCharge, isTotal: false),
+
           if (_discountAmount > 0) ...[
             SizedBox(height: ResponsiveUtils.spacing(context)),
             _buildPriceRow(
@@ -1152,28 +1203,29 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             SizedBox(height: ResponsiveUtils.spacing(context)),
             const Divider(color: AppColors.border),
           ],
-          
+
           SizedBox(height: ResponsiveUtils.spacing(context)),
-          
+
           // Final total
-          _buildPriceRow(
-            'الإجمالي',
-            _totalAfterDiscount,
-            isTotal: true,
-          ),
+          _buildPriceRow('الإجمالي', _totalAfterDiscount, isTotal: true),
         ],
       ),
     );
   }
 
-  Widget _buildPriceRow(String label, double amount, {Color? color, bool isTotal = false}) {
+  Widget _buildPriceRow(
+    String label,
+    double amount, {
+    Color? color,
+    bool isTotal = false,
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
           label,
           style: TextStyle(
-            fontSize: isTotal 
+            fontSize: isTotal
                 ? ResponsiveUtils.textSizeMedium(context) * 1.2
                 : ResponsiveUtils.textSizeMedium(context),
             fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
@@ -1183,11 +1235,12 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         Text(
           '${amount.toStringAsFixed(2)} جنيه',
           style: TextStyle(
-            fontSize: isTotal 
+            fontSize: isTotal
                 ? ResponsiveUtils.textSizeLarge(context) * 1.2
                 : ResponsiveUtils.textSizeMedium(context),
             fontWeight: FontWeight.bold,
-            color: color ?? (isTotal ? AppColors.success : AppColors.textPrimary),
+            color:
+                color ?? (isTotal ? AppColors.success : AppColors.textPrimary),
           ),
         ),
       ],
@@ -1200,10 +1253,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
       decoration: BoxDecoration(
         color: AppColors.card,
         border: Border(
-          top: BorderSide(
-            color: AppColors.border.withOpacity(0.3),
-            width: 1,
-          ),
+          top: BorderSide(color: AppColors.border.withOpacity(0.3), width: 1),
         ),
         boxShadow: [
           BoxShadow(
@@ -1253,7 +1303,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     vertical: ResponsiveUtils.spacing(context, factor: 1.5),
                   ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(ResponsiveUtils.radius(context)),
+                    borderRadius: BorderRadius.circular(
+                      ResponsiveUtils.radius(context),
+                    ),
                   ),
                 ),
               ),
@@ -1266,9 +1318,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
   bool _canAddToCart() {
     return _totalAfterDiscount > 0 &&
-           (_selectedType != 'silver' ? _selectedKarat != null : true) &&
-           double.tryParse(_weightController.text) != null &&
-           double.parse(_weightController.text) > 0;
+        (_selectedType != 'silver' ? _selectedKarat != null : true) &&
+        double.tryParse(_weightController.text) != null &&
+        double.parse(_weightController.text) > 0;
   }
 
   void _addToCart() {
@@ -1280,14 +1332,14 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
       if (widget.onAddToCart != null) {
         widget.onAddToCart!(widget.product, 1, _totalAfterDiscount);
       }
-      
+
       if (mounted) {
         // Return the quantity data to the calling dialog
         Navigator.of(context).pop({
           'quantity': 1, // Currently always 1, can be extended later
           'price': _totalAfterDiscount,
         });
-        
+
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Row(
@@ -1322,9 +1374,4 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 }
 
 /// أنواع الخصم
-enum DiscountType {
-  none,
-  percentage,
-  fixed,
-  code,
-}
+enum DiscountType { none, percentage, fixed, code }

@@ -38,10 +38,9 @@ class _SessionManagementScreenState extends State<SessionManagementScreen> {
 
       if (mounted) {
         // Navigate to login
-        Navigator.of(context).pushNamedAndRemoveUntil(
-          '/login',
-          (route) => false,
-        );
+        Navigator.of(
+          context,
+        ).pushNamedAndRemoveUntil('/login', (route) => false);
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -76,10 +75,7 @@ class _SessionManagementScreenState extends State<SessionManagementScreen> {
         backgroundColor: AppColors.card,
         title: const Text(
           'إدارة الحساب',
-          style: TextStyle(
-            color: AppColors.textPrimary,
-            fontFamily: 'Cairo',
-          ),
+          style: TextStyle(color: AppColors.textPrimary, fontFamily: 'Cairo'),
         ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: AppColors.textPrimary),
@@ -119,10 +115,7 @@ class _SessionManagementScreenState extends State<SessionManagementScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            AppColors.goldenNeon.withOpacity(0.1),
-            AppColors.card,
-          ],
+          colors: [AppColors.goldenNeon.withOpacity(0.1), AppColors.card],
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
@@ -207,9 +200,7 @@ class _SessionManagementScreenState extends State<SessionManagementScreen> {
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColors.goldenNeon.withOpacity(0.3),
-        ),
+        border: Border.all(color: AppColors.goldenNeon.withOpacity(0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -260,9 +251,7 @@ class _SessionManagementScreenState extends State<SessionManagementScreen> {
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColors.goldenNeon.withOpacity(0.3),
-        ),
+        border: Border.all(color: AppColors.goldenNeon.withOpacity(0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -343,7 +332,7 @@ class _SessionManagementScreenState extends State<SessionManagementScreen> {
                   ),
                 )
               : const Icon(Icons.logout),
-          label: Text(_isLoading ? 'جاري تسجيل الخروج...' : 'تسجيل الخروج'),
+          label: Text(_isLoading ? 'جارٍ تسجيل الخروج...' : 'تسجيل الخروج'),
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.errorDark,
             foregroundColor: Colors.white,

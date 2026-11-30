@@ -26,18 +26,12 @@ class CustomerCard extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                AppColors.card,
-                AppColors.background,
-              ],
+              colors: [AppColors.card, AppColors.background],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: AppColors.goldenNeon,
-              width: 2,
-            ),
+            border: Border.all(color: AppColors.goldenNeon, width: 2),
             boxShadow: [
               BoxShadow(
                 color: AppColors.goldenGlow.withOpacity(0.3),
@@ -58,7 +52,9 @@ class CustomerCard extends StatelessWidget {
                       _getStatusColor().withOpacity(0.8),
                     ],
                   ),
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(15)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(15),
+                  ),
                 ),
                 child: Row(
                   children: [
@@ -125,11 +121,7 @@ class CustomerCard extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
-                            _getStatusIcon(),
-                            size: 14,
-                            color: Colors.white,
-                          ),
+                          Icon(_getStatusIcon(), size: 14, color: Colors.white),
                           const SizedBox(width: 4),
                           Text(
                             _getStatusLabel(),
@@ -245,10 +237,7 @@ class CustomerCard extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
-                              colors: [
-                                AppColors.primary,
-                                AppColors.secondary,
-                              ],
+                              colors: [AppColors.primary, AppColors.secondary],
                             ),
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -295,9 +284,7 @@ class CustomerCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: color.withOpacity(0.15),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: color.withOpacity(0.3),
-        ),
+        border: Border.all(color: color.withOpacity(0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -309,10 +296,7 @@ class CustomerCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   label,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: color.withOpacity(0.8),
-                  ),
+                  style: TextStyle(fontSize: 12, color: color.withOpacity(0.8)),
                 ),
               ),
             ],

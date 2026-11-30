@@ -19,18 +19,21 @@ class MockApprovalsApi {
   void _initializeMockData() {
     _requests.addAll([
       {
-        'id': 'req_001',
-        'type': 'price_override',
-        'title': 'تعديل سعر القطعة #RING-001',
-        'description': 'طلب خصم 15% على خاتم ذهب عيار 21',
+        'id': 'D1',
+        'type': 'discount',
+        'title': 'خصم ميكانيكال تعديل',
+        'description': 'طلب خصم على معاملة بيع',
         'metadata': {
           'product_id': 'prod_001',
-          'original_price': 25000.0,
-          'new_price': 21250.0,
-          'discount_percentage': 15.0,
+          'original_price': 1255.00,
+          'discount_percentage': 10.0,
+          'info': 'مواقع - كاشير - محسوب',
+          'warning_message':
+              'خدارة ميكانيكال تعديل: الكرتون أوراق ولاقت تبليط ولقان طلوعة',
         },
         'requester_id': 'user_003',
-        'requester_name': 'فاطمة حسن',
+        'requester_name': 'أحمد محمود',
+        'requester_branch': 'فرع منيا سره',
         'status': 'pending',
         'priority': 'high',
         'created_at': DateTime.now()
@@ -40,26 +43,73 @@ class MockApprovalsApi {
         'approvers': [
           {
             'user_id': 'user_002',
+            'name': 'محمد محسن',
             'role': 'branch_manager',
+            'branch': 'فرع الكرم',
             'status': 'pending',
+            'amount': 1998.00,
           },
         ],
       },
       {
-        'id': 'req_002',
-        'type': 'return',
-        'title': 'إرجاع قطعة - فاتورة #INV-123',
-        'description': 'طلب إرجاع سلسلة ذهب بعد 3 أيام من الشراء',
+        'id': 'D2',
+        'type': 'price_override',
+        'title': 'تعديل سعر بيع',
+        'description': 'طلب تعديل سعر لعميل خاص',
         'metadata': {
-          'invoice_id': 'inv_123',
-          'product_id': 'prod_003',
-          'amount': 48000.0,
-          'reason': 'لا تناسب العميل',
+          'product_id': 'prod_002',
+          'original_price': 3500.00,
+          'new_price': 3150.00,
+          'discount_percentage': 10.0,
+          'info': 'عميل VIP - موافقة خاصة',
+          'error_message':
+              'تنبيه: الموافقة على خصم بنسبة 15,500.00 من إجمالي المبلغ 1,255.00 ج.م لن المبلغ المتبقي لا يكفي إلى صفر موجود',
         },
-        'requester_id': 'user_003',
-        'requester_name': 'فاطمة حسن',
-        'status': 'approved',
+        'requester_id': 'user_005',
+        'requester_name': 'سارة علي',
+        'requester_branch': 'فرع وسط البلد',
+        'status': 'pending',
         'priority': 'medium',
+        'created_at': DateTime.now()
+            .subtract(const Duration(hours: 5))
+            .toIso8601String(),
+        'version': 1,
+        'approvers': [
+          {
+            'user_id': 'user_002',
+            'name': 'محمد محسن',
+            'role': 'branch_manager',
+            'branch': 'فرع الكرم',
+            'status': 'pending',
+            'amount': 3150.00,
+          },
+          {
+            'user_id': 'user_006',
+            'name': 'خالد أحمد',
+            'role': 'senior_manager',
+            'branch': 'المقر الرئيسي',
+            'status': 'pending',
+            'amount': 3150.00,
+          },
+        ],
+      },
+      {
+        'id': 'D3',
+        'type': 'return',
+        'title': 'إرجاع قطعة ذهب',
+        'description': 'طلب إرجاع سلسلة ذهب بعد يومين من الشراء',
+        'metadata': {
+          'invoice_id': 'inv_789',
+          'product_id': 'prod_003',
+          'amount': 5600.00,
+          'reason': 'عدم مناسبة المقاس',
+          'info': 'إرجاع كامل - رد المبلغ',
+        },
+        'requester_id': 'user_007',
+        'requester_name': 'ليلى حسين',
+        'requester_branch': 'فرع مصر الجديدة',
+        'status': 'approved',
+        'priority': 'high',
         'created_at': DateTime.now()
             .subtract(const Duration(days: 1))
             .toIso8601String(),
@@ -67,8 +117,14 @@ class MockApprovalsApi {
         'approvers': [
           {
             'user_id': 'user_002',
+            'name': 'محمد محسن',
             'role': 'branch_manager',
+            'branch': 'فرع الكرم',
             'status': 'approved',
+            'amount': 5600.00,
+            'approved_at': DateTime.now()
+                .subtract(const Duration(hours: 20))
+                .toIso8601String(),
           },
         ],
         'approved_at': DateTime.now()
@@ -77,18 +133,20 @@ class MockApprovalsApi {
         'approved_by': 'user_002',
       },
       {
-        'id': 'req_003',
+        'id': 'D4',
         'type': 'discount',
-        'title': 'خصم على فاتورة #INV-456',
-        'description': 'خصم 10% للعميل الدائم',
+        'title': 'خصم للعميل الدائم',
+        'description': 'خصم 15% للعميل VIP',
         'metadata': {
           'invoice_id': 'inv_456',
-          'original_total': 100000.0,
-          'discount_percentage': 10.0,
+          'original_total': 8900.00,
+          'discount_percentage': 15.0,
           'customer_id': 'cust_001',
+          'info': 'عميل دائم - تعامل سنوي',
         },
-        'requester_id': 'user_003',
-        'requester_name': 'فاطمة حسن',
+        'requester_id': 'user_008',
+        'requester_name': 'عمر سعيد',
+        'requester_branch': 'فرع المعادي',
         'status': 'rejected',
         'priority': 'low',
         'created_at': DateTime.now()
@@ -96,7 +154,17 @@ class MockApprovalsApi {
             .toIso8601String(),
         'version': 2,
         'approvers': [
-          {'user_id': 'user_001', 'role': 'admin', 'status': 'rejected'},
+          {
+            'user_id': 'user_001',
+            'name': 'أحمد مالك',
+            'role': 'admin',
+            'branch': 'المقر الرئيسي',
+            'status': 'rejected',
+            'amount': 7565.00,
+            'rejected_at': DateTime.now()
+                .subtract(const Duration(days: 1))
+                .toIso8601String(),
+          },
         ],
         'rejected_at': DateTime.now()
             .subtract(const Duration(days: 1))
@@ -223,7 +291,7 @@ class MockApprovalsApi {
   /// الحصول على كل الطلبات (للصفحة الرئيسية)
   Future<List<Map<String, dynamic>>> getApprovals() async {
     await _client.get('/approvals/requests');
-    
+
     // ترتيب حسب التاريخ
     final sorted = List<Map<String, dynamic>>.from(_requests);
     sorted.sort((a, b) {
@@ -231,23 +299,81 @@ class MockApprovalsApi {
       final dateB = DateTime.parse(b['created_at'] as String);
       return dateB.compareTo(dateA);
     });
-    
+
     return sorted;
   }
 
   /// الموافقة على طلب (مبسطة للصفحة الجديدة)
-  Future<void> approveRequest(String requestId) async {
-    final request = _requests.firstWhere((r) => r['id'] == requestId);
-    request['status'] = 'approved';
-    request['approved_at'] = DateTime.now().toIso8601String();
+  Future<bool> approveRequest(String requestId, String? notes) async {
+    try {
+      final request = _requests.firstWhere((r) => r['id'] == requestId);
+      request['status'] = 'approved';
+      request['approved_at'] = DateTime.now().toIso8601String();
+      if (notes != null) request['review_notes'] = notes;
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 
   /// رفض طلب (مبسطة للصفحة الجديدة)
-  Future<void> rejectRequest(String requestId, String reason) async {
-    final request = _requests.firstWhere((r) => r['id'] == requestId);
-    request['status'] = 'rejected';
-    request['rejected_at'] = DateTime.now().toIso8601String();
-    request['rejection_reason'] = reason;
+  Future<bool> rejectRequest(String requestId, String reason) async {
+    try {
+      final request = _requests.firstWhere((r) => r['id'] == requestId);
+      request['status'] = 'rejected';
+      request['rejected_at'] = DateTime.now().toIso8601String();
+      request['rejection_reason'] = reason;
+      request['review_notes'] = reason;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /// جلب طلب بالـ ID
+  Future<Map<String, dynamic>?> getRequestById(String requestId) async {
+    try {
+      return _requests.firstWhere((r) => r['id'] == requestId);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /// جلب جميع الطلبات مع فلتر اختياري
+  Future<List<Map<String, dynamic>>> getAllRequests({
+    String? status,
+    String? type,
+    String? searchQuery,
+  }) async {
+    var results = List<Map<String, dynamic>>.from(_requests);
+
+    if (status != null) {
+      results = results.where((r) => r['status'] == status).toList();
+    }
+
+    if (type != null) {
+      results = results.where((r) => r['type'] == type).toList();
+    }
+
+    if (searchQuery != null && searchQuery.isNotEmpty) {
+      results = results.where((r) {
+        final title = (r['title'] as String? ?? '').toLowerCase();
+        final description = (r['description'] as String? ?? '').toLowerCase();
+        final query = searchQuery.toLowerCase();
+        return title.contains(query) || description.contains(query);
+      }).toList();
+    }
+
+    return results;
+  }
+
+  /// جلب الطلبات المعلقة للمستخدم
+  Future<List<Map<String, dynamic>>> getUserPendingRequests(
+    String userId,
+  ) async {
+    return _requests
+        .where((r) => r['requester_id'] == userId && r['status'] == 'pending')
+        .toList();
   }
 
   /// الموافقة على طلب (النسخة الأصلية)

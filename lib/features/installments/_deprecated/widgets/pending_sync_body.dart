@@ -51,10 +51,7 @@ class PendingSyncBody extends StatelessWidget {
                   icon: const Icon(Icons.sync, size: 20),
                   label: const Text(
                     'مزامنة الآن',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
@@ -67,10 +64,7 @@ class PendingSyncBody extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [
-                        AppColors.warningDark,
-                        AppColors.warningLight,
-                      ],
+                      colors: [AppColors.warningDark, AppColors.warningLight],
                     ),
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -86,10 +80,7 @@ class PendingSyncBody extends StatelessWidget {
                       ),
                       const Text(
                         'معلقة',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.white,
-                        ),
+                        style: TextStyle(fontSize: 12, color: Colors.white),
                       ),
                     ],
                   ),
@@ -107,9 +98,7 @@ class PendingSyncBody extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppColors.errorDark.withOpacity(0.1),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: AppColors.errorDark.withOpacity(0.3),
-              ),
+              border: Border.all(color: AppColors.errorDark.withOpacity(0.3)),
             ),
             child: Row(
               children: [
@@ -152,7 +141,9 @@ class PendingSyncBody extends StatelessWidget {
               ],
             ),
           ),
-          ...conflictItems.map((collection) => _buildConflictTile(context, collection)),
+          ...conflictItems.map(
+            (collection) => _buildConflictTile(context, collection),
+          ),
           if (items.isNotEmpty) ...[
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -175,9 +166,8 @@ class PendingSyncBody extends StatelessWidget {
             child: ListView.builder(
               padding: const EdgeInsets.all(16),
               itemCount: items.length,
-              itemBuilder: (context, i) => PendingCollectionTile(
-                collection: items[i],
-              ),
+              itemBuilder: (context, i) =>
+                  PendingCollectionTile(collection: items[i]),
             ),
           )
         else
@@ -186,25 +176,17 @@ class PendingSyncBody extends StatelessWidget {
     );
   }
 
-  Widget _buildConflictTile(
-    BuildContext context,
-    Collection collection,
-  ) {
+  Widget _buildConflictTile(BuildContext context, Collection collection) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            AppColors.card,
-            AppColors.background,
-          ],
+          colors: [AppColors.card, AppColors.background],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: AppColors.errorDark.withOpacity(0.3),
-        ),
+        border: Border.all(color: AppColors.errorDark.withOpacity(0.3)),
       ),
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -283,7 +265,10 @@ class PendingSyncBody extends StatelessWidget {
         collection: collection,
         onResolve: (resolution) {
           final action = _mapResolution(resolution);
-          context.read<PendingSyncCubit>().resolveConflict(collection.id, action);
+          context.read<PendingSyncCubit>().resolveConflict(
+            collection.id,
+            action,
+          );
         },
       ),
     );

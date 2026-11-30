@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'token_manager.dart';
 
 /// Authentication interceptor for automatic token refresh
-/// 
+///
 /// Intercepts requests to add authentication headers.
 /// Automatically refreshes tokens on 401 responses.
 /// Retries failed requests once with new tokens.
@@ -15,11 +15,9 @@ class AuthInterceptor extends Interceptor {
   // Track retried requests to prevent infinite loops
   final Set<String> _retriedRequests = {};
 
-  AuthInterceptor({
-    required TokenManager tokenManager,
-    required Dio dio,
-  })  : _tokenManager = tokenManager,
-        _dio = dio;
+  AuthInterceptor({required TokenManager tokenManager, required Dio dio})
+    : _tokenManager = tokenManager,
+      _dio = dio;
 
   @override
   Future<void> onRequest(
@@ -37,7 +35,7 @@ class AuthInterceptor extends Interceptor {
     if (tokens != null) {
       // Add authorization header
       options.headers['Authorization'] = 'Bearer ${tokens.accessToken}';
-      
+
       // NEVER log the token
       debugPrint('[AuthInterceptor] Added auth header to: ${options.path}');
     } else {
@@ -57,7 +55,9 @@ class AuthInterceptor extends Interceptor {
       return handler.next(err);
     }
 
-    debugPrint('[AuthInterceptor] 401 Unauthorized: ${err.requestOptions.path}');
+    debugPrint(
+      '[AuthInterceptor] 401 Unauthorized: ${err.requestOptions.path}',
+    );
 
     // Generate request ID for tracking retries
     final requestId = _generateRequestId(err.requestOptions);
@@ -103,7 +103,7 @@ class AuthInterceptor extends Interceptor {
       _retriedRequests.remove(requestId);
 
       debugPrint('[AuthInterceptor] Retry failed: $e');
-      
+
       // If retry fails, pass the original error
       return handler.next(err);
     }

@@ -21,7 +21,8 @@ class _CustomerDebtsPageState extends State<CustomerDebtsPage> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => getIt<InstallmentsCubit>()..load(CustomerDebtsPage.customerId),
+      create: (_) =>
+          getIt<InstallmentsCubit>()..load(CustomerDebtsPage.customerId),
       child: Scaffold(
         appBar: AppBar(
           title: const Text('مديونيات العميل'),
@@ -35,7 +36,8 @@ class _CustomerDebtsPageState extends State<CustomerDebtsPage> {
         body: BlocBuilder<InstallmentsCubit, InstallmentsState>(
           builder: (context, state) {
             if (state is InstallmentsLoading) return const AppLoading();
-            if (state is InstallmentsError) return Center(child: Text(state.message));
+            if (state is InstallmentsError)
+              return Center(child: Text(state.message));
             if (state is! InstallmentsReady) return const SizedBox.shrink();
             return CustomerDebtsBody(
               customerId: CustomerDebtsPage.customerId,

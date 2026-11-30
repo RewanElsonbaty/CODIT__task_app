@@ -15,7 +15,8 @@ class Money {
     return Money(scaled);
   }
 
-  Decimal toPoundsDecimal() => Decimal.parse((piastres / piastresPerPound).toString());
+  Decimal toPoundsDecimal() =>
+      Decimal.parse((piastres / piastresPerPound).toString());
 
   String formatEgp() {
     final formatter = NumberFormat.currency(

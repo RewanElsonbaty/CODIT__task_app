@@ -6,7 +6,7 @@ import '../domain/installment_request_models.dart';
 import '../data/mock_installment_requests_api.dart';
 
 /// صفحة تفاصيل طلب التقسيط
-/// 
+///
 /// للمالك: عرض التفاصيل + الموافقة/الرفض
 /// للمدير: عرض التفاصيل فقط
 class InstallmentRequestDetailsPage extends StatefulWidget {
@@ -28,7 +28,7 @@ class _InstallmentRequestDetailsPageState
     extends State<InstallmentRequestDetailsPage> {
   final _api = MockInstallmentRequestsApi();
   final _rejectionReasonController = TextEditingController();
-  
+
   bool _isProcessing = false;
   late InstallmentRequest _currentRequest;
 
@@ -72,9 +72,7 @@ class _InstallmentRequestDetailsPageState
           ),
           ElevatedButton(
             onPressed: () => Navigator.of(context).pop(true),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.success,
-            ),
+            style: ElevatedButton.styleFrom(backgroundColor: AppColors.success),
             child: const Text('موافقة'),
           ),
         ],
@@ -110,9 +108,7 @@ class _InstallmentRequestDetailsPageState
               children: [
                 Icon(Icons.check_circle, color: Colors.white),
                 SizedBox(width: 12),
-                Expanded(
-                  child: Text('تمت الموافقة على الطلب بنجاح'),
-                ),
+                Expanded(child: Text('تمت الموافقة على الطلب بنجاح')),
               ],
             ),
             backgroundColor: AppColors.successDark,
@@ -165,7 +161,9 @@ class _InstallmentRequestDetailsPageState
               style: const TextStyle(color: AppColors.textPrimary),
               decoration: InputDecoration(
                 hintText: 'اكتب سبب الرفض هنا...',
-                hintStyle: TextStyle(color: AppColors.textSecondary.withOpacity(0.5)),
+                hintStyle: TextStyle(
+                  color: AppColors.textSecondary.withOpacity(0.5),
+                ),
                 filled: true,
                 fillColor: AppColors.card,
                 border: OutlineInputBorder(
@@ -237,9 +235,7 @@ class _InstallmentRequestDetailsPageState
               children: [
                 Icon(Icons.block, color: Colors.white),
                 SizedBox(width: 12),
-                Expanded(
-                  child: Text('تم رفض الطلب'),
-                ),
+                Expanded(child: Text('تم رفض الطلب')),
               ],
             ),
             backgroundColor: AppColors.errorDark,
@@ -355,7 +351,8 @@ class _InstallmentRequestDetailsPageState
               _buildDetailRow(
                 icon: Icons.calculate,
                 label: 'المبلغ المتبقي',
-                value: '${_currentRequest.remainingAmount.toStringAsFixed(2)} جنيه',
+                value:
+                    '${_currentRequest.remainingAmount.toStringAsFixed(2)} جنيه',
                 valueColor: AppColors.textPrimary,
                 isHighlighted: true,
               ),
@@ -372,7 +369,8 @@ class _InstallmentRequestDetailsPageState
               _buildDetailRow(
                 icon: Icons.money,
                 label: 'قيمة القسط',
-                value: '${_currentRequest.installmentAmount.toStringAsFixed(2)} جنيه',
+                value:
+                    '${_currentRequest.installmentAmount.toStringAsFixed(2)} جنيه',
                 valueColor: AppColors.goldenNeon,
                 isHighlighted: true,
               ),
@@ -383,7 +381,7 @@ class _InstallmentRequestDetailsPageState
               ),
               _buildDetailRow(
                 icon: Icons.calendar_today,
-                label: 'موعد أول دفعة',
+                label: 'موعد الدفعة الأولى',
                 value:
                     '${_currentRequest.firstPaymentDate.day}/${_currentRequest.firstPaymentDate.month}/${_currentRequest.firstPaymentDate.year}',
               ),
@@ -529,9 +527,7 @@ class _InstallmentRequestDetailsPageState
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColors.border.withOpacity(0.3),
-        ),
+        border: Border.all(color: AppColors.border.withOpacity(0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -568,14 +564,11 @@ class _InstallmentRequestDetailsPageState
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
-        crossAxisAlignment:
-            isMultiline ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+        crossAxisAlignment: isMultiline
+            ? CrossAxisAlignment.start
+            : CrossAxisAlignment.center,
         children: [
-          Icon(
-            icon,
-            color: AppColors.textSecondary,
-            size: 16,
-          ),
+          Icon(icon, color: AppColors.textSecondary, size: 16),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -594,8 +587,9 @@ class _InstallmentRequestDetailsPageState
                   style: TextStyle(
                     color: valueColor ?? AppColors.textPrimary,
                     fontSize: isHighlighted ? 16 : 14,
-                    fontWeight:
-                        isHighlighted ? FontWeight.bold : FontWeight.normal,
+                    fontWeight: isHighlighted
+                        ? FontWeight.bold
+                        : FontWeight.normal,
                   ),
                 ),
               ],
@@ -619,4 +613,3 @@ class _InstallmentRequestDetailsPageState
     }
   }
 }
-

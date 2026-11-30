@@ -9,13 +9,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// قسم البدل (Trade-in/Exchange)
-/// 
+///
 /// **الحساب:**
 /// 1. الوزن الصافي = الوزن القائم - وزن الفصوص
 /// 2. الوزن بعد الخصم = الوزن الصافي × (1 - نسبة الخصم)
 /// 3. قيمة البدل = الوزن بعد الخصم × سعر الشراء
 /// 4. يُطرح من إجمالي الفاتورة
-/// 
+///
 class ExchangeSection extends StatelessWidget {
   const ExchangeSection({super.key});
 
@@ -33,16 +33,10 @@ class ExchangeSection extends StatelessWidget {
         return Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                AppColors.card,
-                AppColors.background,
-              ],
+              colors: [AppColors.card, AppColors.background],
             ),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: AppColors.goldenNeon,
-              width: 2,
-            ),
+            border: Border.all(color: AppColors.goldenNeon, width: 2),
             boxShadow: [
               BoxShadow(
                 color: AppColors.goldenGlow.withOpacity(0.3),
@@ -58,12 +52,11 @@ class ExchangeSection extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [
-                      AppColors.warningDark,
-                      AppColors.warningLight,
-                    ],
+                    colors: [AppColors.warningDark, AppColors.warningLight],
                   ),
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(14),
+                  ),
                   boxShadow: [
                     BoxShadow(
                       color: AppColors.warningDark.withOpacity(0.3),
@@ -134,12 +127,18 @@ class ExchangeSection extends StatelessWidget {
                           onPressed: () => _removeExchange(context),
                           style: OutlinedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 14),
-                            side: const BorderSide(color: AppColors.errorDark, width: 2),
+                            side: const BorderSide(
+                              color: AppColors.errorDark,
+                              width: 2,
+                            ),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          icon: const Icon(Icons.delete, color: AppColors.errorDark),
+                          icon: const Icon(
+                            Icons.delete,
+                            color: AppColors.errorDark,
+                          ),
                           label: const Text(
                             'حذف البدل',
                             style: TextStyle(
@@ -158,12 +157,18 @@ class ExchangeSection extends StatelessWidget {
                           onPressed: () => _showAddExchangeDialog(context),
                           style: OutlinedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 14),
-                            side: const BorderSide(color: AppColors.warningDark, width: 2),
+                            side: const BorderSide(
+                              color: AppColors.warningDark,
+                              width: 2,
+                            ),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          icon: const Icon(Icons.add_circle, color: AppColors.warningDark),
+                          icon: const Icon(
+                            Icons.add_circle,
+                            color: AppColors.warningDark,
+                          ),
                           label: const Text(
                             'إضافة بدل',
                             style: TextStyle(
@@ -177,10 +182,7 @@ class ExchangeSection extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text(
                         'قيمة البدل تُطرح من الإجمالي',
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: Colors.grey[400],
-                        ),
+                        style: TextStyle(fontSize: 13, color: Colors.grey[400]),
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -212,9 +214,15 @@ class ExchangeSection extends StatelessWidget {
       ),
       child: Column(
         children: [
-          _buildInfoRow('الوزن', '${weightGrams.toStringAsFixed(3)} ${GoldSalesStrings.gram}'),
+          _buildInfoRow(
+            'الوزن',
+            '${weightGrams.toStringAsFixed(3)} ${GoldSalesStrings.gram}',
+          ),
           const SizedBox(height: 8),
-          _buildInfoRow('سعر الشراء', '${pricePerGram.toStringAsFixed(2)} ${GoldSalesStrings.egp}'),
+          _buildInfoRow(
+            'سعر الشراء',
+            '${pricePerGram.toStringAsFixed(2)} ${GoldSalesStrings.egp}',
+          ),
           const Divider(height: 24, color: AppColors.warningDark),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -248,10 +256,7 @@ class ExchangeSection extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 14,
-            color: AppColors.textSecondary,
-          ),
+          style: const TextStyle(fontSize: 14, color: AppColors.textSecondary),
         ),
         Text(
           value,
@@ -278,7 +283,7 @@ class ExchangeSection extends StatelessWidget {
   void _removeExchange(BuildContext context) {
     final cubit = context.read<GoldSaleCubit>();
     final state = cubit.state;
-    
+
     if (state is! InvoiceBuilding) return;
 
     // البحث عن index الدفعة اللي فيها البدل
@@ -352,7 +357,10 @@ class _AddExchangeDialogState extends State<_AddExchangeDialog> {
                         ),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Icon(Icons.swap_horiz, color: AppColors.warningDark),
+                      child: const Icon(
+                        Icons.swap_horiz,
+                        color: AppColors.warningDark,
+                      ),
                     ),
                     const SizedBox(width: 12),
                     const Expanded(
@@ -367,7 +375,10 @@ class _AddExchangeDialogState extends State<_AddExchangeDialog> {
                     ),
                     IconButton(
                       onPressed: () => Navigator.pop(context),
-                      icon: const Icon(Icons.close, color: AppColors.textSecondary),
+                      icon: const Icon(
+                        Icons.close,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ],
                 ),
@@ -404,7 +415,7 @@ class _AddExchangeDialogState extends State<_AddExchangeDialog> {
                   hint: 'اختياري - يُطبق على الوزن',
                 ),
                 const SizedBox(height: 8),
-                
+
                 // شرح الخصم
                 Container(
                   padding: const EdgeInsets.all(12),
@@ -414,7 +425,11 @@ class _AddExchangeDialogState extends State<_AddExchangeDialog> {
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.info_outline, color: AppColors.infoDark, size: 20),
+                      const Icon(
+                        Icons.info_outline,
+                        color: AppColors.infoDark,
+                        size: 20,
+                      ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -442,7 +457,9 @@ class _AddExchangeDialogState extends State<_AddExchangeDialog> {
                         onPressed: () => Navigator.pop(context),
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
-                          side: const BorderSide(color: AppColors.textSecondary),
+                          side: const BorderSide(
+                            color: AppColors.textSecondary,
+                          ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
@@ -562,7 +579,10 @@ class _AddExchangeDialogState extends State<_AddExchangeDialog> {
               children: [
                 const Text(
                   'الوزن الصافي',
-                  style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 Text(
                   '${(result.netMg / 1000).toStringAsFixed(3)} جرام',
@@ -577,11 +597,17 @@ class _AddExchangeDialogState extends State<_AddExchangeDialog> {
                 children: [
                   const Text(
                     'خصم الوزن',
-                    style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                   Text(
                     '${(result.discountMg / 1000).toStringAsFixed(3)} جرام',
-                    style: const TextStyle(fontSize: 13, color: AppColors.successLight),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.successLight,
+                    ),
                   ),
                 ],
               ),
@@ -591,7 +617,10 @@ class _AddExchangeDialogState extends State<_AddExchangeDialog> {
                 children: [
                   const Text(
                     'الوزن بعد الخصم',
-                    style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                   Text(
                     '${(result.netAfterDiscountMg / 1000).toStringAsFixed(3)} جرام',

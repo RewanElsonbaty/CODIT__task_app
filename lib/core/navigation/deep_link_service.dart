@@ -3,17 +3,17 @@ import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
 /// خدمة Deep Linking - فتح شاشات من الإشعارات
-/// 
+///
 /// **المتطلبات:**
 /// 1. عدم تكرار فتح نفس الشاشة
 /// 2. عدم الاعتماد على بيانات اللينك (نجلب من السيرفر)
 /// 3. منع فتح شاشة أثناء الخروج
-/// 
+///
 class DeepLinkService {
   DeepLinkService(this._router);
 
   final GoRouter _router;
-  
+
   String? _lastProcessedLink;
   bool _isProcessing = false;
   bool _isLoggedOut = false;

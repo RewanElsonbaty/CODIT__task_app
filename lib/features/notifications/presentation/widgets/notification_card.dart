@@ -9,10 +9,7 @@ import 'package:timeago/timeago.dart' as timeago;
 class NotificationCard extends StatelessWidget {
   final AppNotification notification;
 
-  const NotificationCard({
-    super.key,
-    required this.notification,
-  });
+  const NotificationCard({super.key, required this.notification});
 
   @override
   Widget build(BuildContext context) {
@@ -27,17 +24,16 @@ class NotificationCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
         ),
         alignment: Alignment.centerLeft,
-        child: const Icon(
-          Icons.delete,
-          color: Colors.white,
-          size: 28,
-        ),
+        child: const Icon(Icons.delete, color: Colors.white, size: 28),
       ),
       onDismissed: (_) {
         context.read<NotificationsCubit>().deleteNotification(notification.id);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: const Text('تم حذف الإشعار', textDirection: TextDirection.rtl),
+            content: const Text(
+              'تم حذف الإشعار',
+              textDirection: TextDirection.rtl,
+            ),
             backgroundColor: AppColors.successDark,
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
@@ -50,10 +46,7 @@ class NotificationCard extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [
-              AppColors.card,
-              AppColors.background,
-            ],
+            colors: [AppColors.card, AppColors.background],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -106,7 +99,7 @@ class NotificationCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 12),
-                      
+
                       // Type & Time
                       Expanded(
                         child: Column(
@@ -132,7 +125,8 @@ class NotificationCard extends StatelessWidget {
                                       shape: BoxShape.circle,
                                       boxShadow: [
                                         BoxShadow(
-                                          color: AppColors.goldenGlow.withOpacity(0.5),
+                                          color: AppColors.goldenGlow
+                                              .withOpacity(0.5),
                                           blurRadius: 4,
                                         ),
                                       ],
@@ -152,7 +146,7 @@ class NotificationCard extends StatelessWidget {
                           ],
                         ),
                       ),
-                      
+
                       // More menu
                       PopupMenuButton<String>(
                         icon: Icon(
@@ -170,9 +164,16 @@ class NotificationCard extends StatelessWidget {
                               value: 'mark_read',
                               child: Row(
                                 children: [
-                                  const Icon(Icons.done, color: AppColors.successLight, size: 18),
+                                  const Icon(
+                                    Icons.done,
+                                    color: AppColors.successLight,
+                                    size: 18,
+                                  ),
                                   const SizedBox(width: 12),
-                                  const Text('تعليم كمقروء', style: TextStyle(fontSize: 14)),
+                                  const Text(
+                                    'تعليم كمقروء',
+                                    style: TextStyle(fontSize: 14),
+                                  ),
                                 ],
                               ),
                             ),
@@ -180,9 +181,16 @@ class NotificationCard extends StatelessWidget {
                             value: 'delete',
                             child: Row(
                               children: [
-                                const Icon(Icons.delete, color: AppColors.errorLight, size: 18),
+                                const Icon(
+                                  Icons.delete,
+                                  color: AppColors.errorLight,
+                                  size: 18,
+                                ),
                                 const SizedBox(width: 12),
-                                const Text('حذف', style: TextStyle(fontSize: 14)),
+                                const Text(
+                                  'حذف',
+                                  style: TextStyle(fontSize: 14),
+                                ),
                               ],
                             ),
                           ),
@@ -198,21 +206,23 @@ class NotificationCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  
+
                   const SizedBox(height: 12),
-                  
+
                   // Title
                   Text(
                     notification.title,
                     style: TextStyle(
                       fontSize: 16,
-                      fontWeight: notification.isRead ? FontWeight.w600 : FontWeight.bold,
+                      fontWeight: notification.isRead
+                          ? FontWeight.w600
+                          : FontWeight.bold,
                       color: Colors.white,
                     ),
                   ),
-                  
+
                   const SizedBox(height: 8),
-                  
+
                   // Body
                   Text(
                     notification.body,
@@ -224,7 +234,7 @@ class NotificationCard extends StatelessWidget {
                       height: 1.4,
                     ),
                   ),
-                  
+
                   // Image (if available)
                   if (notification.imageUrl != null) ...[
                     const SizedBox(height: 12),
@@ -239,7 +249,7 @@ class NotificationCard extends StatelessWidget {
                       ),
                     ),
                   ],
-                  
+
                   // Action button (if available)
                   if (notification.actionUrl != null) ...[
                     const SizedBox(height: 12),
@@ -254,7 +264,11 @@ class NotificationCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(8),
                           ),
                         ),
-                        icon: Icon(Icons.arrow_back, size: 18, color: notification.type.color),
+                        icon: Icon(
+                          Icons.arrow_back,
+                          size: 18,
+                          color: notification.type.color,
+                        ),
                         label: Text(
                           'عرض التفاصيل',
                           style: TextStyle(
@@ -279,7 +293,7 @@ class NotificationCard extends StatelessWidget {
     if (!notification.isRead) {
       context.read<NotificationsCubit>().markAsRead(notification.id);
     }
-    
+
     // Handle navigation based on type
     _handleAction(context);
   }
@@ -330,10 +344,7 @@ class NotificationCard extends StatelessWidget {
         backgroundColor: AppColors.card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(
-            color: notification.type.color,
-            width: 2,
-          ),
+          side: BorderSide(color: notification.type.color, width: 2),
         ),
         title: Row(
           children: [

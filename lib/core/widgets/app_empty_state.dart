@@ -18,12 +18,7 @@ class AppEmptyState extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          if (icon != null)
-            Icon(
-              icon,
-              size: 64,
-              color: Colors.grey[400],
-            ),
+          if (icon != null) Icon(icon, size: 64, color: Colors.grey[400]),
           if (icon != null) const SizedBox(height: 16),
           if (title != null)
             Text(
@@ -35,9 +30,9 @@ class AppEmptyState extends StatelessWidget {
           Text(
             message,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Colors.grey[600],
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
           ),
         ],
       ),

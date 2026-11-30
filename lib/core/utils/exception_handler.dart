@@ -32,10 +32,7 @@ class ExceptionHandler {
         ),
         content: Text(
           message,
-          style: const TextStyle(
-            color: Colors.white70,
-            fontSize: 16,
-          ),
+          style: const TextStyle(color: Colors.white70, fontSize: 16),
         ),
         actions: [
           TextButton(
@@ -65,18 +62,13 @@ class ExceptionHandler {
             const Icon(Icons.error_outline, color: Colors.white),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
-                message,
-                style: const TextStyle(fontSize: 14),
-              ),
+              child: Text(message, style: const TextStyle(fontSize: 14)),
             ),
           ],
         ),
         backgroundColor: Colors.red.shade700,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         duration: const Duration(seconds: 4),
         action: SnackBarAction(
           label: 'إغلاق',
@@ -112,7 +104,8 @@ class ExceptionHandler {
     } else if (error is TimeoutException) {
       return error.message;
     } else if (error is Exception) {
-      return error.toString()
+      return error
+          .toString()
           .replaceAll('Exception: ', '')
           .replaceAll('exception: ', '');
     } else if (error is String) {
@@ -130,18 +123,13 @@ class ExceptionHandler {
             const Icon(Icons.check_circle, color: Colors.white),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
-                message,
-                style: const TextStyle(fontSize: 14),
-              ),
+              child: Text(message, style: const TextStyle(fontSize: 14)),
             ),
           ],
         ),
         backgroundColor: Colors.green.shade700,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         duration: const Duration(seconds: 3),
       ),
     );
@@ -156,18 +144,13 @@ class ExceptionHandler {
             const Icon(Icons.warning, color: Colors.white),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
-                message,
-                style: const TextStyle(fontSize: 14),
-              ),
+              child: Text(message, style: const TextStyle(fontSize: 14)),
             ),
           ],
         ),
         backgroundColor: Colors.orange.shade700,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         duration: const Duration(seconds: 3),
       ),
     );
@@ -182,18 +165,13 @@ class ExceptionHandler {
             const Icon(Icons.info, color: Colors.white),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
-                message,
-                style: const TextStyle(fontSize: 14),
-              ),
+              child: Text(message, style: const TextStyle(fontSize: 14)),
             ),
           ],
         ),
         backgroundColor: Colors.blue.shade700,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         duration: const Duration(seconds: 3),
       ),
     );
@@ -222,17 +200,17 @@ class ExceptionHandler {
       return await operation();
     } catch (e, stackTrace) {
       logException(e, stackTrace);
-      
+
       if (context != null && context.mounted) {
         final message = errorMessage ?? getErrorMessage(e);
-        
+
         if (showDialog) {
           showErrorDialog(context, message);
         } else if (showSnackBar) {
           showErrorSnackBar(context, message);
         }
       }
-      
+
       return defaultValue;
     }
   }

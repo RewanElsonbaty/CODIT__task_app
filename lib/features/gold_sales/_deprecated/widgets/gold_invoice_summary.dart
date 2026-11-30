@@ -19,16 +19,10 @@ class GoldInvoiceSummary extends StatelessWidget {
         return Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                AppColors.card,
-                AppColors.background,
-              ],
+              colors: [AppColors.card, AppColors.background],
             ),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: AppColors.goldenNeon,
-              width: 2,
-            ),
+            border: Border.all(color: AppColors.goldenNeon, width: 2),
             boxShadow: [
               BoxShadow(
                 color: AppColors.goldenGlow.withOpacity(0.3),
@@ -44,12 +38,11 @@ class GoldInvoiceSummary extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [
-                      AppColors.infoDark,
-                      AppColors.infoLight,
-                    ],
+                    colors: [AppColors.infoDark, AppColors.infoLight],
                   ),
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(14),
+                  ),
                   boxShadow: [
                     BoxShadow(
                       color: AppColors.infoDark.withOpacity(0.3),
@@ -90,15 +83,21 @@ class GoldInvoiceSummary extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: InkWell(
-                        onTap: () => context.read<GoldSaleCubit>().togglePriceLock(),
+                        onTap: () =>
+                            context.read<GoldSaleCubit>().togglePriceLock(),
                         borderRadius: BorderRadius.circular(20),
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(
-                                invoice.lockedPrices ? Icons.lock : Icons.lock_open,
+                                invoice.lockedPrices
+                                    ? Icons.lock
+                                    : Icons.lock_open,
                                 color: Colors.white,
                                 size: 16,
                               ),
@@ -141,21 +140,35 @@ class GoldInvoiceSummary extends StatelessWidget {
                     const SizedBox(height: 12),
                     _buildSummaryRow(
                       label: '${GoldSalesStrings.totalTax} (14%)',
-                      value: (invoice.grandTotalPiastres - invoice.subtotalPiastres + invoice.totalDiscountPiastres) / 100,
+                      value:
+                          (invoice.grandTotalPiastres -
+                              invoice.subtotalPiastres +
+                              invoice.totalDiscountPiastres) /
+                          100,
                     ),
-                    
+
                     // Seller discount
                     if (invoice.sellerDiscountPercent > Decimal.zero) ...[
                       const SizedBox(height: 12),
                       _buildSummaryRow(
-                        label: '${GoldSalesStrings.sellerDiscount} (${invoice.sellerDiscountPercent}%)',
-                        value: (Decimal.fromInt(invoice.grandTotalPiastres) * invoice.sellerDiscountPercent / Decimal.fromInt(100)).toDouble() / 100,
+                        label:
+                            '${GoldSalesStrings.sellerDiscount} (${invoice.sellerDiscountPercent}%)',
+                        value:
+                            (Decimal.fromInt(invoice.grandTotalPiastres) *
+                                    invoice.sellerDiscountPercent /
+                                    Decimal.fromInt(100))
+                                .toDouble() /
+                            100,
                         valueColor: AppColors.successLight,
                         prefix: '-',
                       ),
                     ],
-                    
-                    Divider(height: 24, thickness: 2, color: AppColors.border.withOpacity(0.3)),
+
+                    Divider(
+                      height: 24,
+                      thickness: 2,
+                      color: AppColors.border.withOpacity(0.3),
+                    ),
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
@@ -166,10 +179,7 @@ class GoldInvoiceSummary extends StatelessWidget {
                           ],
                         ),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: AppColors.primary,
-                          width: 2,
-                        ),
+                        border: Border.all(color: AppColors.primary, width: 2),
                         boxShadow: [
                           BoxShadow(
                             color: AppColors.primary.withOpacity(0.2),
@@ -232,8 +242,9 @@ class GoldInvoiceSummary extends StatelessWidget {
     if (invoice.sellerDiscountPercent <= Decimal.zero) {
       return subtotal;
     }
-    final discountDecimal = Decimal.fromInt(invoice.grandTotalPiastres) * 
-        invoice.sellerDiscountPercent / 
+    final discountDecimal =
+        Decimal.fromInt(invoice.grandTotalPiastres) *
+        invoice.sellerDiscountPercent /
         Decimal.fromInt(100);
     final discountAmount = discountDecimal.toDouble() / 100;
     return subtotal - discountAmount;
@@ -250,10 +261,7 @@ class GoldInvoiceSummary extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 15,
-            color: AppColors.textSecondary,
-          ),
+          style: const TextStyle(fontSize: 15, color: AppColors.textSecondary),
         ),
         Text(
           '${prefix ?? ''}${value.toStringAsFixed(2)} ${GoldSalesStrings.egp}',

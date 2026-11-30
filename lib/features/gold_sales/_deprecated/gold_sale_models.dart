@@ -2,13 +2,7 @@ import 'package:decimal/decimal.dart';
 import 'package:equatable/equatable.dart';
 
 /// Product item status in inventory
-enum ProductStatus {
-  available,
-  sold,
-  reserved,
-  workshop,
-  transit,
-}
+enum ProductStatus { available, sold, reserved, workshop, transit }
 
 /// Gold product item with inventory tracking
 class GoldProduct extends Equatable {
@@ -33,16 +27,19 @@ class GoldProduct extends Equatable {
   int get netMg => grossMg - stoneMg;
 
   @override
-  List<Object?> get props => [code, barcode, grossMg, stoneMg, karat, category, status];
+  List<Object?> get props => [
+    code,
+    barcode,
+    grossMg,
+    stoneMg,
+    karat,
+    category,
+    status,
+  ];
 }
 
 /// Payment method for invoice
-enum PaymentMethod {
-  cash,
-  card,
-  transfer,
-  check,
-}
+enum PaymentMethod { cash, card, transfer, check }
 
 /// Payment line in invoice
 class PaymentLine extends Equatable {
@@ -64,7 +61,13 @@ class PaymentLine extends Equatable {
   double get amount => amountPiastres / 100.0;
 
   @override
-  List<Object?> get props => [method, amountPiastres, exchangeWeightMg, exchangePricePerGramPiastres, reference];
+  List<Object?> get props => [
+    method,
+    amountPiastres,
+    exchangeWeightMg,
+    exchangePricePerGramPiastres,
+    reference,
+  ];
 }
 
 /// Invoice line item
@@ -110,31 +113,32 @@ class InvoiceLineItem extends Equatable {
   double get weight => grossMg / 1000.0; // Convert mg to grams
   double get stonesWeight => stoneMg / 1000.0;
   double get goldPricePerGram => pricePerGramPiastres / 100.0;
-  double get workmanship => workmanshipPerGram 
+  double get workmanship => workmanshipPerGram
       ? (workmanshipPerGramPiastres / 100.0)
       : (fixedWorkmanshipPiastres / 100.0);
   double get totalPrice => lineTotalPiastres / 100.0;
   int get carat => karat; // Alias for UI convenience
-  ProductStatus get status => ProductStatus.available; // Default - can be enhanced
+  ProductStatus get status =>
+      ProductStatus.available; // Default - can be enhanced
 
   @override
   List<Object?> get props => [
-        productCode,
-        grossMg,
-        stoneMg,
-        karat,
-        pricePerGramPiastres,
-        workmanshipPerGramPiastres,
-        fixedWorkmanshipPiastres,
-        workmanshipPerGram,
-        discountPercent,
-        netMg,
-        goldValuePiastres,
-        workmanshipPiastres,
-        discountPiastres,
-        taxPiastres,
-        lineTotalPiastres,
-      ];
+    productCode,
+    grossMg,
+    stoneMg,
+    karat,
+    pricePerGramPiastres,
+    workmanshipPerGramPiastres,
+    fixedWorkmanshipPiastres,
+    workmanshipPerGram,
+    discountPercent,
+    netMg,
+    goldValuePiastres,
+    workmanshipPiastres,
+    discountPiastres,
+    taxPiastres,
+    lineTotalPiastres,
+  ];
 }
 
 /// Complete gold sale invoice
@@ -163,7 +167,8 @@ class GoldSaleInvoice extends Equatable {
   final DateTime createdAt;
   final bool lockedPrices; // If true, prices don't update
 
-  int get totalPaidPiastres => payments.fold(0, (sum, p) => sum + p.amountPiastres);
+  int get totalPaidPiastres =>
+      payments.fold(0, (sum, p) => sum + p.amountPiastres);
   int get remainingPiastres => grandTotalPiastres - totalPaidPiastres;
   bool get isFullyPaid => remainingPiastres == 0;
 
@@ -173,21 +178,22 @@ class GoldSaleInvoice extends Equatable {
   double get totalDiscount => totalDiscountPiastres / 100.0;
   double get netTotal => grandTotalPiastres / 100.0;
   double get totalPaid => totalPaidPiastres / 100.0;
-  bool get needsApprovalForDiscount => sellerDiscountPercent > Decimal.parse('10.0');
+  bool get needsApprovalForDiscount =>
+      sellerDiscountPercent > Decimal.parse('10.0');
 
   @override
   List<Object?> get props => [
-        id,
-        lines,
-        payments,
-        subtotalPiastres,
-        totalDiscountPiastres,
-        totalTaxPiastres,
-        grandTotalPiastres,
-        sellerDiscountPercent,
-        createdAt,
-        lockedPrices,
-      ];
+    id,
+    lines,
+    payments,
+    subtotalPiastres,
+    totalDiscountPiastres,
+    totalTaxPiastres,
+    grandTotalPiastres,
+    sellerDiscountPercent,
+    createdAt,
+    lockedPrices,
+  ];
 
   GoldSaleInvoice copyWith({
     String? id,
@@ -206,10 +212,12 @@ class GoldSaleInvoice extends Equatable {
       lines: lines ?? this.lines,
       payments: payments ?? this.payments,
       subtotalPiastres: subtotalPiastres ?? this.subtotalPiastres,
-      totalDiscountPiastres: totalDiscountPiastres ?? this.totalDiscountPiastres,
+      totalDiscountPiastres:
+          totalDiscountPiastres ?? this.totalDiscountPiastres,
       totalTaxPiastres: totalTaxPiastres ?? this.totalTaxPiastres,
       grandTotalPiastres: grandTotalPiastres ?? this.grandTotalPiastres,
-      sellerDiscountPercent: sellerDiscountPercent ?? this.sellerDiscountPercent,
+      sellerDiscountPercent:
+          sellerDiscountPercent ?? this.sellerDiscountPercent,
       createdAt: createdAt ?? this.createdAt,
       lockedPrices: lockedPrices ?? this.lockedPrices,
     );

@@ -1,38 +1,6 @@
-/// حالات طلب الموافقة
-enum ApprovalStatus {
-  pending,    // معلق - ينتظر القرار
-  approved,   // تمت الموافقة
-  rejected,   // مرفوض
-  unknown;    // النتيجة غير مؤكدة
-  
-  String get displayName {
-    switch (this) {
-      case ApprovalStatus.pending:
-        return 'معلق';
-      case ApprovalStatus.approved:
-        return 'تمت الموافقة';
-      case ApprovalStatus.rejected:
-        return 'مرفوض';
-      case ApprovalStatus.unknown:
-        return 'غير مؤكد';
-    }
-  }
-  
-  static ApprovalStatus fromString(String status) {
-    switch (status.toLowerCase()) {
-      case 'pending':
-        return ApprovalStatus.pending;
-      case 'approved':
-        return ApprovalStatus.approved;
-      case 'rejected':
-        return ApprovalStatus.rejected;
-      case 'unknown':
-        return ApprovalStatus.unknown;
-      default:
-        return ApprovalStatus.pending;
-    }
-  }
-}
+// Import and re-export ApprovalStatus from entities
+import 'entities/approval_request.dart' show ApprovalStatus;
+export 'entities/approval_request.dart' show ApprovalStatus;
 
 /// ملخص طلب الموافقة (للقائمة)
 class ApprovalSummary {
@@ -55,10 +23,10 @@ class ApprovalSummary {
   final String reason;
   final DateTime createdAt;
   final ApprovalStatus status;
-  
+
   // Helper للمبلغ بالجنيه
   double get amount => amountPiastres / 100;
-  
+
   factory ApprovalSummary.fromJson(Map<String, dynamic> json) {
     return ApprovalSummary(
       id: json['id'] as String,
@@ -93,21 +61,21 @@ class ApprovalDetail {
 
   final String id;
   final String requestNumber;
-  final int version;              // رقم نسخة الطلب
+  final int version; // رقم نسخة الطلب
   final String employeeId;
   final String employeeName;
   final String branchId;
   final String branchName;
   final int amountPiastres;
   final String reason;
-  final Map<String, dynamic> operationDetails;  // تفاصيل العملية
+  final Map<String, dynamic> operationDetails; // تفاصيل العملية
   final DateTime createdAt;
   final ApprovalStatus status;
-  final String? warningMessage;   // تحذيرات تحتاج انتباه
-  
+  final String? warningMessage; // تحذيرات تحتاج انتباه
+
   // Helper
   double get amount => amountPiastres / 100;
-  
+
   factory ApprovalDetail.fromJson(Map<String, dynamic> json) {
     return ApprovalDetail(
       id: json['id'] as String,
@@ -125,7 +93,7 @@ class ApprovalDetail {
       warningMessage: json['warning_message'] as String?,
     );
   }
-  
+
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -143,7 +111,7 @@ class ApprovalDetail {
       'warning_message': warningMessage,
     };
   }
-  
+
   ApprovalDetail copyWith({
     String? id,
     String? requestNumber,
@@ -180,10 +148,10 @@ class ApprovalDetail {
 /// قرار الموافقة/الرفض
 class ApprovalDecision {
   ApprovalDecision({
-    required this.idempotencyKey,   // مفتاح ثابت لمنع التكرار
+    required this.idempotencyKey, // مفتاح ثابت لمنع التكرار
     required this.requestId,
     required this.requestVersion,
-    required this.approved,         // true = موافقة, false = رفض
+    required this.approved, // true = موافقة, false = رفض
     this.rejectionReason,
     required this.timestamp,
   });
@@ -194,7 +162,7 @@ class ApprovalDecision {
   final bool approved;
   final String? rejectionReason;
   final DateTime timestamp;
-  
+
   Map<String, dynamic> toJson() {
     return {
       'idempotency_key': idempotencyKey,
@@ -220,7 +188,7 @@ class ApprovalStats {
   final int pending;
   final int approved;
   final int rejected;
-  
+
   factory ApprovalStats.fromJson(Map<String, dynamic> json) {
     return ApprovalStats(
       total: json['total'] as int,

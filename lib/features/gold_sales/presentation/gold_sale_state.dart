@@ -2,7 +2,7 @@ part of 'gold_sale_cubit.dart';
 
 sealed class GoldSaleState extends Equatable {
   const GoldSaleState();
-  
+
   @override
   List<Object?> get props => [];
 }
@@ -13,9 +13,9 @@ class GoldSaleInitial extends GoldSaleState {}
 /// تم تحميل المنتجات
 class ProductsLoaded extends GoldSaleState {
   final List<GoldProduct> products;
-  
+
   const ProductsLoaded({required this.products});
-  
+
   @override
   List<Object?> get props => [products];
 }
@@ -23,43 +23,48 @@ class ProductsLoaded extends GoldSaleState {
 /// خطأ عام
 class GoldSaleError extends GoldSaleState {
   final String message;
-  
+
   const GoldSaleError({required this.message});
-  
+
   @override
   List<Object?> get props => [message];
 }
 
-/// جاري بناء الفاتورة
+/// جارٍ تحميل
+class InvoiceLoading extends GoldSaleState {}
+
+/// جارٍ بناء الفاتورة
 class InvoiceBuilding extends GoldSaleState {
   final GoldInvoice invoice;
-  
+
   const InvoiceBuilding({required this.invoice});
-  
+
   @override
   List<Object?> get props => [invoice];
+}
+
+/// فاتورة قيد التنفيذ (alias for InvoiceBuilding)
+class InvoiceInProgress extends InvoiceBuilding {
+  const InvoiceInProgress({required super.invoice});
 }
 
 /// خطأ مؤقت (مع الاحتفاظ بالفاتورة)
 class InvoiceError extends GoldSaleState {
   final String message;
   final GoldInvoice invoice;
-  
-  const InvoiceError({
-    required this.message,
-    required this.invoice,
-  });
-  
+
+  const InvoiceError({required this.message, required this.invoice});
+
   @override
   List<Object?> get props => [message, invoice];
 }
 
-/// جاري الحفظ
+/// جارٍ الحفظ
 class InvoiceSaving extends GoldSaleState {
   final GoldInvoice invoice;
-  
+
   const InvoiceSaving({required this.invoice});
-  
+
   @override
   List<Object?> get props => [invoice];
 }
@@ -67,9 +72,9 @@ class InvoiceSaving extends GoldSaleState {
 /// تم الحفظ
 class InvoiceSaved extends GoldSaleState {
   final GoldInvoice invoice;
-  
+
   const InvoiceSaved({required this.invoice});
-  
+
   @override
   List<Object?> get props => [invoice];
 }
@@ -77,19 +82,19 @@ class InvoiceSaved extends GoldSaleState {
 /// يحتاج موافقة (خصم > 10%)
 class InvoiceNeedsApproval extends GoldSaleState {
   final GoldInvoice invoice;
-  
+
   const InvoiceNeedsApproval({required this.invoice});
-  
+
   @override
   List<Object?> get props => [invoice];
 }
 
-/// جاري الإرسال
+/// جارٍ الإرسال
 class InvoiceSubmitting extends GoldSaleState {
   final GoldInvoice invoice;
-  
+
   const InvoiceSubmitting({required this.invoice});
-  
+
   @override
   List<Object?> get props => [invoice];
 }
@@ -97,9 +102,9 @@ class InvoiceSubmitting extends GoldSaleState {
 /// تمت العملية
 class InvoiceCompleted extends GoldSaleState {
   final GoldInvoice invoice;
-  
+
   const InvoiceCompleted({required this.invoice});
-  
+
   @override
   List<Object?> get props => [invoice];
 }

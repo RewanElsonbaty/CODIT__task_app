@@ -5,7 +5,10 @@ class PendingDeepLink {
   static String? resourceId;
   static String? type;
 
-  static void setApproval({required String id, required String notificationId}) {
+  static void setApproval({
+    required String id,
+    required String notificationId,
+  }) {
     PendingDeepLink.notificationId = notificationId;
     PendingDeepLink.resourceId = id;
     type = 'approval_request';

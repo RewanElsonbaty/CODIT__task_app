@@ -16,13 +16,13 @@ class SyncWorker {
   /// [intervalSeconds] - الفاصل الزمني بالثواني (افتراضي: 30 ثانية)
   void start({int intervalSeconds = 30}) {
     if (_isRunning) return;
-    
+
     _isRunning = true;
     debugPrint('[SyncWorker] Starting with interval: ${intervalSeconds}s');
-    
+
     // مزامنة فورية عند البدء
     _syncOnce();
-    
+
     // جدولة المزامنة الدورية
     _timer = Timer.periodic(
       Duration(seconds: intervalSeconds),
@@ -33,7 +33,7 @@ class SyncWorker {
   /// إيقاف المزامنة الدورية
   void stop() {
     if (!_isRunning) return;
-    
+
     debugPrint('[SyncWorker] Stopping');
     _timer?.cancel();
     _timer = null;
@@ -63,7 +63,7 @@ class SyncWorker {
     if (!await _network.isConnected) {
       throw Exception('لا يوجد اتصال بالإنترنت');
     }
-    
+
     await _repo.syncPending();
   }
 

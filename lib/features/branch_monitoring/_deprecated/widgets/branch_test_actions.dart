@@ -9,7 +9,7 @@ class BranchTestActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scenarios = getIt<MockScenarioController>();
-    
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -17,10 +17,7 @@ class BranchTestActions extends StatelessWidget {
           padding: EdgeInsets.all(16),
           child: Text(
             'سيناريوهات الاختبار',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
         ),
         ListTile(
@@ -34,7 +31,9 @@ class BranchTestActions extends StatelessWidget {
                 scenarios.setScenario(MockScenario.branchDelayResponse);
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text('تم تفعيل تأخير الاستجابة - جرب التبديل السريع بين الفروع'),
+                    content: Text(
+                      'تم تفعيل تأخير الاستجابة - جرب التبديل السريع بين الفروع',
+                    ),
                     duration: Duration(seconds: 3),
                   ),
                 );
@@ -54,9 +53,7 @@ class BranchTestActions extends StatelessWidget {
               if (value) {
                 scenarios.setScenario(MockScenario.branchDuplicateEvent);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('تم تفعيل التحديثات المكررة'),
-                  ),
+                  const SnackBar(content: Text('تم تفعيل التحديثات المكررة')),
                 );
               } else {
                 scenarios.setScenario(MockScenario.none);
@@ -74,9 +71,7 @@ class BranchTestActions extends StatelessWidget {
               if (value) {
                 scenarios.setScenario(MockScenario.branchSkipSequence);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('تم تفعيل تخطي sequence'),
-                  ),
+                  const SnackBar(content: Text('تم تفعيل تخطي sequence')),
                 );
               } else {
                 scenarios.setScenario(MockScenario.none);
@@ -94,9 +89,7 @@ class BranchTestActions extends StatelessWidget {
               if (value) {
                 scenarios.setScenario(MockScenario.offline);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('تم تفعيل وضع offline'),
-                  ),
+                  const SnackBar(content: Text('تم تفعيل وضع offline')),
                 );
               } else {
                 scenarios.setScenario(MockScenario.none);

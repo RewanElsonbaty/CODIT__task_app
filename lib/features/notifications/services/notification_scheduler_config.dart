@@ -1,11 +1,11 @@
-﻿import 'dart:async';
+import 'dart:async';
 import 'package:codit/features/notifications/services/notification_scheduler_service.dart';
 import 'package:codit/core/utils/exception_handler.dart';
 
 /// إعداد وجدولة الإشعارات التلقائية
-/// 
+///
 /// الاستخدام في main.dart بعد تهيئة Firebase:
-/// 
+///
 /// ```dart
 /// void main() async {
 ///   WidgetsFlutterBinding.ensureInitialized();
@@ -56,7 +56,7 @@ class NotificationSchedulerConfig {
 
     Future.delayed(initialDelay, () {
       _performScheduledCheck('daily');
-      
+
       _dailyTimer = Timer.periodic(
         const Duration(hours: 24),
         (_) => _performScheduledCheck('daily'),

@@ -6,10 +6,7 @@ import '../../domain/models/branch_summary.dart';
 class GoldPricesCard extends StatelessWidget {
   final GoldPrices prices;
 
-  const GoldPricesCard({
-    super.key,
-    required this.prices,
-  });
+  const GoldPricesCard({super.key, required this.prices});
 
   @override
   Widget build(BuildContext context) {
@@ -17,10 +14,7 @@ class GoldPricesCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            Color(0xFF1A1A1A),
-            Color(0xFF2A2A2A),
-          ],
+          colors: [Color(0xFF1A1A1A), Color(0xFF2A2A2A)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -52,18 +46,11 @@ class GoldPricesCard extends StatelessWidget {
                 padding: EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [
-                      Color(0xFFD4AF37),
-                      Color(0xFFB8941E),
-                    ],
+                    colors: [Color(0xFFD4AF37), Color(0xFFB8941E)],
                   ),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(
-                  Icons.auto_awesome,
-                  color: Colors.white,
-                  size: 24,
-                ),
+                child: Icon(Icons.auto_awesome, color: Colors.white, size: 24),
               ),
               SizedBox(width: 12),
               Expanded(
@@ -81,10 +68,7 @@ class GoldPricesCard extends StatelessWidget {
                     SizedBox(height: 2),
                     Text(
                       'آخر تحديث: ${_formatLastUpdate(prices.lastUpdated)}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.white60,
-                      ),
+                      style: TextStyle(fontSize: 12, color: Colors.white60),
                     ),
                   ],
                 ),
@@ -154,13 +138,7 @@ class GoldPricesCard extends StatelessWidget {
             ),
           ),
           SizedBox(width: 4),
-          Text(
-            'ج.م/جم',
-            style: TextStyle(
-              fontSize: 12,
-              color: Colors.white70,
-            ),
-          ),
+          Text('ج.م/جم', style: TextStyle(fontSize: 12, color: Colors.white70)),
         ],
       ),
     );

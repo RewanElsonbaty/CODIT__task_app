@@ -22,7 +22,7 @@ class CustomerDebtsBody extends StatelessWidget {
     final debts = data['debts'] as List<dynamic>;
     final serverOutstanding = data['server_outstanding_piastres'] as int? ?? 0;
     final localPending = data['local_pending_piastres'] as int? ?? 0;
-    
+
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -48,11 +48,11 @@ class CustomerDebtsBody extends StatelessWidget {
             onSubmit: () {
               final piastres = int.tryParse(amountController.text) ?? 0;
               context.read<InstallmentsCubit>().collect(
-                    customerId: customerId,
-                    customerName: data['customer_name'] as String,
-                    piastres: piastres,
-                    method: 'cash',
-                  );
+                customerId: customerId,
+                customerName: data['customer_name'] as String,
+                piastres: piastres,
+                method: 'cash',
+              );
             },
           ),
         ],

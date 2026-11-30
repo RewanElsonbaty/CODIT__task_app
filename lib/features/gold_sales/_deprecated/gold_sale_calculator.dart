@@ -18,16 +18,16 @@ class GoldSaleCalculator {
 
     // 2. حساب قيمة الذهب (بالقرش)
     // الوزن بالجرام * السعر بالقرش
-    final goldValueDecimal = _mgToGrams(netMg) * 
-        Decimal.fromInt(input.pricePerGramPiastres);
+    final goldValueDecimal =
+        _mgToGrams(netMg) * Decimal.fromInt(input.pricePerGramPiastres);
     final goldValuePiastres = _roundToNearestPiaster(goldValueDecimal);
 
     // 3. حساب المصنعية (بالقرش)
     int workmanshipPiastres;
     if (input.workmanshipPerGram) {
       // مصنعية للجرام
-      final workmanshipDecimal = _mgToGrams(netMg) * 
-          Decimal.fromInt(input.workmanshipPerGramPiastres);
+      final workmanshipDecimal =
+          _mgToGrams(netMg) * Decimal.fromInt(input.workmanshipPerGramPiastres);
       workmanshipPiastres = _roundToNearestPiaster(workmanshipDecimal);
     } else {
       // مصنعية ثابتة
@@ -35,22 +35,26 @@ class GoldSaleCalculator {
     }
 
     // 4. حساب الخصم (على المصنعية فقط)
-    final discountDecimal = Decimal.fromInt(workmanshipPiastres) * 
-        input.discountPercent / Decimal.fromInt(100);
-    final discountPiastres = _roundToNearestPiaster(Decimal.parse(discountDecimal.toString()));
+    final discountDecimal =
+        Decimal.fromInt(workmanshipPiastres) *
+        input.discountPercent /
+        Decimal.fromInt(100);
+    final discountPiastres = _roundToNearestPiaster(
+      Decimal.parse(discountDecimal.toString()),
+    );
 
     // 5. المصنعية بعد الخصم
-    final workmanshipAfterDiscountPiastres = 
+    final workmanshipAfterDiscountPiastres =
         workmanshipPiastres - discountPiastres;
 
     // 6. حساب الضريبة (14% على المصنعية بعد الخصم)
-    final taxDecimal = Decimal.fromInt(workmanshipAfterDiscountPiastres) * taxRate;
+    final taxDecimal =
+        Decimal.fromInt(workmanshipAfterDiscountPiastres) * taxRate;
     final taxPiastres = _roundToNearestPiaster(taxDecimal);
 
     // 7. الإجمالي
-    final totalPiastres = goldValuePiastres + 
-        workmanshipAfterDiscountPiastres + 
-        taxPiastres;
+    final totalPiastres =
+        goldValuePiastres + workmanshipAfterDiscountPiastres + taxPiastres;
 
     return LineCalculationResult(
       netMg: netMg,
@@ -72,14 +76,15 @@ class GoldSaleCalculator {
     }
 
     // 2. حساب الوزن بعد الخصم (نقرب للمليجرام الأول)
-    final discountDecimal = Decimal.fromInt(netMg) * 
-        input.discountPercent / Decimal.fromInt(100);
+    final discountDecimal =
+        Decimal.fromInt(netMg) * input.discountPercent / Decimal.fromInt(100);
     final roundedDiscount = discountDecimal.round();
     final discountMg = int.parse(roundedDiscount.toString().split('.')[0]);
     final netAfterDiscountMg = netMg - discountMg;
 
     // 3. حساب قيمة البدل بسعر الشراء (نقرب للقرش)
-    final exchangeValueDecimal = _mgToGrams(netAfterDiscountMg) * 
+    final exchangeValueDecimal =
+        _mgToGrams(netAfterDiscountMg) *
         Decimal.fromInt(input.buyPricePerGramPiastres);
     final exchangeValuePiastres = _roundToNearestPiaster(exchangeValueDecimal);
 
@@ -127,7 +132,7 @@ class GoldSaleCalculator {
     if (input.pricePerGramPiastres <= 0) {
       throw ArgumentError('سعر الجرام يجب أن يكون أكبر من صفر');
     }
-    if (input.discountPercent < Decimal.zero || 
+    if (input.discountPercent < Decimal.zero ||
         input.discountPercent > Decimal.fromInt(100)) {
       throw ArgumentError('نسبة الخصم يجب أن تكون بين 0 و 100');
     }
@@ -176,13 +181,13 @@ class GoldLineInput {
     required this.discountPercent,
   });
 
-  final int grossMg;                      // الوزن القائم (مليجرام)
-  final int stoneMg;                      // وزن الفصوص (مليجرام)
-  final int pricePerGramPiastres;         // سعر الجرام (قرش)
-  final int workmanshipPerGramPiastres;   // المصنعية للجرام (قرش)
-  final int fixedWorkmanshipPiastres;     // المصنعية الثابتة (قرش)
-  final bool workmanshipPerGram;          // true = للجرام, false = ثابتة
-  final Decimal discountPercent;          // نسبة الخصم (0-100)
+  final int grossMg; // الوزن القائم (مليجرام)
+  final int stoneMg; // وزن الفصوص (مليجرام)
+  final int pricePerGramPiastres; // سعر الجرام (قرش)
+  final int workmanshipPerGramPiastres; // المصنعية للجرام (قرش)
+  final int fixedWorkmanshipPiastres; // المصنعية الثابتة (قرش)
+  final bool workmanshipPerGram; // true = للجرام, false = ثابتة
+  final Decimal discountPercent; // نسبة الخصم (0-100)
 }
 
 /// مدخلات البدل
@@ -194,10 +199,10 @@ class ExchangeInput {
     required this.discountPercent,
   });
 
-  final int grossMg;                      // الوزن القائم (مليجرام)
-  final int stoneMg;                      // وزن الفصوص (مليجرام)
-  final int buyPricePerGramPiastres;      // سعر الشراء للجرام (قرش)
-  final Decimal discountPercent;          // نسبة الخصم (0-100)
+  final int grossMg; // الوزن القائم (مليجرام)
+  final int stoneMg; // وزن الفصوص (مليجرام)
+  final int buyPricePerGramPiastres; // سعر الشراء للجرام (قرش)
+  final Decimal discountPercent; // نسبة الخصم (0-100)
 }
 
 // ========== Result Models ==========
@@ -214,13 +219,13 @@ class LineCalculationResult {
     required this.totalPiastres,
   });
 
-  final int netMg;                              // الوزن الصافي (مليجرام)
-  final int goldValuePiastres;                  // قيمة الذهب (قرش)
-  final int workmanshipPiastres;                // المصنعية قبل الخصم (قرش)
-  final int discountPiastres;                   // الخصم (قرش)
-  final int workmanshipAfterDiscountPiastres;   // المصنعية بعد الخصم (قرش)
-  final int taxPiastres;                        // الضريبة (قرش)
-  final int totalPiastres;                      // الإجمالي (قرش)
+  final int netMg; // الوزن الصافي (مليجرام)
+  final int goldValuePiastres; // قيمة الذهب (قرش)
+  final int workmanshipPiastres; // المصنعية قبل الخصم (قرش)
+  final int discountPiastres; // الخصم (قرش)
+  final int workmanshipAfterDiscountPiastres; // المصنعية بعد الخصم (قرش)
+  final int taxPiastres; // الضريبة (قرش)
+  final int totalPiastres; // الإجمالي (قرش)
 }
 
 /// نتيجة حساب البدل
@@ -232,10 +237,10 @@ class ExchangeCalculationResult {
     required this.exchangeValuePiastres,
   });
 
-  final int netMg;                    // الوزن الصافي (مليجرام)
-  final int discountMg;               // الخصم (مليجرام)
-  final int netAfterDiscountMg;       // الوزن بعد الخصم (مليجرام)
-  final int exchangeValuePiastres;    // قيمة البدل (قرش)
+  final int netMg; // الوزن الصافي (مليجرام)
+  final int discountMg; // الخصم (مليجرام)
+  final int netAfterDiscountMg; // الوزن بعد الخصم (مليجرام)
+  final int exchangeValuePiastres; // قيمة البدل (قرش)
 }
 
 /// نتيجة حساب الفاتورة
@@ -246,7 +251,7 @@ class InvoiceCalculationResult {
     required this.netPiastres,
   });
 
-  final int totalPiastres;      // الإجمالي (قرش)
-  final int exchangePiastres;   // البدل (قرش)
-  final int netPiastres;        // الصافي (قرش)
+  final int totalPiastres; // الإجمالي (قرش)
+  final int exchangePiastres; // البدل (قرش)
+  final int netPiastres; // الصافي (قرش)
 }

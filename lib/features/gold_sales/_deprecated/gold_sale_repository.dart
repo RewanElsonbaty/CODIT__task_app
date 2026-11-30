@@ -8,11 +8,7 @@ import 'package:dio/dio.dart';
 import 'package:drift/drift.dart' as drift;
 
 class GoldSaleRepository {
-  GoldSaleRepository(
-    this._dio,
-    this._db, {
-    required this.accountId,
-  });
+  GoldSaleRepository(this._dio, this._db, {required this.accountId});
 
   final Dio _dio;
   final AppDatabase _db;
@@ -27,19 +23,17 @@ class GoldSaleRepository {
     try {
       final res = await _dio.get<Map<String, dynamic>>(
         '/gold-products/search',
-        queryParameters: {
-          'code': code,
-          'barcode': barcode,
-        }..removeWhere((key, value) => value == null),
+        queryParameters: {'code': code, 'barcode': barcode}
+          ..removeWhere((key, value) => value == null),
       );
 
       if (res.data == null) return null;
-      
+
       final product = _productFromJson(res.data!);
-      
+
       // التحقق من حالة القطعة
       _validateProductAvailability(product);
-      
+
       return product;
     } on DioException catch (e) {
       if (e.response?.statusCode == 404) return null;
@@ -66,9 +60,11 @@ class GoldSaleRepository {
 
   /// Load draft invoice
   Future<GoldSaleInvoice?> loadDraft(String draftId) async {
-    final row = await (_db.select(_db.goldDrafts)
-          ..where((t) => t.id.equals(draftId) & t.accountId.equals(accountId)))
-        .getSingleOrNull();
+    final row =
+        await (_db.select(_db.goldDrafts)..where(
+              (t) => t.id.equals(draftId) & t.accountId.equals(accountId),
+            ))
+            .getSingleOrNull();
 
     if (row == null) return null;
 
@@ -81,7 +77,9 @@ class GoldSaleRepository {
     final json = _invoiceToJson(invoice);
     final payload = jsonEncode(json);
 
-    await _db.into(_db.goldDrafts).insertOnConflictUpdate(
+    await _db
+        .into(_db.goldDrafts)
+        .insertOnConflictUpdate(
           GoldDraftsCompanion.insert(
             id: invoice.id,
             payloadJson: payload,
@@ -93,9 +91,9 @@ class GoldSaleRepository {
 
   /// Delete draft
   Future<void> deleteDraft(String draftId) async {
-    await (_db.delete(_db.goldDrafts)
-          ..where((t) => t.id.equals(draftId) & t.accountId.equals(accountId)))
-        .go();
+    await (_db.delete(
+      _db.goldDrafts,
+    )..where((t) => t.id.equals(draftId) & t.accountId.equals(accountId))).go();
   }
 
   /// Submit invoice for finalization (requires approval if needed)
@@ -138,7 +136,9 @@ class GoldSaleRepository {
       totalDiscountPiastres: json['total_discount_piastres'] as int,
       totalTaxPiastres: json['total_tax_piastres'] as int,
       grandTotalPiastres: json['grand_total_piastres'] as int,
-      sellerDiscountPercent: Decimal.parse(json['seller_discount_percent'] as String),
+      sellerDiscountPercent: Decimal.parse(
+        json['seller_discount_percent'] as String,
+      ),
       createdAt: DateTime.parse(json['created_at'] as String),
       lockedPrices: json['locked_prices'] as bool? ?? false,
     );
@@ -169,7 +169,8 @@ class GoldSaleRepository {
       method: PaymentMethod.values.firstWhere((m) => m.name == json['method']),
       amountPiastres: json['amount_piastres'] as int,
       exchangeWeightMg: json['exchange_weight_mg'] as int?,
-      exchangePricePerGramPiastres: json['exchange_price_per_gram_piastres'] as int?,
+      exchangePricePerGramPiastres:
+          json['exchange_price_per_gram_piastres'] as int?,
     );
   }
 
@@ -212,9 +213,11 @@ class GoldSaleRepository {
     return {
       'method': payment.method.name,
       'amount_piastres': payment.amountPiastres,
-      if (payment.exchangeWeightMg != null) 'exchange_weight_mg': payment.exchangeWeightMg,
+      if (payment.exchangeWeightMg != null)
+        'exchange_weight_mg': payment.exchangeWeightMg,
       if (payment.exchangePricePerGramPiastres != null)
-        'exchange_price_per_gram_piastres': payment.exchangePricePerGramPiastres,
+        'exchange_price_per_gram_piastres':
+            payment.exchangePricePerGramPiastres,
     };
   }
 }

@@ -39,7 +39,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _initializeDeviceInfo() async {
     try {
       final deviceInfo = DeviceInfoPlugin();
-      
+
       if (kIsWeb) {
         // Web platform
         final webInfo = await deviceInfo.webBrowserInfo;
@@ -168,10 +168,7 @@ class _LoginScreenState extends State<LoginScreen> {
           gradient: RadialGradient(
             center: Alignment.topCenter,
             radius: 1.5,
-            colors: [
-              const Color(0xFF1A1A1A),
-              const Color(0xFF000000),
-            ],
+            colors: [const Color(0xFF1A1A1A), const Color(0xFF000000)],
           ),
         ),
         child: SafeArea(
@@ -187,7 +184,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       // Logo
                       _buildLogo(),
-                      SizedBox(height: ResponsiveUtils.spacing(context, factor: 6)),
+                      SizedBox(
+                        height: ResponsiveUtils.spacing(context, factor: 6),
+                      ),
 
                       // Sign In title
                       Text(
@@ -206,7 +205,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           color: Colors.white.withOpacity(0.6),
                         ),
                       ),
-                      SizedBox(height: ResponsiveUtils.spacing(context, factor: 4)),
+                      SizedBox(
+                        height: ResponsiveUtils.spacing(context, factor: 4),
+                      ),
 
                       // Username field
                       _buildTextField(
@@ -215,7 +216,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         icon: Icons.person,
                         validator: _validateUsername,
                       ),
-                      SizedBox(height: ResponsiveUtils.spacing(context, factor: 2)),
+                      SizedBox(
+                        height: ResponsiveUtils.spacing(context, factor: 2),
+                      ),
 
                       // Phone number field
                       _buildTextField(
@@ -225,7 +228,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         keyboardType: TextInputType.phone,
                         validator: _validatePhone,
                       ),
-                      SizedBox(height: ResponsiveUtils.spacing(context, factor: 2)),
+                      SizedBox(
+                        height: ResponsiveUtils.spacing(context, factor: 2),
+                      ),
 
                       // Password field
                       _buildTextField(
@@ -318,134 +323,142 @@ class _LoginScreenState extends State<LoginScreen> {
                       // Face ID button
                       OutlinedButton.icon(
                         onPressed: () {
-                        // TODO: Face ID authentication
-                      },
-                      icon: const Icon(Icons.face, size: 24),
-                      label: const Text('Face ID'),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFFD4AF37),
-                        side: BorderSide(
-                          color: const Color(0xFFD4AF37).withOpacity(0.5),
-                        ),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 32,
-                          vertical: 16,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          // TODO: Face ID authentication
+                        },
+                        icon: const Icon(Icons.face, size: 24),
+                        label: const Text('Face ID'),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: const Color(0xFFD4AF37),
+                          side: BorderSide(
+                            color: const Color(0xFFD4AF37).withOpacity(0.5),
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 32,
+                            vertical: 16,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 16),
+                      const SizedBox(height: 16),
 
-                    // Social login
-                    Text(
-                      'Get in with Social Account',
-                      style: TextStyle(
-                        color: Colors.white.withOpacity(0.5),
-                        fontSize: 12,
+                      // Social login
+                      Text(
+                        'Get in with Social Account',
+                        style: TextStyle(
+                          color: Colors.white.withOpacity(0.5),
+                          fontSize: 12,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        _buildSocialButton(
-                          icon: Icons.g_mobiledata,
-                          onPressed: () {
-                            // TODO: Google sign in
-                          },
-                        ),
-                        const SizedBox(width: 16),
-                        _buildSocialButton(
-                          icon: Icons.apple,
-                          onPressed: () {
-                            // TODO: Apple sign in
-                          },
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 32),
+                      const SizedBox(height: 12),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          _buildSocialButton(
+                            icon: Icons.g_mobiledata,
+                            onPressed: () {
+                              // TODO: Google sign in
+                            },
+                          ),
+                          const SizedBox(width: 16),
+                          _buildSocialButton(
+                            icon: Icons.apple,
+                            onPressed: () {
+                              // TODO: Apple sign in
+                            },
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 32),
 
-                    // Login button
-                    BlocConsumer<AuthCubit, AuthState>(
-                      listener: (context, state) {
-                        // عرض رسالة خطأ إذا فشل تسجيل الدخول
-                        if (state is AuthError) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Row(
-                                children: [
-                                  const Icon(Icons.error, color: Colors.white),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Text(
-                                      state.message,
-                                      style: const TextStyle(color: Colors.white),
+                      // Login button
+                      BlocConsumer<AuthCubit, AuthState>(
+                        listener: (context, state) {
+                          // عرض رسالة خطأ إذا فشل تسجيل الدخول
+                          if (state is AuthError) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Row(
+                                  children: [
+                                    const Icon(
+                                      Icons.error,
+                                      color: Colors.white,
                                     ),
-                                  ),
-                                ],
-                              ),
-                              backgroundColor: const Color(0xFFEF4444),
-                              behavior: SnackBarBehavior.floating,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              duration: const Duration(seconds: 4),
-                            ),
-                          );
-                        }
-                      },
-                      builder: (context, state) {
-                        final isLoading = state is AuthLoading;
-
-                        return SizedBox(
-                          width: double.infinity,
-                          height: 56,
-                          child: ElevatedButton(
-                            onPressed: isLoading ? null : _handleLogin,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFFD4AF37),
-                              disabledBackgroundColor:
-                                  const Color(0xFFD4AF37).withOpacity(0.5),
-                              foregroundColor: Colors.black,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              elevation: 8,
-                              shadowColor:
-                                  const Color(0xFFD4AF37).withOpacity(0.5),
-                            ),
-                            child: isLoading
-                                ? const SizedBox(
-                                    height: 24,
-                                    width: 24,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      valueColor: AlwaysStoppedAnimation<Color>(
-                                        Colors.black,
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Text(
+                                        state.message,
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                        ),
                                       ),
                                     ),
-                                  )
-                                : const Text(
-                                    'Login',
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.bold,
+                                  ],
+                                ),
+                                backgroundColor: const Color(0xFFEF4444),
+                                behavior: SnackBarBehavior.floating,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                duration: const Duration(seconds: 4),
+                              ),
+                            );
+                          }
+                        },
+                        builder: (context, state) {
+                          final isLoading = state is AuthLoading;
+
+                          return SizedBox(
+                            width: double.infinity,
+                            height: 56,
+                            child: ElevatedButton(
+                              onPressed: isLoading ? null : _handleLogin,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color(0xFFD4AF37),
+                                disabledBackgroundColor: const Color(
+                                  0xFFD4AF37,
+                                ).withOpacity(0.5),
+                                foregroundColor: Colors.black,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                elevation: 8,
+                                shadowColor: const Color(
+                                  0xFFD4AF37,
+                                ).withOpacity(0.5),
+                              ),
+                              child: isLoading
+                                  ? const SizedBox(
+                                      height: 24,
+                                      width: 24,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        valueColor:
+                                            AlwaysStoppedAnimation<Color>(
+                                              Colors.black,
+                                            ),
+                                      ),
+                                    )
+                                  : const Text(
+                                      'Login',
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
-                                  ),
-                          ),
-                        );
-                      },
-                    ),
-                  ], // children of Column
-                ), // Column
-              ), // Form
-            ), // Container with constraints
-          ), // SingleChildScrollView
-        ), // Center
-      ), // SafeArea
-    ), // Container with decoration - body
+                            ),
+                          );
+                        },
+                      ),
+                    ], // children of Column
+                  ), // Column
+                ), // Form
+              ), // Container with constraints
+            ), // SingleChildScrollView
+          ), // Center
+        ), // SafeArea
+      ), // Container with decoration - body
     ); // Scaffold
   }
 
@@ -473,11 +486,7 @@ class _LoginScreenState extends State<LoginScreen> {
         ],
       ),
       child: const Center(
-        child: Icon(
-          Icons.diamond,
-          size: 60,
-          color: Colors.white,
-        ),
+        child: Icon(Icons.diamond, size: 60, color: Colors.white),
       ),
     );
   }
@@ -499,41 +508,26 @@ class _LoginScreenState extends State<LoginScreen> {
       validator: validator,
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: TextStyle(
-          color: Colors.white.withOpacity(0.6),
-        ),
-        prefixIcon: Icon(
-          icon,
-          color: const Color(0xFFD4AF37),
-          size: 20,
-        ),
+        labelStyle: TextStyle(color: Colors.white.withOpacity(0.6)),
+        prefixIcon: Icon(icon, color: const Color(0xFFD4AF37), size: 20),
         suffixIcon: suffixIcon,
         filled: true,
         fillColor: Colors.white.withOpacity(0.05),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(
-            color: Colors.white.withOpacity(0.1),
-          ),
+          borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(
-            color: Colors.white.withOpacity(0.1),
-          ),
+          borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(
-            color: Color(0xFFD4AF37),
-            width: 2,
-          ),
+          borderSide: const BorderSide(color: Color(0xFFD4AF37), width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(
-            color: Colors.red,
-          ),
+          borderSide: const BorderSide(color: Colors.red),
         ),
       ),
     );
@@ -548,10 +542,7 @@ class _LoginScreenState extends State<LoginScreen> {
       height: 48,
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            const Color(0xFFD4AF37),
-            const Color(0xFFB8941E),
-          ],
+          colors: [const Color(0xFFD4AF37), const Color(0xFFB8941E)],
         ),
         shape: BoxShape.circle,
         boxShadow: [
@@ -573,20 +564,20 @@ class _LoginScreenState extends State<LoginScreen> {
     if (value == null || value.isEmpty) {
       return 'اسم المستخدم مطلوب';
     }
-    
+
     if (value.length < 3) {
       return 'اسم المستخدم قصير جداً (على الأقل 3 أحرف)';
     }
-    
+
     if (value.length > 50) {
       return 'اسم المستخدم طويل جداً (حد أقصى 50 حرف)';
     }
-    
+
     // يمكن أن يحتوي على حروف وأرقام وشرطة سفلية ونقطة فقط
     if (!RegExp(r'^[a-zA-Z0-9._]+$').hasMatch(value)) {
       return 'اسم المستخدم يحتوي على أحرف غير صالحة';
     }
-    
+
     return null;
   }
 
@@ -594,24 +585,24 @@ class _LoginScreenState extends State<LoginScreen> {
     if (value == null || value.isEmpty) {
       return 'رقم الهاتف مطلوب';
     }
-    
+
     // إزالة المسافات والرموز
     final cleanPhone = value.replaceAll(RegExp(r'[^\d+]'), '');
-    
+
     // التحقق من طول الرقم (10-15 رقم)
     if (cleanPhone.length < 10) {
       return 'رقم الهاتف قصير جداً (على الأقل 10 أرقام)';
     }
-    
+
     if (cleanPhone.length > 15) {
       return 'رقم الهاتف طويل جداً (حد أقصى 15 رقم)';
     }
-    
+
     // التحقق من أن الأرقام صحيحة
     if (!RegExp(r'^\+?\d{10,15}$').hasMatch(cleanPhone)) {
       return 'رقم الهاتف غير صحيح';
     }
-    
+
     return null;
   }
 
@@ -619,25 +610,25 @@ class _LoginScreenState extends State<LoginScreen> {
     if (value == null || value.isEmpty) {
       return 'كلمة المرور مطلوبة';
     }
-    
+
     if (value.length < 6) {
       return 'كلمة المرور قصيرة جداً (على الأقل 6 أحرف)';
     }
-    
+
     if (value.length > 50) {
       return 'كلمة المرور طويلة جداً (حد أقصى 50 حرف)';
     }
-    
+
     // التحقق من وجود حرف واحد على الأقل
     if (!RegExp(r'[a-zA-Z]').hasMatch(value)) {
       return 'يجب أن تحتوي على حرف واحد على الأقل';
     }
-    
+
     // التحقق من وجود رقم واحد على الأقل
     if (!RegExp(r'\d').hasMatch(value)) {
       return 'يجب أن تحتوي على رقم واحد على الأقل';
     }
-    
+
     return null;
   }
 
@@ -646,18 +637,21 @@ class _LoginScreenState extends State<LoginScreen> {
       try {
         // حفظ البيانات إذا كان Remember Me مفعّل
         await _saveCredentials();
-        
+
         // تنظيف رقم الهاتف
-        final cleanPhone = _phoneController.text.replaceAll(RegExp(r'[^\d+]'), '');
-        
+        final cleanPhone = _phoneController.text.replaceAll(
+          RegExp(r'[^\d+]'),
+          '',
+        );
+
         if (mounted) {
           context.read<AuthCubit>().login(
-                username: _usernameController.text.trim(),
-                phone: cleanPhone,
-                password: _passwordController.text,
-                deviceId: _deviceId, // ✅ Device ID حقيقي
-                deviceName: _deviceName, // ✅ Device Name حقيقي
-              );
+            username: _usernameController.text.trim(),
+            phone: cleanPhone,
+            password: _passwordController.text,
+            deviceId: _deviceId, // ✅ Device ID حقيقي
+            deviceName: _deviceName, // ✅ Device Name حقيقي
+          );
         }
       } catch (e) {
         ExceptionHandler.logException(e);
@@ -677,9 +671,7 @@ class _LoginScreenState extends State<LoginScreen> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: const Color(0xFF2C2A27),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Row(
           children: [
             Icon(Icons.lock_reset, color: Color(0xFFD4AF37)),
@@ -709,56 +701,52 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-              TextFormField(
-                controller: phoneController,
-                keyboardType: TextInputType.phone,
-                style: const TextStyle(color: Colors.white),
-                decoration: InputDecoration(
-                  labelText: 'رقم الهاتف',
-                  labelStyle: TextStyle(
-                    color: Colors.white.withOpacity(0.6),
-                  ),
-                  prefixIcon: const Icon(
-                    Icons.phone_android,
-                    color: Color(0xFFD4AF37),
-                    size: 20,
-                  ),
-                  filled: true,
-                  fillColor: Colors.white.withOpacity(0.05),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(
-                      color: Colors.white.withOpacity(0.1),
-                    ),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(
-                      color: Colors.white.withOpacity(0.1),
-                    ),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(
+                TextFormField(
+                  controller: phoneController,
+                  keyboardType: TextInputType.phone,
+                  style: const TextStyle(color: Colors.white),
+                  decoration: InputDecoration(
+                    labelText: 'رقم الهاتف',
+                    labelStyle: TextStyle(color: Colors.white.withOpacity(0.6)),
+                    prefixIcon: const Icon(
+                      Icons.phone_android,
                       color: Color(0xFFD4AF37),
-                      width: 2,
+                      size: 20,
+                    ),
+                    filled: true,
+                    fillColor: Colors.white.withOpacity(0.05),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(
+                        color: Colors.white.withOpacity(0.1),
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(
+                        color: Colors.white.withOpacity(0.1),
+                      ),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(
+                        color: Color(0xFFD4AF37),
+                        width: 2,
+                      ),
                     ),
                   ),
+                  validator: _validatePhone,
                 ),
-                validator: _validatePhone,
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(
               'إلغاء',
-              style: TextStyle(
-                color: Colors.white.withOpacity(0.7),
-              ),
+              style: TextStyle(color: Colors.white.withOpacity(0.7)),
             ),
           ),
           ElevatedButton(
@@ -785,7 +773,7 @@ class _LoginScreenState extends State<LoginScreen> {
   /// إرسال OTP لإعادة تعيين كلمة المرور
   void _sendResetOTP(String phone) {
     final cleanPhone = phone.replaceAll(RegExp(r'[^\d+]'), '');
-    
+
     // عرض SnackBar للتأكيد
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -803,16 +791,14 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         backgroundColor: const Color(0xFF4CAF50),
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         duration: const Duration(seconds: 3),
       ),
     );
 
     // TODO: في الحقيقة، أرسل OTP عبر الـ API
     // context.read<AuthCubit>().sendPasswordResetOTP(cleanPhone);
-    
+
     // عرض Dialog لإدخال OTP
     _showOTPVerificationDialog(cleanPhone);
   }
@@ -825,7 +811,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
     Future.delayed(const Duration(milliseconds: 500), () {
       if (!mounted) return;
-      
+
       showDialog(
         context: context,
         barrierDismissible: false,
@@ -876,73 +862,71 @@ class _LoginScreenState extends State<LoginScreen> {
                     decoration: InputDecoration(
                       labelText: 'رمز OTP',
                       labelStyle: TextStyle(
-                      color: Colors.white.withOpacity(0.6),
-                    ),
-                    filled: true,
-                    fillColor: Colors.white.withOpacity(0.05),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(
-                        color: Color(0xFFD4AF37),
-                        width: 2,
+                        color: Colors.white.withOpacity(0.6),
+                      ),
+                      filled: true,
+                      fillColor: Colors.white.withOpacity(0.05),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(
+                          color: Color(0xFFD4AF37),
+                          width: 2,
+                        ),
                       ),
                     ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'الرمز مطلوب';
+                      }
+                      if (value.length != 6) {
+                        return 'الرمز يجب أن يكون 6 أرقام';
+                      }
+                      return null;
+                    },
                   ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'الرمز مطلوب';
-                    }
-                    if (value.length != 6) {
-                      return 'الرمز يجب أن يكون 6 أرقام';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: newPasswordController,
-                  obscureText: true,
-                  style: const TextStyle(color: Colors.white),
-                  decoration: InputDecoration(
-                    labelText: 'كلمة المرور الجديدة',
-                    labelStyle: TextStyle(
-                      color: Colors.white.withOpacity(0.6),
-                    ),
-                    prefixIcon: const Icon(
-                      Icons.lock,
-                      color: Color(0xFFD4AF37),
-                      size: 20,
-                    ),
-                    filled: true,
-                    fillColor: Colors.white.withOpacity(0.05),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: newPasswordController,
+                    obscureText: true,
+                    style: const TextStyle(color: Colors.white),
+                    decoration: InputDecoration(
+                      labelText: 'كلمة المرور الجديدة',
+                      labelStyle: TextStyle(
+                        color: Colors.white.withOpacity(0.6),
+                      ),
+                      prefixIcon: const Icon(
+                        Icons.lock,
                         color: Color(0xFFD4AF37),
-                        width: 2,
+                        size: 20,
+                      ),
+                      filled: true,
+                      fillColor: Colors.white.withOpacity(0.05),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(
+                          color: Color(0xFFD4AF37),
+                          width: 2,
+                        ),
                       ),
                     ),
+                    validator: _validatePassword,
                   ),
-                  validator: _validatePassword,
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
               child: Text(
                 'إلغاء',
-                style: TextStyle(
-                  color: Colors.white.withOpacity(0.7),
-                ),
+                style: TextStyle(color: Colors.white.withOpacity(0.7)),
               ),
             ),
             ElevatedButton(
@@ -975,7 +959,7 @@ class _LoginScreenState extends State<LoginScreen> {
   void _resetPassword(String phone, String otp, String newPassword) {
     // TODO: في الحقيقة، أرسل البيانات للـ API
     // context.read<AuthCubit>().resetPassword(phone, otp, newPassword);
-    
+
     // عرض رسالة نجاح
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -993,9 +977,7 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         backgroundColor: const Color(0xFF4CAF50),
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         duration: const Duration(seconds: 4),
       ),
     );

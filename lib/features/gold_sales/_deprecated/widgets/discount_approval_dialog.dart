@@ -59,10 +59,7 @@ class DiscountApprovalDialog extends StatelessWidget {
         children: [
           const Text(
             'الخصم المطلوب يتجاوز الحد المسموح',
-            style: TextStyle(
-              color: Colors.white70,
-              fontSize: 16,
-            ),
+            style: TextStyle(color: Colors.white70, fontSize: 16),
           ),
           const SizedBox(height: 16),
           _buildInfoRow('القطعة', itemDescription),
@@ -84,19 +81,12 @@ class DiscountApprovalDialog extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Icon(
-                  Icons.info_outline,
-                  color: Colors.orange[300],
-                  size: 20,
-                ),
+                Icon(Icons.info_outline, color: Colors.orange[300], size: 20),
                 const SizedBox(width: 8),
                 const Expanded(
                   child: Text(
                     'يتطلب موافقة المدير',
-                    style: TextStyle(
-                      color: Colors.orange,
-                      fontSize: 14,
-                    ),
+                    style: TextStyle(color: Colors.orange, fontSize: 14),
                   ),
                 ),
               ],
@@ -131,10 +121,7 @@ class DiscountApprovalDialog extends StatelessWidget {
           ),
           child: const Text(
             'موافقة',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
         ),
       ],
@@ -147,10 +134,7 @@ class DiscountApprovalDialog extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            color: Colors.white60,
-            fontSize: 14,
-          ),
+          style: const TextStyle(color: Colors.white60, fontSize: 14),
         ),
         Text(
           value,

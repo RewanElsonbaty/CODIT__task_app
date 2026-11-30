@@ -19,10 +19,7 @@ class HomeMenuTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColors.goldenNeon,
-          width: 2,
-        ),
+        border: Border.all(color: AppColors.goldenNeon, width: 2),
         boxShadow: [
           BoxShadow(
             color: AppColors.goldenGlow.withOpacity(0.3),
@@ -35,9 +32,7 @@ class HomeMenuTile extends StatelessWidget {
       child: Card(
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
           onTap: onTap,
@@ -56,11 +51,7 @@ class HomeMenuTile extends StatelessWidget {
                     ),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(
-                    icon,
-                    color: AppColors.goldenNeon,
-                    size: 28,
-                  ),
+                  child: Icon(icon, color: AppColors.goldenNeon, size: 28),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
